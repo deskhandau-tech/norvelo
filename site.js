@@ -3,6 +3,12 @@
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
   const LINKS = { download: 'https://github.com/' + C.repo + '/releases/latest', buy: C.buy, repo: 'https://github.com/' + C.repo + '/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) { const u = LINKS[a.dataset.link]; if (/^https:\/\//.test(u || '')) { a.href = u; a.rel = 'noopener'; } }
+  // The Download buttons start the Setup download straight away. If GitHub does not answer, they keep opening the release page.
+  if (C.repo) fetch('https://api.github.com/repos/' + C.repo + '/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
+    const f = rel && (rel.assets || []).find((x) => /^Norvelo-Setup-[\w.]+\.exe$/.test(x.name)); const u = f && f.browser_download_url;
+    if (!/^https:\/\/github\.com\//.test(u || '')) return;
+    for (const a of document.querySelectorAll('a[data-link="download"]')) { a.href = u; a.removeAttribute('target'); }
+  }).catch(() => { /* the release page link stays */ });
   for (const a of document.querySelectorAll('a[data-mail]')) { a.href = 'mailto:' + C.email; if (/^(email us|contact)$/i.test(a.textContent.trim()) && a.closest('main')) a.textContent = C.email; }
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
