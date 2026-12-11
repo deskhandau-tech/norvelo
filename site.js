@@ -56,7 +56,28 @@
     const downloads = async () => { try { const r = await fetch('https://api.github.com/repos/' + C.repo + '/releases?per_page=30'); const j = await r.json(); let total = 0; const rows = j.map((rel) => { const n = (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0); total += n; return '<tr><td style="padding:6px 18px 6px 0">' + esc(rel.tag_name) + '</td><td style="padding:6px 18px 6px 0">' + day(rel.published_at) + '</td><td style="text-align:right">' + n + '</td></tr>'; }).join('');
         $('dl').innerHTML = '<p style="font:700 44px Sora,sans-serif;color:var(--ink)">' + total + '</p><p>Setup downloads in total, counted by GitHub. This includes updates fetched by the app.</p><table style="margin-top:12px;border-collapse:collapse">' + rows + '</table>'; } catch { $('dl').textContent = 'GitHub did not answer. Try again in a minute.'; } };
     const open = async () => { if (!api) { $('kmsg').textContent = 'The reviews service is not connected yet, so only downloads are shown.'; downloads(); dash.hidden = false; $('list').innerHTML = ''; return; }
-      try { await load(); try { sessionStorage.setItem('nvk', key); } catch { /* fine */ } $('keybox').style.display = 'none'; dash.hidden = false; downloads(); } catch (e) { $('kmsg').textContent = /401|403|key/i.test(e.message) ? 'That key is not right.' : e.message; $('kmsg').className = 'msgline bad'; } };
+      try { await load(); try { sessionStorage.setItem('nvk', key); } catch { /* fine */ } $('keybox').style.display = 'none'; dash.hidden = false; downloads(); refs(); } catch (e) { $('kmsg').textContent = /401|403|key/i.test(e.message) ? 'That key is not right.' : e.message; $('kmsg').className = 'msgline bad'; } };
+    // Refer a friend: who shares, which friends bought, what was paid and what needs the owner.
+    const ST = { pending: 'Waiting for 14 days', paying: 'Paying', paid: 'US$5 paid', refunded: 'Friend refunded: nothing paid', self: 'Own link: refused', duplicate: 'Same friend twice: refused', capped: 'Over the 3-friend cap', void: 'Referrer was refunded', manual: 'Needs you: pay by hand or cancel', cancelled: 'Cancelled' };
+    let refData = null;
+    const td = (t, r) => '<td style="padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top' + (r ? ';text-align:right' : '') + '">' + t + '</td>';
+    const th = (t) => '<th style="text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);font-weight:600">' + t + '</th>';
+    const refs = async () => { if (!api) return; try { refData = await call('/admin/referrals'); } catch (e) { $('refs').textContent = e.message; return; }
+      const d = refData; const f = d.friends || []; const cnt = (s) => f.filter((x) => x.s === s).length; const paidC = f.filter((x) => x.s === 'paid').reduce((a, x) => a + (x.paidCents || d.rewardCents), 0);
+      const btn = (x, act, t) => '<button class="btn b2" style="min-height:32px;padding:0 10px;font-size:13.5px" data-ref="' + esc(act) + '" data-order="' + esc(x.order) + '">' + t + '</button>';
+      $('refs').innerHTML = '<p class="note" style="font-size:15px">' + (d.on ? 'On.' : '<b>Ended</b> (REF_ON is 0).') + ' ' + (d.referrers || []).length + ' people sharing · ' + f.filter((x) => ['pending', 'paying', 'paid', 'capped', 'manual'].includes(x.s)).length + ' friends bought · ' + cnt('paid') + ' rewards paid (US$' + (paidC / 100).toFixed(2) + ') · ' + cnt('pending') + ' waiting · <b>' + cnt('manual') + ' need you</b></p>' +
+        '<h3 style="margin-top:18px">People sharing</h3><table style="border-collapse:collapse;margin-top:6px;font-size:14.5px"><tr>' + th('Code') + th('Email') + th('Visits') + th('Checkouts') + th('Friends bought') + th('Paid back') + '</tr>' +
+        (d.referrers || []).map((r) => '<tr>' + td('<code>' + esc(r.code) + '</code>') + td(esc(r.email)) + td(r.clicks, 1) + td(r.checkouts, 1) + td(r.friends, 1) + td(esc(r.back), 1) + '</tr>').join('') + '</table>' +
+        '<h3 style="margin-top:22px">Friends\' purchases</h3><table style="border-collapse:collapse;margin-top:6px;font-size:14.5px"><tr>' + th('Bought') + th('Code') + th('Friend') + th('Status') + th('Pay date') + th('') + '</tr>' +
+        f.map((x) => '<tr>' + td(day(x.paidAt)) + td('<code>' + esc(x.code) + '</code>') + td(esc(x.email)) + td('<b>' + esc(ST[x.s] || x.s) + '</b>' + (x.note || x.error ? '<br><span class="note">' + esc(x.error || x.note) + '</span>' : '')) + td(x.s === 'paid' ? day(x.paidOut) : day(x.due)) +
+          td(x.s === 'manual' ? btn(x, 'paid', 'Mark paid by hand') + ' ' + btn(x, 'retry', 'Try again') + ' ' + btn(x, 'cancel', 'Cancel') : x.s === 'pending' || x.s === 'capped' ? btn(x, 'cancel', 'Cancel') : x.s === 'void' ? btn(x, 'retry', 'Try again') : '') + '</tr>').join('') + '</table>' +
+        '<details style="margin-top:18px"><summary>Payout log (latest 100)</summary><pre style="white-space:pre-wrap;font-size:13px">' + esc((d.logs || []).map((l) => new Date(l.at).toISOString().slice(0, 16).replace('T', ' ') + '  ' + l.kind + '  ' + (l.code || '') + ' ' + (l.order || '') + (l.msg ? '  ' + l.msg : '') + (l.done ? '  ' + JSON.stringify(l.done) : '')).join('\n')) + '</pre></details>'; };
+    $('refs').addEventListener('click', async (e) => { const b = e.target.closest('button[data-ref]'); if (!b) return;
+      if (b.dataset.ref !== 'retry' && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; return; }
+      try { await call('/admin/ref-action', { order: b.dataset.order, act: b.dataset.ref }); $('refmsg').textContent = 'Done.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
+    $('refrun').addEventListener('click', async () => { $('refmsg').textContent = 'Paying…'; try { const r = await call('/admin/ref-run', {}); $('refmsg').textContent = r.due ? 'Due: ' + r.due + '. Done: ' + JSON.stringify(r.done) : 'Nothing is due today.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
+    $('refcopy').addEventListener('click', async () => { const list = ((refData && refData.friends) || []).filter((x) => x.s === 'manual'); const t = list.map((x) => 'US$5 to the owner of code ' + x.code + ' (friend order ' + x.order + ', bought ' + day(x.paidAt) + ')' + (x.error ? ' - ' + x.error : '')).join('\n');
+      try { await navigator.clipboard.writeText(t || 'Nothing to pay by hand.'); $('refmsg').textContent = 'Copied ' + list.length + '.'; } catch { $('refmsg').textContent = t || 'Nothing to pay by hand.'; } });
     $('go').addEventListener('click', () => { key = $('k').value.trim(); open(); });
     $('k').addEventListener('keydown', (e) => { if (e.key === 'Enter') { key = $('k').value.trim(); open(); } });
     $('copyall').addEventListener('click', () => copy(items, 'items'));
@@ -67,45 +88,41 @@
   }
 })();
 
-// On a phone or tablet, the Download buttons don't fetch the Windows installer (a large file that can't run there).
-// Instead a short note explains it's for Windows PCs and offers to send the link to their PC.
+// Phones and tablets see the phone app instead of the Windows download; PCs see the Windows download as before.
+// The phone app's file is offered once /phone/latest.json is published; until then a "coming soon" line shows.
 (() => {
   const ua = navigator.userAgent || '';
-  const mobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const mobile = ios || android || (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobile|Silk|Kindle/i.test(ua);
   if (!mobile) return;
-  const link = 'https://norvelo.app/';
+  const pcLink = 'https://norvelo.app/';
+  let apk = '';   // filled in when the phone app is published
+  const links = [...document.querySelectorAll('a[data-link="download"]')];
+  for (const a of links) a.textContent = /for Windows/.test(a.textContent) ? 'Get the phone app' : 'Phone app';
+  if (android) fetch('/phone/latest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && /^https:\/\/norvelo\.app\//.test(j.url || '')) apk = j.url; }).catch(() => {});
   let box = null;
+  const css = 'max-width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif';
   function show() {
-    if (!box) {
-      box = document.createElement('dialog');
-      box.setAttribute('aria-labelledby', 'mdl-t');
-      box.style.cssText = 'max-width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif';
-      box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">Norvelo runs on a Windows PC</h2>' +
-        '<p style="margin:0 0 18px;color:var(--dim)">This download is for your computer, not your phone. Open <b style="color:var(--ink)">norvelo.app</b> on your Windows PC to get it.</p>' +
-        '<div style="display:grid;gap:10px"><button type="button" class="btn b1" data-m="send">Send the link to my PC</button>' +
-        '<button type="button" class="btn b2" data-m="copy">Copy the link</button>' +
-        '<button type="button" class="btn b2" data-m="close">Close</button></div>' +
-        '<p class="note" data-m="msg" style="margin:12px 0 0;min-height:1.4em"></p>';
-      document.body.appendChild(box);
-      const say = (t) => { box.querySelector('[data-m="msg"]').textContent = t; };
+    if (!box) { box = document.createElement('dialog'); box.setAttribute('aria-labelledby', 'mdl-t'); box.style.cssText = css; document.body.appendChild(box);
       box.addEventListener('click', async (e) => {
         if (e.target === box) return box.close();
-        const b = e.target.closest('button[data-m]'); if (!b) return;
+        const b = e.target.closest('[data-m]'); if (!b) return;
         if (b.dataset.m === 'close') return box.close();
         if (b.dataset.m === 'send') {
-          if (navigator.share) { try { await navigator.share({ title: 'Norvelo for Windows', text: 'Download Norvelo on my PC:', url: link }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
-          location.href = 'mailto:?subject=' + encodeURIComponent('Norvelo for my PC') + '&body=' + encodeURIComponent('Download Norvelo on my Windows PC: ' + link);
-          return;
+          if (navigator.share) { try { await navigator.share({ title: 'Norvelo for Windows', text: 'Download Norvelo on my PC:', url: pcLink }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+          location.href = 'mailto:?subject=' + encodeURIComponent('Norvelo for my PC') + '&body=' + encodeURIComponent('Download Norvelo on my Windows PC: ' + pcLink);
         }
-        if (b.dataset.m === 'copy') { try { await navigator.clipboard.writeText(link); say('Copied. Paste it into a browser on your PC.'); } catch { say(link); } }
       });
     }
-    box.querySelector('[data-m="msg"]').textContent = '';
+    const getApp = android && apk ? '<a class="btn b1" data-m="apk" href="' + apk + '">Download the phone app</a>'
+      : '<p style="margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">' + (ios ? 'The iPhone app is on its way.' : 'The phone app is coming very soon.') + '</p>';
+    box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">The Norvelo phone app</h2>' +
+      '<p style="margin:0 0 18px;color:var(--dim)">Talk to Norvelo and check on its work from anywhere. The app connects to Norvelo on your Windows PC, so install it there first.</p>' +
+      '<div style="display:grid;gap:10px">' + getApp +
+      '<button type="button" class="btn ' + (android && apk ? 'b2' : 'b1') + '" data-m="send">Send the PC download to my computer</button>' +
+      '<button type="button" class="btn b2" data-m="close">Close</button></div>';
     if (box.showModal) box.showModal(); else box.setAttribute('open', '');
   }
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-link="download"]'); if (!a) return;
-    e.preventDefault(); show();
-  }, true);
-  for (const a of document.querySelectorAll('a[data-link="download"]')) if (/Download free for Windows/.test(a.textContent)) a.textContent = 'Get it for your Windows PC';
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-link="download"]'); if (!a) return; e.preventDefault(); show(); }, true);
 })();
