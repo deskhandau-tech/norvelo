@@ -10,5 +10,5 @@ window.NORVELO = {
   price: 29,
   // The thin offer bar at the top of every page. It only shows while on is true and before the "until" date.
   // The code must exist in Polar first (Products → Discounts), with the same amount off.
-  offer: { on: false, code: 'LAUNCH', price: 19, until: '2027-01-31', text: 'Launch offer' }
+  offer: { on: true, code: 'LAUNCH', price: 18.85, until: '2027-01-31', text: 'Launch offer' }
 };
