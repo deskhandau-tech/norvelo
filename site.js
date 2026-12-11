@@ -66,3 +66,46 @@
     if (key || !api) open();
   }
 })();
+
+// On a phone or tablet, the Download buttons don't fetch the Windows installer (a large file that can't run there).
+// Instead a short note explains it's for Windows PCs and offers to send the link to their PC.
+(() => {
+  const ua = navigator.userAgent || '';
+  const mobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!mobile) return;
+  const link = 'https://norvelo.app/';
+  let box = null;
+  function show() {
+    if (!box) {
+      box = document.createElement('dialog');
+      box.setAttribute('aria-labelledby', 'mdl-t');
+      box.style.cssText = 'max-width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif';
+      box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">Norvelo runs on a Windows PC</h2>' +
+        '<p style="margin:0 0 18px;color:var(--dim)">This download is for your computer, not your phone. Open <b style="color:var(--ink)">norvelo.app</b> on your Windows PC to get it.</p>' +
+        '<div style="display:grid;gap:10px"><button type="button" class="btn b1" data-m="send">Send the link to my PC</button>' +
+        '<button type="button" class="btn b2" data-m="copy">Copy the link</button>' +
+        '<button type="button" class="btn b2" data-m="close">Close</button></div>' +
+        '<p class="note" data-m="msg" style="margin:12px 0 0;min-height:1.4em"></p>';
+      document.body.appendChild(box);
+      const say = (t) => { box.querySelector('[data-m="msg"]').textContent = t; };
+      box.addEventListener('click', async (e) => {
+        if (e.target === box) return box.close();
+        const b = e.target.closest('button[data-m]'); if (!b) return;
+        if (b.dataset.m === 'close') return box.close();
+        if (b.dataset.m === 'send') {
+          if (navigator.share) { try { await navigator.share({ title: 'Norvelo for Windows', text: 'Download Norvelo on my PC:', url: link }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+          location.href = 'mailto:?subject=' + encodeURIComponent('Norvelo for my PC') + '&body=' + encodeURIComponent('Download Norvelo on my Windows PC: ' + link);
+          return;
+        }
+        if (b.dataset.m === 'copy') { try { await navigator.clipboard.writeText(link); say('Copied. Paste it into a browser on your PC.'); } catch { say(link); } }
+      });
+    }
+    box.querySelector('[data-m="msg"]').textContent = '';
+    if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-link="download"]'); if (!a) return;
+    e.preventDefault(); show();
+  }, true);
+  for (const a of document.querySelectorAll('a[data-link="download"]')) if (/Download free for Windows/.test(a.textContent)) a.textContent = 'Get it for your Windows PC';
+})();
