@@ -284,16 +284,22 @@ p{margin:0}a{color:var(--cy)}
     <p class="note" style="margin-top:14px">Not sure? Install Free and see how it runs on your PC before you buy.</p>
   </div>
   <div><h3 style="margin-bottom:12px">If Windows warns you when installing</h3>
-    <p style="color:var(--dim);margin-bottom:16px">This is normal for a new app. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+    <p style="color:var(--dim);margin-bottom:16px">Click <b>More info</b>, then <b>Run anyway</b>.</p>
     <div class="ss" role="img" aria-label="Drawing of the Windows warning, with More info and Run anyway marked">
       <div class="hd">Windows protected your PC</div>
       <div class="bd"><p>Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p><span class="ml">More info</span><p style="color:var(--dim)">App: Norvelo-Setup.exe</p></div>
       <div class="ft"><span class="ra">Run anyway</span><span>Don't run</span></div>
     </div>
+    <details class="why"><summary>Why does Windows ask this?</summary>
+      <p>Windows shows this box for any app it hasn't seen many times before. It's a general caution, not a sign that something is wrong.</p>
+      <p>Microsoft offers app makers a paid way to be recognised: a yearly code-signing certificate, then a period of many downloads while Windows builds up trust in the app. That cost goes into the price of the software.</p>
+      <p>We chose to keep Norvelo affordable at the start, so for now Windows asks you to confirm when you install it.</p>
+    </details>
   </div>
 </div></section>
 
 <style>
+.why{margin-top:14px;font-size:13px;color:var(--dim);opacity:.75}.why summary{cursor:pointer;display:inline;text-decoration:underline;text-underline-offset:3px}.why[open]{opacity:.95}.why p{margin:8px 0 0;max-width:60ch;line-height:1.55}
 .faq{background:var(--soft);border-top:1px solid var(--line)}
 .qs{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .qs details{border-bottom:1px solid var(--line);padding:16px 0}
