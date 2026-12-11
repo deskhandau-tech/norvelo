@@ -62,21 +62,21 @@
     let refData = null;
     const td = (t, r) => '<td style="padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top' + (r ? ';text-align:right' : '') + '">' + t + '</td>';
     const th = (t) => '<th style="text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);font-weight:600">' + t + '</th>';
-    const refs = async () => { if (!api) return; try { refData = await call('/admin/referrals'); } catch (e) { $('refs').textContent = e.message; return; }
+    const refs = async () => { if (!api || !$('refs')) return; try { refData = await call('/admin/referrals'); } catch (e) { $('refs').textContent = e.message; return; }
       const d = refData; const f = d.friends || []; const cnt = (s) => f.filter((x) => x.s === s).length; const paidC = f.filter((x) => x.s === 'paid').reduce((a, x) => a + (x.paidCents || d.rewardCents), 0);
       const btn = (x, act, t) => '<button class="btn b2" style="min-height:32px;padding:0 10px;font-size:13.5px" data-ref="' + esc(act) + '" data-order="' + esc(x.order) + '">' + t + '</button>';
       $('refs').innerHTML = '<p class="note" style="font-size:15px">' + (d.on ? 'On.' : '<b>Ended</b> (REF_ON is 0).') + ' ' + (d.referrers || []).length + ' people sharing · ' + f.filter((x) => ['pending', 'paying', 'paid', 'capped', 'manual'].includes(x.s)).length + ' friends bought · ' + cnt('paid') + ' rewards paid (US$' + (paidC / 100).toFixed(2) + ') · ' + cnt('pending') + ' waiting · <b>' + cnt('manual') + ' need you</b></p>' +
         '<h3 style="margin-top:18px">People sharing</h3><table style="border-collapse:collapse;margin-top:6px;font-size:14.5px"><tr>' + th('Code') + th('Email') + th('Visits') + th('Checkouts') + th('Friends bought') + th('Paid back') + '</tr>' +
         (d.referrers || []).map((r) => '<tr>' + td('<code>' + esc(r.code) + '</code>') + td(esc(r.email)) + td(r.clicks, 1) + td(r.checkouts, 1) + td(r.friends, 1) + td(esc(r.back), 1) + '</tr>').join('') + '</table>' +
         '<h3 style="margin-top:22px">Friends\' purchases</h3><table style="border-collapse:collapse;margin-top:6px;font-size:14.5px"><tr>' + th('Bought') + th('Code') + th('Friend') + th('Status') + th('Pay date') + th('') + '</tr>' +
-        f.map((x) => '<tr>' + td(day(x.paidAt)) + td('<code>' + esc(x.code) + '</code>') + td(esc(x.email)) + td('<b>' + esc(ST[x.s] || x.s) + '</b>' + (x.note || x.error ? '<br><span class="note">' + esc(x.error || x.note) + '</span>' : '')) + td(x.s === 'paid' ? day(x.paidOut) : day(x.due)) +
+        f.map((x) => '<tr>' + td(day(x.paidAt)) + td('<code>' + esc(x.code) + '</code>') + td(esc(x.email)) + td('<b>' + esc(ST[x.s] || x.s) + '</b>' + (x.note || x.error ? '<br><span class="note">' + esc(x.error || x.note) + '</span>' : '')) + td(x.s === 'paid' ? day(x.paidOut) : x.s === 'pending' || x.s === 'paying' ? day(x.due) : '—') +
           td(x.s === 'manual' ? btn(x, 'paid', 'Mark paid by hand') + ' ' + btn(x, 'retry', 'Try again') + ' ' + btn(x, 'cancel', 'Cancel') : x.s === 'pending' || x.s === 'capped' ? btn(x, 'cancel', 'Cancel') : x.s === 'void' ? btn(x, 'retry', 'Try again') : '') + '</tr>').join('') + '</table>' +
         '<details style="margin-top:18px"><summary>Payout log (latest 100)</summary><pre style="white-space:pre-wrap;font-size:13px">' + esc((d.logs || []).map((l) => new Date(l.at).toISOString().slice(0, 16).replace('T', ' ') + '  ' + l.kind + '  ' + (l.code || '') + ' ' + (l.order || '') + (l.msg ? '  ' + l.msg : '') + (l.done ? '  ' + JSON.stringify(l.done) : '')).join('\n')) + '</pre></details>'; };
-    $('refs').addEventListener('click', async (e) => { const b = e.target.closest('button[data-ref]'); if (!b) return;
+    if ($('refs')) $('refs').addEventListener('click', async (e) => { const b = e.target.closest('button[data-ref]'); if (!b) return;
       if (b.dataset.ref !== 'retry' && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; return; }
       try { await call('/admin/ref-action', { order: b.dataset.order, act: b.dataset.ref }); $('refmsg').textContent = 'Done.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
-    $('refrun').addEventListener('click', async () => { $('refmsg').textContent = 'Paying…'; try { const r = await call('/admin/ref-run', {}); $('refmsg').textContent = r.due ? 'Due: ' + r.due + '. Done: ' + JSON.stringify(r.done) : 'Nothing is due today.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
-    $('refcopy').addEventListener('click', async () => { const list = ((refData && refData.friends) || []).filter((x) => x.s === 'manual'); const t = list.map((x) => 'US$5 to the owner of code ' + x.code + ' (friend order ' + x.order + ', bought ' + day(x.paidAt) + ')' + (x.error ? ' - ' + x.error : '')).join('\n');
+    if ($('refrun')) $('refrun').addEventListener('click', async () => { $('refmsg').textContent = 'Paying…'; try { const r = await call('/admin/ref-run', {}); $('refmsg').textContent = r.due ? 'Due: ' + r.due + '. Done: ' + JSON.stringify(r.done) : 'Nothing is due today.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
+    if ($('refcopy')) $('refcopy').addEventListener('click', async () => { const list = ((refData && refData.friends) || []).filter((x) => x.s === 'manual'); const t = list.map((x) => 'US$5 to the owner of code ' + x.code + ' (friend order ' + x.order + ', bought ' + day(x.paidAt) + ')' + (x.error ? ' - ' + x.error : '')).join('\n');
       try { await navigator.clipboard.writeText(t || 'Nothing to pay by hand.'); $('refmsg').textContent = 'Copied ' + list.length + '.'; } catch { $('refmsg').textContent = t || 'Nothing to pay by hand.'; } });
     $('go').addEventListener('click', () => { key = $('k').value.trim(); open(); });
     $('k').addEventListener('keydown', (e) => { if (e.key === 'Enter') { key = $('k').value.trim(); open(); } });
@@ -125,4 +125,38 @@
     if (box.showModal) box.showModal(); else box.setAttribute('open', '');
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('a[data-link="download"]'); if (!a) return; e.preventDefault(); show(); }, true);
+})();
+
+// Refer a friend: norvelo.app/?r=CODE (or norvelo.app/r/CODE, which 404.html sends here) remembers the friend's code
+// for 60 days, and every Buy button then goes to a Polar checkout with the friend's 20% off already applied.
+(() => {
+  const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, ''); if (!api) return;
+  const KEY = 'nv_ref', KEEP = 60 * 86400000; const ok = (c) => /^[A-Z0-9]{4,12}$/.test(c || '');
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { saved = null; }
+  if (saved && (!ok(saved.code) || !(Date.now() - saved.at < KEEP))) { saved = null; try { localStorage.removeItem(KEY); } catch { /* fine */ } }
+  const u = new URL(location.href); const fresh = String(u.searchParams.get('r') || '').trim().toUpperCase();
+  if (u.searchParams.has('r')) { u.searchParams.delete('r'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  function paint(code) {
+    const full = Number(C.price) || 29; const off = (Math.round(full * 80) / 100).toFixed(2);
+    for (const a of document.querySelectorAll('a[data-link="buy"]')) {
+      if (a.classList.contains('has-ref')) continue;
+      a.href = api + '/ref/go/' + code; a.rel = 'noopener'; a.removeAttribute('target');
+      a.textContent = 'Buy Pro, US$' + off;
+      a.classList.add('has-ref'); a.setAttribute('aria-label', a.textContent + ', 20% off from your friend');
+      const pill = document.createElement('span'); pill.className = 'refpill'; pill.setAttribute('aria-hidden', 'true'); pill.textContent = '20% off from your friend'; a.appendChild(pill);
+    }
+    const amt = document.querySelector('.tier.pro .amt');
+    if (amt) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + off + '<small style="display:block;margin-top:6px;white-space:normal">One-time. 20% off from your friend.</small>';
+    if (!document.getElementById('refcss')) { const st = document.createElement('style'); st.id = 'refcss';
+      st.textContent = 'a.btn.has-ref{position:relative;overflow:visible}.refpill{position:absolute;top:-11px;right:-8px;background:#16a34a;color:#fff;font:600 11.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}.nav .refpill{display:none}';
+      document.head.appendChild(st); }
+  }
+  // After the page's own scripts: index.html sets the Buy links again in an inline script that runs after this file.
+  const apply = (code) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => paint(code)) : paint(code));
+  if (ok(fresh) && (!saved || saved.code !== fresh)) {
+    fetch(api + '/ref/click', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: fresh }) }).then((r) => r.json()).then((j) => {
+      if (j && j.valid) { try { localStorage.setItem(KEY, JSON.stringify({ code: fresh, at: Date.now() })); } catch { /* private window: works for this visit */ } apply(fresh); }
+      else if (saved) apply(saved.code);
+    }).catch(() => { if (saved) apply(saved.code); });
+  } else if (saved) apply(saved.code);
 })();
