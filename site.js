@@ -160,3 +160,38 @@
     }).catch(() => { if (saved) apply(saved.code); });
   } else if (saved) apply(saved.code);
 })();
+
+// The offer bar: a thin line across the top of every page while an offer is switched on in config.js.
+// Buy buttons then open checkout with the code filled in. A friend's referral price takes priority.
+(() => {
+  const C = window.NORVELO || {}; const o = C.offer || {};
+  if (!o.on || !o.code || !o.price) return;
+  const end = new Date(String(o.until || '') + 'T23:59:59');
+  if (!(end > new Date())) return;
+  const full = Number(C.price) || 29;
+  const when = end.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  const st = document.createElement('style');
+  st.textContent = '.offerbar{background:var(--ink);color:var(--bg);font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 44px 8px 16px;position:relative}' +
+    '.offerbar b{font-weight:700}.offerbar code{font:700 13px ui-monospace,monospace;background:color-mix(in srgb,var(--bg) 18%,transparent);padding:2px 7px;border-radius:6px;margin:0 2px}' +
+    '.offerbar a{color:inherit;text-underline-offset:3px}.offerbar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:18px;opacity:.7;cursor:pointer;padding:4px 8px}';
+  document.head.appendChild(st);
+  const go = () => {
+    let shut = false; try { shut = sessionStorage.getItem('offerClosed') === o.code; } catch { /* fine */ }
+    if (!shut) {
+      const bar = document.createElement('div'); bar.className = 'offerbar'; bar.setAttribute('role', 'note');
+      bar.innerHTML = '<b>' + String(o.text || 'Offer') + ':</b> Norvelo Pro for <b>US$' + o.price + '</b> <s style="opacity:.6">US$' + full + '</s> until ' + when + '. Code <code>' + String(o.code) + '</code> <a href="index.html#pricing">Get it</a>' +
+        '<button type="button" aria-label="Hide this offer">×</button>';
+      bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('offerClosed', o.code); } catch { /* fine */ } });
+      document.body.prepend(bar);
+    }
+    for (const a of document.querySelectorAll('a[data-link="buy"]')) {
+      if (a.classList.contains('has-ref')) continue;
+      try { const u = new URL(C.buy); u.searchParams.set('discount_code', o.code); a.href = u.toString(); } catch { /* keep the normal link */ }
+      if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*[\d.]+/, 'US$' + o.price);
+    }
+    const amt = document.querySelector('.tier.pro .amt');
+    if (amt && !document.querySelector('a.has-ref')) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + o.price + '<small style="display:block;margin-top:6px;white-space:normal">One-time. ' + String(o.text || 'Offer') + ' until ' + when + '.</small>';
+  };
+  // After index.html's own inline script sets the Buy links.
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
