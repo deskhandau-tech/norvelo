@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /t/
 
 Sitemap: https://norvelo.app/sitemap.xml
