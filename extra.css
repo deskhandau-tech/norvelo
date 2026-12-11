@@ -54,3 +54,7 @@ form.fb textarea{min-height:150px;resize:vertical}
 .voices{display:grid;gap:10px}.voices button{border-radius:12px;display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left}
 .voices small{font-weight:400;color:var(--dim)}.voices button[aria-pressed=true] small{color:inherit;opacity:.75}
 @media(max-width:860px){.try .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.vlang{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px}.vlang-l{color:var(--dim);margin-right:4px}
+.vlang button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+.vlang button:hover{color:inherit}.vlang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
