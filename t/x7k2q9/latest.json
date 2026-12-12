@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 25,
+  "versionCode": 26,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "703c953f2fe3b807cc1d877d2a567cef06b29f41b743ed9e6cde097b8df591ef",
-  "size": 14067289,
-  "notes": "Test build 25. New: Wake word. Switch it on in Talk, then say \"Hey\" and your assistant's name to start talking, while the app is open on the screen.",
-  "minWeb": 25,
+  "sha256": "da7d251fcbbd738324402414e014fea4c37e56983045e674df8b92defdf9afc8",
+  "size": 14067437,
+  "notes": "Test build 26. New: Wake word. Switch it on in Talk, then say \"Hey\" and your assistant's name to start talking, while the app is open on the screen.",
+  "minWeb": 26,
   "nativeHash": "6de64d7633184ae3fa4dfc3a2ac4e3865827db974ce5793282a297c8d90e0fc8",
   "web": {
-    "version": 25,
-    "url": "https://norvelo.app/t/x7k2q9/web/25.zip",
-    "sha256": "e67232b83cb468b063bc256f50b75af3869f662034e44c2253827008a15cd03f",
-    "sig": "MEUCIQDh66sxjQHwl1Xm/hqu4ukF4Hnr+GaINsv0o6FcXXsZNgIgC5B/cfnr0PKbkqZP3SnEj0guVK7AOoyvO45uTLip7N0=",
-    "minVersionCode": 25
+    "version": 26,
+    "url": "https://norvelo.app/t/x7k2q9/web/26.zip",
+    "sha256": "0701ee59cb0f9668960aa517bf000cae9f926daacac8799dde5f83936adc1b35",
+    "sig": "MEUCIBJeQpSLI5Bx6urOJMi+8q64wQeSHOxoeiQMCBbinQBCAiEA2kuRWcRWaviqab7CFnzDwYA/zXQHH71FUaFUZoh7HHY=",
+    "minVersionCode": 26
   },
   "channel": "test"
 }
