@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 26,
+  "versionCode": 28,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "da7d251fcbbd738324402414e014fea4c37e56983045e674df8b92defdf9afc8",
-  "size": 14067437,
-  "notes": "Test build 26. New: Wake word. Switch it on in Talk, then say \"Hey\" and your assistant's name to start talking, while the app is open on the screen.",
-  "minWeb": 26,
+  "sha256": "e1beafdd250977927fe978ffb03696cb18597cb0138bba43bdc5d532ff5d8469",
+  "size": 14087245,
+  "notes": "Test build 28. New: Sign in to websites from your phone. In More, Websites, press Sign in next to a site: your PC shows you only its sign-in window, and your passwords stay on the PC. Also new: Wake word on Talk.",
+  "minWeb": 28,
   "nativeHash": "6de64d7633184ae3fa4dfc3a2ac4e3865827db974ce5793282a297c8d90e0fc8",
   "web": {
-    "version": 26,
-    "url": "https://norvelo.app/t/x7k2q9/web/26.zip",
-    "sha256": "0701ee59cb0f9668960aa517bf000cae9f926daacac8799dde5f83936adc1b35",
-    "sig": "MEUCIBJeQpSLI5Bx6urOJMi+8q64wQeSHOxoeiQMCBbinQBCAiEA2kuRWcRWaviqab7CFnzDwYA/zXQHH71FUaFUZoh7HHY=",
-    "minVersionCode": 26
+    "version": 28,
+    "url": "https://norvelo.app/t/x7k2q9/web/28.zip",
+    "sha256": "f186f02f43df6243d6c0101bcc851fae1aedc4d20b416d40521b9d7f5e88bab9",
+    "sig": "MEUCIHuKlD+ufXn0kxMPUNyVIHG6FzkLvLLk8M8g25mmtzr8AiEAs7g5OEBtdoZg0fCy5tWjJRcVe4gjH8pJNKGwHXP14so=",
+    "minVersionCode": 28
   },
   "channel": "test"
 }
