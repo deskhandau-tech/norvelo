@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 28,
+  "versionCode": 29,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "e1beafdd250977927fe978ffb03696cb18597cb0138bba43bdc5d532ff5d8469",
-  "size": 14087245,
-  "notes": "Test build 28. New: Sign in to websites from your phone. In More, Websites, press Sign in next to a site: your PC shows you only its sign-in window, and your passwords stay on the PC. Also new: Wake word on Talk.",
-  "minWeb": 28,
-  "nativeHash": "6de64d7633184ae3fa4dfc3a2ac4e3865827db974ce5793282a297c8d90e0fc8",
+  "sha256": "85216624b62364b86aed51d611bea5383323c4aec848109b7c5458048cb37940",
+  "size": 14088700,
+  "notes": "Test build 29. New: Sign in to websites from your phone. In More, Websites, press Sign in next to a site: your PC shows you only its sign-in window, and your passwords stay on the PC. Also new: Wake word on Talk.",
+  "minWeb": 29,
+  "nativeHash": "d7869b90d7eaea359c1e77a02071f877a960243a3d56fbfb8d07cd56757147f3",
   "web": {
-    "version": 28,
-    "url": "https://norvelo.app/t/x7k2q9/web/28.zip",
-    "sha256": "f186f02f43df6243d6c0101bcc851fae1aedc4d20b416d40521b9d7f5e88bab9",
-    "sig": "MEUCIHuKlD+ufXn0kxMPUNyVIHG6FzkLvLLk8M8g25mmtzr8AiEAs7g5OEBtdoZg0fCy5tWjJRcVe4gjH8pJNKGwHXP14so=",
-    "minVersionCode": 28
+    "version": 29,
+    "url": "https://norvelo.app/t/x7k2q9/web/29.zip",
+    "sha256": "14f9645b741247c5725dae858bba75d4d90182eb635860b089488ef51f7b9e74",
+    "sig": "MEYCIQCcFWgpIYfcHfEFOj3gdKpp1RPKG3pFXmiOk6qyZdYu7wIhAPVCyIzYmwqPKJxGOhE9nGAjYOCNsgr/fB+cwx5eVDAI",
+    "minVersionCode": 29
   },
   "channel": "test"
 }
