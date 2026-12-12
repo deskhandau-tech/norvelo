@@ -11,3 +11,5 @@ footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
 footer h3{font:600 14px Inter,sans-serif;color:var(--ink);margin-bottom:10px;letter-spacing:0}
 footer a{color:var(--dim);text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--ink)}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+.brand .tm{font-size:.5em;vertical-align:super;margin-left:1px;font-weight:600;opacity:.8}
