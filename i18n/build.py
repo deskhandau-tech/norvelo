@@ -296,7 +296,7 @@ BLOCK = re.compile(r'<!--i18n-->.*?<!--/i18n-->\n?|<!--lang-->.*?<!--/lang-->', 
 def source(page):
     s = open(os.path.join(ROOT, page), encoding='utf-8').read()
     s = BLOCK.sub('', s)
-    return re.sub(r'<script src="[^"]*lang\.js"></script>', '', s)
+    return re.sub(r'<script src="(?:[^"]*/)?lang\.js"></script>', '', s)
 
 
 def with_notes(s, page, lang):
