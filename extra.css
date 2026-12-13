@@ -58,3 +58,51 @@ form.fb textarea{min-height:150px;resize:vertical}
 .vlang{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px}.vlang-l{color:var(--dim);margin-right:4px}
 .vlang button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 .vlang button:hover{color:inherit}.vlang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* the language picker in the top bar (plain links inside <details>; lang.js remembers the choice) */
+.lang{position:relative;font-size:15px}
+.lang summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;margin-inline-start:2px}
+.lang summary:hover,.lang[open] summary{border-color:var(--cy)}
+.lang svg{fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;margin:0;padding:8px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:340px;max-height:min(70vh,520px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px -16px rgba(12,18,34,.4)}
+.lang li a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:400 15px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.lang li a:hover{background:var(--soft)}
+.lang li a[aria-current]{font-weight:600;background:var(--soft)}
+.lang li a[aria-current]::after{content:"\2713";margin-inline-start:8px;color:var(--cy)}
+/* the top bar keeps brand, links, picker and button on one row; when links run long they wrap inside their own space */
+.brand,.brand svg,.nav .btn,.lang{flex:none}
+@media(min-width:901px){.nav .wrap{flex-wrap:nowrap}.nav nav{justify-content:flex-end;row-gap:2px;flex:0 1 auto}}
+@media(max-width:900px){.nav nav{order:3;width:100%;gap:6px 16px}}
+@media(min-width:901px) and (max-width:1100px){.nav .wrap{gap:14px}.nav nav{column-gap:13px}}
+@media(max-width:1040px){.lang summary{padding:0;width:40px;justify-content:center}.lang summary span,.lang summary::after{display:none}}
+@media(max-width:400px){.nav .wrap{gap:8px}.brand{gap:8px;font-size:17px}.brand svg{width:28px;height:28px}.nav .btn{padding:0 12px;font-size:14px}}
+@media(max-width:560px){.nav .wrap{gap:10px}.lang{position:static}.lang ul{inset-inline:12px;width:auto;top:calc(100% + 6px)}}
+/* the one-line "also in your language" suggestion on a first visit */
+.langbar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink);font:500 14px/1.4 Inter,system-ui,sans-serif;padding:8px 44px;position:relative;text-align:center}
+.langbar a{font-weight:600}
+.langbar button{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:18px;opacity:.7;cursor:pointer;padding:4px 8px}
+/* small notes that only translated pages carry */
+.vnote{margin-top:8px}.page .lead:has(+.trnote){margin-bottom:10px}.page .trnote{margin:0 0 34px;font-size:14px}
+/* translated pages: long button texts may wrap, tall scripts need more line height */
+html[data-home] .btn{white-space:normal;text-align:center;padding-block:8px}
+html[data-home] .nav .btn{white-space:nowrap}
+html[data-home] .tier .amt{white-space:normal}
+html:is(:lang(ar),:lang(he),:lang(hi),:lang(th),:lang(ja),:lang(zh),:lang(ko),:lang(vi)) :is(h1,h2,h3){letter-spacing:0;line-height:1.3}
+html:lang(ja) :is(h1,h2,h3,p,li){word-break:auto-phrase}
+/* right-to-left languages (Arabic, Hebrew) */
+[dir=rtl] .brand{margin-right:0;margin-left:auto}
+[dir=rtl] .brand .tm{margin-left:0;margin-right:-9px}
+[dir=rtl] .page ul,[dir=rtl] .page ol,[dir=rtl] .doc ul,[dir=rtl] .doc ol{padding-left:0;padding-right:22px}
+[dir=rtl] .vlist ol{padding-left:0;padding-right:20px}
+[dir=rtl] .req th,[dir=rtl] .req td{text-align:right;padding:12px 0 12px 10px}
+[dir=rtl] .pick th,[dir=rtl] .pick td{text-align:right;padding:12px 0 12px 12px}
+[dir=rtl] .route li{padding:0 0 0 14px}
+[dir=rtl] .route li::before{left:0;right:28px}
+@media(max-width:820px){[dir=rtl] .route li{padding:0}[dir=rtl] .route li::before{right:27px;left:auto}}
+[dir=rtl] .wside{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .me,[dir=rtl] .stage .me{border-radius:14px 14px 14px 4px}
+[dir=rtl] .caption{text-align:left}
+[dir=rtl] .voices button{text-align:right}
+[dir=rtl] .hp{left:auto;right:-9999px}

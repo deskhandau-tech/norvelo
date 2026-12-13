@@ -1,3 +1,8 @@
+// Text in other languages: on a translated page, /<language>/t.js fills window.NVT before this file runs.
+// T(text, { name: value }) gives the text in the page's language, or the English when there is none.
+window.T = (s, v) => { let o = (window.NVT && window.NVT[s]) || s; if (v) for (const k in v) o = o.split('{' + k + '}').join(v[k]); return o; };
+window.NVHOME = document.documentElement.getAttribute('data-home') || '/';
+window.NVLANG = document.documentElement.lang || 'en';
 // Shared by every page: the buttons' links, the contact address, the review form, public reviews and the admin page.
 (() => {
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
@@ -9,28 +14,29 @@
     if (!/^https:\/\/github\.com\//.test(u || '')) return;
     for (const a of document.querySelectorAll('a[data-link="download"]')) { a.href = u; a.removeAttribute('target'); }
   }).catch(() => { /* the release page link stays */ });
-  for (const a of document.querySelectorAll('a[data-mail]')) { a.href = 'mailto:' + C.email; if (/^(email us|contact)$/i.test(a.textContent.trim()) && a.closest('main')) a.textContent = C.email; }
+  // In the page text the link shows the address itself. On translated pages the wording stays and the address follows it.
+  for (const a of document.querySelectorAll('a[data-mail]')) { a.href = 'mailto:' + C.email; if (!a.closest('main')) continue; if (window.NVT) a.textContent = a.textContent.trim() + ' (' + C.email + ')'; else if (/^(email us|contact)$/i.test(a.textContent.trim())) a.textContent = C.email; }
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
-  const day = (t) => { try { return new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return ''; } };
+  const day = (t) => { try { return new Date(t).toLocaleDateString(window.NVT ? NVLANG : undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return ''; } };
 
   // ----- the review form -----
   const fb = document.getElementById('fb');
   if (fb) {
     let picked = 0; const pick = document.getElementById('pick'), msg = document.getElementById('fbmsg');
-    for (let i = 1; i <= 5; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', i + (i === 1 ? ' star' : ' stars')); b.setAttribute('aria-pressed', 'false');
+    for (let i = 1; i <= 5; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', window.NVT ? T('{n} out of 5 stars', { n: i }) : i + (i === 1 ? ' star' : ' stars')); b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', () => { picked = picked === i ? 0 : i; [...pick.children].forEach((x, j) => x.setAttribute('aria-pressed', String(j < picked))); }); pick.appendChild(b); }
     fb.addEventListener('submit', async (e) => {
       e.preventDefault(); const f = new FormData(fb); const text = String(f.get('text') || '').trim();
       msg.className = 'msgline';
-      if (text.length < 5) { msg.textContent = 'Please write a few words first.'; msg.classList.add('bad'); return; }
+      if (text.length < 5) { msg.textContent = T('Please write a few words first.'); msg.classList.add('bad'); return; }
       const body = { kind: f.get('kind'), stars: picked, text, name: String(f.get('name') || '').trim(), email: String(f.get('email') || '').trim(), public: !!f.get('public'), website: f.get('website') };
-      if (!api) { location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Norvelo ' + body.kind + (picked ? ' (' + picked + ' stars)' : '')) + '&body=' + encodeURIComponent(text + (body.name ? '\n\n' + body.name : '')); msg.textContent = 'Your email app should open with the message ready to send.'; return; }
-      msg.textContent = 'Sending…';
+      if (!api) { location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Norvelo ' + body.kind + (picked ? ' (' + picked + ' stars)' : '')) + '&body=' + encodeURIComponent(text + (body.name ? '\n\n' + body.name : '')); msg.textContent = T('Your email app should open with the message ready to send.'); return; }
+      msg.textContent = T('Sending…');
       try { const r = await fetch(api + '/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(j.error || 'It could not be sent.');
-        fb.reset(); picked = 0; [...pick.children].forEach((x) => x.setAttribute('aria-pressed', 'false')); msg.textContent = 'Sent. Thank you.'; msg.classList.add('ok');
-      } catch (err) { msg.textContent = String(err.message || 'It could not be sent.') + ' You can also email ' + C.email + '.'; msg.classList.add('bad'); }
+        if (!r.ok) throw new Error((!window.NVT && j.error) || T('It could not be sent.'));
+        fb.reset(); picked = 0; [...pick.children].forEach((x) => x.setAttribute('aria-pressed', 'false')); msg.textContent = T('Sent. Thank you.'); msg.classList.add('ok');
+      } catch (err) { msg.textContent = (window.NVT ? T('It could not be sent.') : String(err.message || 'It could not be sent.')) + ' ' + T('You can also email {email}.', { email: C.email }); msg.classList.add('bad'); }
     });
   }
 
@@ -38,8 +44,8 @@
   const revs = document.getElementById('reviews');
   if (revs && api) fetch(api + '/reviews').then((r) => r.json()).then((j) => {
     const list = (j && j.reviews) || []; if (!list.length) return;
-    revs.querySelector('.avg').innerHTML = '<span class="stars" aria-hidden="true">' + stars(Math.round(j.average)) + '</span> ' + Number(j.average).toFixed(1) + ' from ' + j.count + (j.count === 1 ? ' review' : ' reviews');
-    revs.querySelector('.rgrid').innerHTML = list.slice(0, 6).map((x) => '<article><div class="stars" role="img" aria-label="' + x.stars + ' out of 5 stars">' + stars(x.stars) + '</div><p>' + esc(x.text) + '</p><div class="who">' + esc(x.name || 'A Norvelo user') + ' · ' + day(x.at) + '</div></article>').join('');
+    revs.querySelector('.avg').innerHTML = '<span class="stars" aria-hidden="true">' + stars(Math.round(j.average)) + '</span> ' + (window.NVT ? Number(j.average).toFixed(1) + ' · ' + T('Reviews: {n}', { n: j.count }) : Number(j.average).toFixed(1) + ' from ' + j.count + (j.count === 1 ? ' review' : ' reviews'));
+    revs.querySelector('.rgrid').innerHTML = list.slice(0, 6).map((x) => '<article><div class="stars" role="img" aria-label="' + T('{n} out of 5 stars', { n: x.stars }) + '">' + stars(x.stars) + '</div><p>' + esc(x.text) + '</p><div class="who">' + esc(x.name || T('A Norvelo user')) + ' · ' + day(x.at) + '</div></article>').join('');
     revs.hidden = false;
   }).catch(() => {});
 
@@ -96,13 +102,13 @@
   const android = /Android/i.test(ua);
   const mobile = ios || android || (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobile|Silk|Kindle/i.test(ua);
   if (!mobile) return;
-  const pcLink = 'https://norvelo.app/';
+  const pcLink = 'https://norvelo.app' + NVHOME;
   let apk = '';   // filled in when the phone app is published
   const links = [...document.querySelectorAll('a[data-link="download"]')];
-  for (const a of links) a.textContent = /for Windows/.test(a.textContent) ? 'Get the phone app' : 'Phone app';
+  for (const a of links) a.textContent = a.closest('.hero') ? T('Get the phone app') : T('Phone app');
   if (android) fetch('/phone/latest.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && /^https:\/\/norvelo\.app\//.test(j.url || '')) apk = j.url; }).catch(() => {});
   let box = null;
-  const css = 'max-width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif';
+  const css = 'max-width:min(420px,92vw);overflow-wrap:anywhere;border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif';
   function show() {
     if (!box) { box = document.createElement('dialog'); box.setAttribute('aria-labelledby', 'mdl-t'); box.style.cssText = css; document.body.appendChild(box);
       box.addEventListener('click', async (e) => {
@@ -110,18 +116,18 @@
         const b = e.target.closest('[data-m]'); if (!b) return;
         if (b.dataset.m === 'close') return box.close();
         if (b.dataset.m === 'send') {
-          if (navigator.share) { try { await navigator.share({ title: 'Norvelo for Windows', text: 'Download Norvelo on my PC:', url: pcLink }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
-          location.href = 'mailto:?subject=' + encodeURIComponent('Norvelo for my PC') + '&body=' + encodeURIComponent('Download Norvelo on my Windows PC: ' + pcLink);
+          if (navigator.share) { try { await navigator.share({ title: T('Norvelo for Windows'), text: T('Download Norvelo on my PC:'), url: pcLink }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+          location.href = 'mailto:?subject=' + encodeURIComponent(T('Norvelo for Windows')) + '&body=' + encodeURIComponent(T('Download Norvelo on my PC:') + ' ' + pcLink);
         }
       });
     }
-    const getApp = android && apk ? '<a class="btn b1" data-m="apk" href="' + apk + '">Download the phone app</a>'
-      : '<p style="margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">' + (ios ? 'The iPhone app is on its way.' : 'The phone app is coming very soon.') + '</p>';
-    box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">The Norvelo phone app</h2>' +
-      '<p style="margin:0 0 18px;color:var(--dim)">Talk to Norvelo and check on its work from anywhere. The app connects to Norvelo on your Windows PC, so install it there first.</p>' +
+    const getApp = android && apk ? '<a class="btn b1" data-m="apk" href="' + apk + '">' + T('Download the phone app') + '</a>'
+      : '<p style="margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">' + (ios ? T('The iPhone app is on its way.') : T('The phone app is coming very soon.')) + '</p>';
+    box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">' + T('The Norvelo phone app') + '</h2>' +
+      '<p style="margin:0 0 18px;color:var(--dim)">' + T('Talk to Norvelo and check on its work from anywhere. The app connects to Norvelo on your Windows PC, so install it there first.') + '</p>' +
       '<div style="display:grid;gap:10px">' + getApp +
-      '<button type="button" class="btn ' + (android && apk ? 'b2' : 'b1') + '" data-m="send">Send the PC download to my computer</button>' +
-      '<button type="button" class="btn b2" data-m="close">Close</button></div>';
+      '<button type="button" class="btn ' + (android && apk ? 'b2' : 'b1') + '" data-m="send">' + T('Send the PC download to my computer') + '</button>' +
+      '<button type="button" class="btn b2" data-m="close">' + T('Close') + '</button></div>';
     if (box.showModal) box.showModal(); else box.setAttribute('open', '');
   }
   document.addEventListener('click', (e) => { const a = e.target.closest('a[data-link="download"]'); if (!a) return; e.preventDefault(); show(); }, true);
@@ -141,14 +147,14 @@
     for (const a of document.querySelectorAll('a[data-link="buy"]')) {
       if (a.classList.contains('has-ref')) continue;
       a.href = api + '/ref/go/' + code; a.rel = 'noopener'; a.removeAttribute('target');
-      a.textContent = 'Buy Pro, US$' + off;
-      a.classList.add('has-ref'); a.setAttribute('aria-label', a.textContent + ', 20% off from your friend');
-      const pill = document.createElement('span'); pill.className = 'refpill'; pill.setAttribute('aria-hidden', 'true'); pill.textContent = '20% off from your friend'; a.appendChild(pill);
+      a.textContent = T('Buy Pro, {price}', { price: 'US$' + off });
+      a.classList.add('has-ref'); a.setAttribute('aria-label', a.textContent + ', ' + T('20% off from your friend'));
+      const pill = document.createElement('span'); pill.className = 'refpill'; pill.setAttribute('aria-hidden', 'true'); pill.textContent = T('20% off from your friend'); a.appendChild(pill);
     }
     const amt = document.querySelector('.tier.pro .amt');
-    if (amt) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + off + '<small style="display:block;margin-top:6px;white-space:normal">One-time. 20% off from your friend.</small>';
+    if (amt) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + off + '<small style="display:block;margin-top:6px;white-space:normal">' + T('One-time.') + ' ' + T('20% off from your friend') + '.</small>';
     if (!document.getElementById('refcss')) { const st = document.createElement('style'); st.id = 'refcss';
-      st.textContent = 'a.btn.has-ref{position:relative;overflow:visible}.refpill{position:absolute;top:-11px;right:-8px;background:#16a34a;color:#fff;font:600 11.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}.nav .refpill{display:none}';
+      st.textContent = 'a.btn.has-ref{position:relative;overflow:visible}.refpill{position:absolute;top:-11px;inset-inline-end:-8px;background:#16a34a;color:#fff;font:600 11.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}.nav .refpill{display:none}';
       document.head.appendChild(st); }
   }
   // After the page's own scripts: index.html sets the Buy links again in an inline script that runs after this file.
@@ -169,18 +175,19 @@
   const end = new Date(String(o.until || '') + 'T23:59:59');
   if (!(end > new Date())) return;
   const full = Number(C.price) || 29;
-  const when = end.toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  const when = end.toLocaleDateString(window.NVT ? NVLANG : undefined, { day: 'numeric', month: 'long' });
+  const name = T(String(o.text || 'Offer'));
   const st = document.createElement('style');
-  st.textContent = '.offerbar{background:var(--ink);color:var(--bg);font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 44px 8px 16px;position:relative}' +
+  st.textContent = '.offerbar{background:var(--ink);color:var(--bg);font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 16px;padding-inline-end:44px;position:relative}' +
     '.offerbar b{font-weight:700}.offerbar code{font:700 13px ui-monospace,monospace;background:color-mix(in srgb,var(--bg) 18%,transparent);padding:2px 7px;border-radius:6px;margin:0 2px}' +
-    '.offerbar a{color:inherit;text-underline-offset:3px}.offerbar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:18px;opacity:.7;cursor:pointer;padding:4px 8px}';
+    '.offerbar a{color:inherit;text-underline-offset:3px}.offerbar s{opacity:.6}.offerbar button{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:18px;opacity:.7;cursor:pointer;padding:4px 8px}';
   document.head.appendChild(st);
   const go = () => {
     let shut = false; try { shut = sessionStorage.getItem('offerClosed') === o.code; } catch { /* fine */ }
     if (!shut) {
       const bar = document.createElement('div'); bar.className = 'offerbar'; bar.setAttribute('role', 'note');
-      bar.innerHTML = '<b>' + String(o.text || 'Offer') + ':</b> Norvelo Pro for <b>US$' + o.price + '</b> <s style="opacity:.6">US$' + full + '</s> until ' + when + '. Code <code>' + String(o.code) + '</code> <a href="index.html#pricing">Get it</a>' +
-        '<button type="button" aria-label="Hide this offer">×</button>';
+      bar.innerHTML = T('<b>{name}:</b> Norvelo Pro for <b>{price}</b> <s>{full}</s> until {date}. Code <code>{code}</code>', { name: name, price: 'US$' + o.price, full: 'US$' + full, date: when, code: String(o.code) }) + ' <a href="' + NVHOME + '#pricing">' + T('Get it') + '</a>' +
+        '<button type="button" aria-label="' + T('Hide this offer') + '">×</button>';
       bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('offerClosed', o.code); } catch { /* fine */ } });
       document.body.prepend(bar);
     }
@@ -190,7 +197,7 @@
       if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*[\d.]+/, 'US$' + o.price);
     }
     const amt = document.querySelector('.tier.pro .amt');
-    if (amt && !document.querySelector('a.has-ref')) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + o.price + '<small style="display:block;margin-top:6px;white-space:normal">One-time. ' + String(o.text || 'Offer') + ' until ' + when + '.</small>';
+    if (amt && !document.querySelector('a.has-ref')) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + o.price + '<small style="display:block;margin-top:6px;white-space:normal">' + T('One-time.') + ' ' + T('{name} until {date}.', { name: name, date: when }) + '</small>';
   };
   // After index.html's own inline script sets the Buy links.
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
