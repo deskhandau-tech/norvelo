@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "versionCode": 39,
+  "url": "https://norvelo.app/download/norvelo.apk",
+  "sha256": "74c02bfb869490d2f409de89237fb9c52a6f406400600c2b83e98acd75965e51",
+  "size": 16996903,
+  "notes": "New: when a step needs your OK, the app says in plain words what will happen and how serious it is, with big buttons and the details one tap away. No more pop-ups over the app while it is open. The app in your own language (20 languages). Replies show bold text and lists properly. Also: control your PC's settings, apps and websites from More.",
+  "minWeb": 39,
+  "nativeHash": "b917d5c99e988038bc587322db926159146f91c065d69c0afdafaed143ebd3ab",
+  "web": {
+    "version": 39,
+    "url": "https://norvelo.app/phone/web/39.zip",
+    "sha256": "546a68c1f932879d2936b6f337255cd30dad5c661a1b94f099cb2beebf71aa45",
+    "sig": "MEQCICKeoAmATQIQjGNTf/BTydA9ZFl6x95+jzp46B137X9xAiAWm0Ypj4ohNq3MezA4ms6Yrfln/aqUQvSYAUt8VMAqDA==",
+    "minVersionCode": 39
+  }
+}
