@@ -126,12 +126,14 @@ window.NVLANG = document.documentElement.lang || 'en';
         }
       });
     }
-    const getApp = android && apk ? '<a class="btn b1" data-m="apk" href="' + apk + '">' + T('Download the phone app') + '</a>'
-      : '<p style="margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">' + (ios ? T('The iPhone app is on its way.') : T('The phone app is coming very soon.')) + '</p>';
+    // iPhone: nothing to install from a store; the app opens in Safari and is added to the Home Screen
+    const getApp = ios ? '<a class="btn b1" href="https://app.norvelo.app/">' + T('Open the iPhone app') + '</a><a href="' + NVHOME + 'help/phone/#iphone" style="text-align:center;padding:4px">' + T('How to add it to your Home Screen') + '</a>'
+      : android && apk ? '<a class="btn b1" data-m="apk" href="' + apk + '">' + T('Download the phone app') + '</a>'
+      : '<p style="margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">' + T('The phone app is coming very soon.') + '</p>';
     box.innerHTML = '<h2 id="mdl-t" style="font:700 22px Sora,Inter,sans-serif;margin:0 0 10px">' + T('The Norvelo phone app') + '</h2>' +
       '<p style="margin:0 0 18px;color:var(--dim)">' + T('Talk to Norvelo and check on its work from anywhere. The app connects to Norvelo on your Windows PC, so install it there first.') + '</p>' +
       '<div style="display:grid;gap:10px">' + getApp +
-      '<button type="button" class="btn ' + (android && apk ? 'b2' : 'b1') + '" data-m="send">' + T('Send the PC download to my computer') + '</button>' +
+      '<button type="button" class="btn ' + ((android && apk) || ios ? 'b2' : 'b1') + '" data-m="send">' + T('Send the PC download to my computer') + '</button>' +
       '<button type="button" class="btn b2" data-m="close">' + T('Close') + '</button></div>';
     if (box.showModal) box.showModal(); else box.setAttribute('open', '');
   }
