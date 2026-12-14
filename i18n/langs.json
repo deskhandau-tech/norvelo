@@ -106,9 +106,10 @@
   "code": "he",
   "name": "עברית",
   "dir": "rtl",
-  "video": null,
+  "video": "he",
   "og": "he_IL",
-  "img": "he"
+  "img": "he",
+  "silent": true
  },
  {
   "code": "ar",
