@@ -317,6 +317,7 @@ def with_notes(s, page, lang):
     if lang is None or not lang.get('video'):
         s = re.sub(r'(<div class="vid"><video\b.*?</video></div>)', lambda m: '<div>' + m.group(1) + '<p class="note vnote">' + NOTE_VIDEO + '</p></div>', s, flags=re.S)
     elif lang.get('silent'):
+        s = re.sub(r'<p class="note vnote ainote">.*?</p>', '', s, flags=re.S)   # no voice, so no note about the voice
         s = re.sub(r'(<div class="vid"><video\b.*?</video></div>)', lambda m: '<div>' + m.group(1) + '<p class="note vnote">' + NOTE_SILENT + '</p></div>', s, flags=re.S)
     return s
 
