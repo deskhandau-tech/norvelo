@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 45,
+  "versionCode": 46,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "c38dc3b4f6eb4f84ede678dc2b36cb8e734a3e4ffca9e8fd4e03b2de55bd2a45",
-  "size": 17004251,
-  "notes": "Test build 45. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
-  "minWeb": 45,
+  "sha256": "605c24e4e07a8da1393bf86496fb88d84beee7b65b1e3b8e23f447f73d950023",
+  "size": 17005259,
+  "notes": "Test build 46. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
+  "minWeb": 46,
   "nativeHash": "5b5e3435bdaa070f40afc4f886e090c9742aa84685eb710ccd614a611fc4173a",
   "web": {
-    "version": 45,
-    "url": "https://norvelo.app/t/x7k2q9/web/45.zip",
-    "sha256": "5c09947b5cc0682fe817a01632bf251dd0041c1acc0d0f17dccdd030a1231a81",
-    "sig": "MEYCIQC/5ARwf0x7FsowhZU5WTSlykLqvBD0Xmnddua7Kd9GwwIhAOtWwYonErsTwSd1AORFpBMDj80gj+tg/dyrSkhY2Kch",
-    "minVersionCode": 45
+    "version": 46,
+    "url": "https://norvelo.app/t/x7k2q9/web/46.zip",
+    "sha256": "dc6a9630cf0f07cda687a0e30439ae8a4cdbfd20aa170a528012081869a4c090",
+    "sig": "MEUCID2CVqJIpaiZo+TLLVenL1R5Sqjo4bJ/v2OIHhSL+rwCAiEA2iXwkuFYOmJQ7hFgbD3F2OmhxoBlJySWexS6BtzNcdw=",
+    "minVersionCode": 46
   },
   "channel": "test"
 }
