@@ -26,12 +26,17 @@ window.NVLANG = document.documentElement.lang || 'en';
     let picked = 0; const pick = document.getElementById('pick'), msg = document.getElementById('fbmsg');
     for (let i = 1; i <= 5; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', window.NVT ? T('{n} out of 5 stars', { n: i }) : i + (i === 1 ? ' star' : ' stars')); b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', () => { picked = picked === i ? 0 : i; [...pick.children].forEach((x, j) => x.setAttribute('aria-pressed', String(j < picked))); }); pick.appendChild(b); }
+    // The app opens this page with ?v=0.9.44 (and &kind=problem): the version goes with the message, so a problem or idea can be found faster (a public review never gets it).
+    let ver = '', pre = '';
+    try { const q = new URLSearchParams(location.search); ver = (q.get('v') || '').replace(/[^\w. -]/g, '').trim().slice(0, 24); pre = q.get('kind') || ''; } catch (e) { /* no query */ }
+    if (/^(review|problem|idea)$/.test(pre) && fb.elements.kind) fb.elements.kind.value = pre;
+    const withVer = (t, k) => (ver && k !== 'review' ? t.slice(0, 1960) + '\n\n(Norvelo ' + ver + ')' : t);
     fb.addEventListener('submit', async (e) => {
       e.preventDefault(); const f = new FormData(fb); const text = String(f.get('text') || '').trim();
       msg.className = 'msgline';
       if (text.length < 5) { msg.textContent = T('Please write a few words first.'); msg.classList.add('bad'); return; }
-      const body = { kind: f.get('kind'), stars: picked, text, name: String(f.get('name') || '').trim(), email: String(f.get('email') || '').trim(), public: !!f.get('public'), website: f.get('website') };
-      if (!api) { location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Norvelo ' + body.kind + (picked ? ' (' + picked + ' stars)' : '')) + '&body=' + encodeURIComponent(text + (body.name ? '\n\n' + body.name : '')); msg.textContent = T('Your email app should open with the message ready to send.'); return; }
+      const body = { kind: f.get('kind'), stars: picked, text: withVer(text, f.get('kind')), name: String(f.get('name') || '').trim(), email: String(f.get('email') || '').trim(), public: !!f.get('public'), website: f.get('website') };
+      if (!api) { location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Norvelo ' + body.kind + (picked ? ' (' + picked + ' stars)' : '')) + '&body=' + encodeURIComponent(withVer(text, body.kind) + (body.name ? '\n\n' + body.name : '')); msg.textContent = T('Your email app should open with the message ready to send.'); return; }
       msg.textContent = T('Sending…');
       try { const r = await fetch(api + '/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error((!window.NVT && j.error) || T('It could not be sent.'));
