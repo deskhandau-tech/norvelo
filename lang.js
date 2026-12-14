@@ -9,13 +9,22 @@
   var KEY = 'nvLang', here = document.documentElement.lang || 'en';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* private window: the links still work */ } }
+  // The section in the address (#faq) goes along only while it is on screen. A section clicked earlier and then
+  // scrolled away from used to make the new language's page jump down to it.
+  function hashHere() {
+    if (!location.hash) return '';
+    var el = null; try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { el = null; }
+    if (!el) return '';
+    var r = el.getBoundingClientRect();
+    return (r.top < window.innerHeight && r.bottom > 0) ? location.hash : '';
+  }
 
   var box = document.querySelector('details.lang');
   if (box) {
     box.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-l]') : null; if (!a) return;
       set(a.getAttribute('data-l'));
-      if (location.hash && a.getAttribute('href').indexOf('#') < 0) a.setAttribute('href', a.getAttribute('href') + location.hash);
+      var h = hashHere(); if (h && a.getAttribute('href').indexOf('#') < 0) a.setAttribute('href', a.getAttribute('href') + h);
     });
     document.addEventListener('click', function (e) { if (box.open && !box.contains(e.target)) box.open = false; });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); } });
@@ -38,7 +47,7 @@
   var d = L[want], bar = document.createElement('div');
   bar.className = 'langbar'; bar.lang = want; bar.dir = d[1]; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', d[0]);
   var text = document.createElement('span'); text.textContent = d[2];
-  var go = document.createElement('a'); go.href = link.getAttribute('href') + location.hash; go.textContent = d[3];
+  var go = document.createElement('a'); go.href = link.getAttribute('href'); go.addEventListener('mousedown', function () { go.href = link.getAttribute('href') + hashHere(); }); go.textContent = d[3];
   var shut = document.createElement('button'); shut.type = 'button'; shut.textContent = '×'; shut.setAttribute('aria-label', d[4]);
   go.addEventListener('click', function () { set(want); });
   shut.addEventListener('click', function () { set(here); bar.remove(); });
