@@ -34,6 +34,7 @@ BYCODE = {l['code']: l for l in LANGS}
 NOTE_LEGAL = 'This translation is here to help you. If it differs from the English version, the <1>English version</1> is the one that applies.'
 NOTE_NEWS = 'The update notes below are in English.'
 NOTE_VIDEO = 'This video is in English.'
+NOTE_SILENT = 'This video has captions but no voice.'
 BAR_TEXT = 'This site is also available in English.'
 BAR_GO = 'View in English'
 EXTRA_JS = ['Launch offer', 'Offer']
@@ -315,6 +316,8 @@ def with_notes(s, page, lang):
         assert n == 1, page
     if lang is None or not lang.get('video'):
         s = re.sub(r'(<div class="vid"><video\b.*?</video></div>)', lambda m: '<div>' + m.group(1) + '<p class="note vnote">' + NOTE_VIDEO + '</p></div>', s, flags=re.S)
+    elif lang.get('silent'):
+        s = re.sub(r'(<div class="vid"><video\b.*?</video></div>)', lambda m: '<div>' + m.group(1) + '<p class="note vnote">' + NOTE_SILENT + '</p></div>', s, flags=re.S)
     return s
 
 
