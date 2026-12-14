@@ -30,7 +30,13 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); } });
   }
 
-  if (get() || !box) return;
+  // Reading a page in a language counts as choosing it, however the visitor got here (a shared link, the app, typing
+  // the address), so norvelo.app opens in that language next time. English is remembered when it is picked (the
+  // picker, or "View in English" on the line below). The line is still offered once, on this first page.
+  var had = get();
+  if (here !== 'en' && had !== here && L[here]) set(here);
+
+  if (had || !box) return;
   function match(tag) {
     var l = String(tag || '').toLowerCase(), base = l.split('-')[0];
     if (base === 'zh') return /^zh(-(cn|sg|hans.*))?$/.test(l) ? 'zh-CN' : null;
