@@ -377,7 +377,7 @@ def finish(s, page, code, label):
     at = s.rfind('<a class="btn', 0, end)
     assert at > 0, page
     s = s[:at] + picker(page, code, label) + s[at:]
-    s, n = re.subn(r'(<script src="([^"]*)site\.js"></script>)', lambda m: m.group(1) + '<script src="%slang.js"></script>' % m.group(2), s, count=1)
+    s, n = re.subn(r'(<script src="([^"]*)site\.js(?:\?[^"]*)?"></script>)', lambda m: m.group(1) + '<script src="%slang.js"></script>' % m.group(2), s, count=1)
     assert n == 1, page
     return s
 
