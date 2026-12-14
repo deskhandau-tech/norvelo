@@ -21,7 +21,7 @@ import html, json, os, posixpath, re, shutil, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = 'https://norvelo.app'
-PAGES = ['index.html', 'help.html', 'help/phone/index.html', 'guide.html', 'about.html', 'feedback.html',
+PAGES = ['index.html', 'ways-to-use.html', 'help.html', 'help/phone/index.html', 'guide.html', 'about.html', 'feedback.html',
          'privacy.html', 'terms.html', 'whats-new.html', '404.html']
 LEGAL = {'privacy.html', 'terms.html'}
 SCRIPTS = ['site.js', 'demo.js']          # files whose T('...') texts are translated
