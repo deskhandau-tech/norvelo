@@ -106,3 +106,5 @@ html:lang(ja) :is(h1,h2,h3,p,li){word-break:auto-phrase}
 [dir=rtl] .caption{text-align:left}
 [dir=rtl] .voices button{text-align:right}
 [dir=rtl] .hp{left:auto;right:-9999px}
+@media(min-width:901px){.nav .wrap{max-width:1360px}}
+@media(min-width:1101px) and (max-width:1360px){.nav .wrap{gap:14px}.nav nav{column-gap:14px}}
