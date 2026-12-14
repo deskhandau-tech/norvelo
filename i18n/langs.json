@@ -130,9 +130,10 @@
   "code": "th",
   "name": "ไทย",
   "dir": "ltr",
-  "video": null,
+  "video": "th",
   "og": "th_TH",
-  "img": "th"
+  "img": "th",
+  "silent": true
  },
  {
   "code": "ko",
