@@ -1,17 +1,17 @@
 {
   "version": "0.1.0",
-  "versionCode": 41,
+  "versionCode": 44,
   "url": "https://norvelo.app/download/norvelo.apk",
-  "sha256": "6c6f721b7d775a141df0a54c06675b6455b71279582b20093fc02e764a206498",
-  "size": 16997983,
-  "notes": "New: when a step needs your OK, the app says in plain words what will happen and how serious it is, with big buttons and the details one tap away. No more pop-ups over the app while it is open. The app in your own language (20 languages). Replies show bold text and lists properly. Also: control your PC's settings, apps and websites from More.",
-  "minWeb": 41,
-  "nativeHash": "b917d5c99e988038bc587322db926159146f91c065d69c0afdafaed143ebd3ab",
+  "sha256": "5e8762faaa917c276fb8a2cfc9f39b61370631cf688ca46794a0a7850e89add3",
+  "size": 17003975,
+  "notes": "New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to.",
+  "minWeb": 44,
+  "nativeHash": "5b5e3435bdaa070f40afc4f886e090c9742aa84685eb710ccd614a611fc4173a",
   "web": {
-    "version": 41,
-    "url": "https://norvelo.app/phone/web/41.zip",
-    "sha256": "62ec5e32532d48855416e44daa1583550bb4fdd88214eba940acfb702df15e6b",
-    "sig": "MEUCIQCsIlZuK0yEDvo03YFt4fHzWZChukHXSS3rLGb3uj7/2QIgeBxAY5u8ooZuQssRC6BupvZInUjulDu7fDAGYw+xyr4=",
-    "minVersionCode": 41
+    "version": 44,
+    "url": "https://norvelo.app/phone/web/44.zip",
+    "sha256": "270351ca6168351dffe085a6728d29c2df37b070d90acf79f119f208dde08245",
+    "sig": "MEUCICo2Ocyt69Grkld8xNSJnPoYyEdm9e31v+FA+MJoQHCdAiEAxCM9ewKeDY6uZpQQtuRN5CN9ziN43zRE2XFI+Eodedo=",
+    "minVersionCode": 44
   }
 }
