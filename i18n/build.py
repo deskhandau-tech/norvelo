@@ -114,6 +114,9 @@ class Page:
             m = re.match(r'^/video/([a-z]+\.(?:mp4|jpg))$', path)
             if m and self.lang.get('video'):
                 path = '/video/' + self.lang['video'] + '/' + m.group(1)
+            m = re.match(r'^/img/(app-[a-z]+\.webp|share\.jpg)(\?[^#]*)?$', path)
+            if m and self.lang.get('img'):
+                path = '/img/' + self.lang['img'] + '/' + m.group(1) + (m.group(2) or '')
         return path + ('#' + frag if frag else '')
 
     def tag(self, raw):
@@ -134,6 +137,8 @@ class Page:
                     path = mm.group(2)[len(SITE):] or '/'
                     return mm.group(1) + '="' + SITE + (page_url(PAGE_PATHS[path], self.lang['code']) if path in PAGE_PATHS else path) + '"'
                 raw = re.sub(r'(\s(?:href|content))="(' + re.escape(SITE) + r'[^"]*)"', canon, raw)
+            if name == 'meta' and self.lang.get('img'):
+                raw = raw.replace(SITE + '/img/share.jpg', SITE + '/img/' + self.lang['img'] + '/share.jpg')
             raw = re.sub(r'(\s(?:href|src|poster))="([^"]*)"', lambda mm: mm.group(1) + '="' + self.url(mm.group(2)) + '"', raw)
             if name == 'html':
                 raw = re.sub(r'\slang="[^"]*"', '', raw)[:-1] + ' lang="%s" dir="%s" data-home="/%s/">' % (self.lang['code'], self.lang['dir'], self.lang['code'])
