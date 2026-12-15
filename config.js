@@ -5,7 +5,7 @@ window.NORVELO = {
   buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT',
   // The phone packs' checkout links (Polar). Their metadata must hold pack = phone30 (30 days) and pack = phone365 (a year).
   // A pack whose link is empty is not offered; with both empty, "Get more phone use" says it is coming soon.
-  phonePack: { month: 'https://buy.polar.sh/polar_cl_99gk1nC5GaALbCBPQBP7XH0cfMAFrLgy5FSj02WOG8y', year: '' },
+  phonePack: { month: 'https://buy.polar.sh/polar_cl_L7crE1iSXNCstjUuMo6rdLRRN2ABJEigAx7c62dmRei', year: 'https://buy.polar.sh/polar_cl_99gk1nC5GaALbCBPQBP7XH0cfMAFrLgy5FSj02WOG8y' },
   // The address of the reviews service (a Cloudflare Worker). While this is empty, the review form
   // opens an email instead, and no reviews are shown on the home page.
   api: 'https://norvelo-feedback.deskhandau.workers.dev',
