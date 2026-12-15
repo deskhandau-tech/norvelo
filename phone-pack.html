@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>More phone use · Norvelo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="site.css?v=2612151900"><link rel="stylesheet" href="extra.css?v=2612151900">
+</head>
+<body>
+<main><section class="band"><div class="wrap" style="max-width:640px;padding-top:80px">
+<h1>More phone use</h1>
+<p id="msg" style="margin-top:16px">Opening the checkout…</p>
+<p class="note" style="margin-top:18px">30 days of extra away-from-home use for this PC. It is added by itself as soon as the payment goes through.</p>
+</div></section></main>
+<script src="config.js?v=2612151900"></script>
+<script>
+// Opened from Norvelo (Settings, Phone) or the phone app, with this PC's support code: ?c=<code>.
+// Goes on to the phone pack's checkout with the code as its reference, so the payment finds the right PC.
+(function () {
+  var c = (new URLSearchParams(location.search).get('c') || '').trim(), link = (window.NORVELO && NORVELO.phonePack) || '', m = document.getElementById('msg');
+  if (!/^[A-Za-z0-9_-]{22}$/.test(c)) { m.textContent = 'Open this from Norvelo on your PC: Settings, Phone, Get more phone use.'; return; }
+  if (!link) { m.textContent = 'Extra phone use is coming soon. Please try again in a few days.'; return; }
+  location.replace(link + (link.indexOf('?') < 0 ? '?' : '&') + 'reference_id=' + encodeURIComponent(c));
+})();
+</script>
+</body>
+</html>
