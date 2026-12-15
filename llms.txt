@@ -1,0 +1,24 @@
+# Norvelo
+
+> Norvelo is a private AI assistant for Windows 10 and 11 that runs an AI model on your own PC. You talk or type to it, it remembers you, and it works on real jobs (files, documents, pictures, PDFs, browsing). It shows its plan and asks before it changes anything. Free to use, with a one-time Pro upgrade.
+
+- Runs on your own graphics card; on first start it picks and downloads a free AI model that fits the PC. No cloud account or API key needed.
+- Voice in and out: a spoken conversation you can interrupt. Hearing and voices run on the PC.
+- Remembers your projects, people and preferences; chats and memory stay on the PC.
+- Pro adds jobs: changing files, running code, browsing websites, making pictures and PDFs (including quotes and invoices), scheduled tasks.
+- Phone app for Android and a home-screen web app for iPhone: talk to Norvelo while your PC does the work.
+- Works in 20 languages.
+- Every install includes 14 days of Pro.
+
+## Pages
+
+- [Home](https://norvelo.app/): what Norvelo does, Free and Pro, download
+- [Ways to use it](https://norvelo.app/ways-to-use.html): everyday examples at home and in a small business
+- [Brains explained](https://norvelo.app/guide.html): which AI model to use for your PC
+- [How-to videos](https://norvelo.app/help.html): installing, talking to it, giving it a job
+- [What's new](https://norvelo.app/whats-new.html): changes in each version
+- [About](https://norvelo.app/about.html)
+- [Privacy](https://norvelo.app/privacy.html)
+- [Terms and refunds](https://norvelo.app/terms.html)
+
+Contact: info@norvelo.app
