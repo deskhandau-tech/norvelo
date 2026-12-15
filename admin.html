@@ -22,6 +22,19 @@
 <div class="keybox" id="keybox" style="max-width:420px;margin-top:24px;display:grid;gap:12px"><label for="k" style="font-weight:600">Admin key</label><input id="k" type="password" autocomplete="off"><div><button class="btn b1" id="go">Open</button></div><p class="msgline" id="kmsg"></p></div>
 <div id="dash" hidden>
   <h2 style="margin-top:36px">Downloads</h2><div id="dl" class="note" style="font-size:16px;margin-top:10px">Loading…</div>
+  <h2 style="margin-top:36px">Phone allowance</h2>
+  <p class="note" style="margin-top:6px">Each PC gets 3,000 phone requests a day. To give one more, ask for the support code under Settings, Phone on their PC.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px">
+    <label style="display:grid;gap:4px;font-weight:600">Support code<input id="pacode" autocomplete="off" spellcheck="false" style="min-width:260px;font-family:monospace"></label>
+    <button class="btn b2" id="palook">Look up</button>
+  </div>
+  <div id="pares" class="note" style="font-size:16px;margin-top:10px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px">
+    <label style="display:grid;gap:4px;font-weight:600">Extra a day<input id="paextra" type="number" min="0" step="500" value="2000" style="width:140px"></label>
+    <label style="display:grid;gap:4px;font-weight:600">For how many days<input id="padays" type="number" min="1" step="1" value="30" style="width:140px"></label>
+    <button class="btn b1" id="pasave">Give extra</button><button class="btn b2" id="paclear">Take extra away</button>
+  </div>
+  <p class="msgline" id="pamsg"></p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:40px"><h2 style="margin-right:auto">Reviews and reports</h2><button class="btn b2" id="copyall">Copy all for Claude</button><button class="btn b2" id="copynew">Copy problems only</button></div>
   <p class="msgline" id="amsg"></p><div id="list" style="display:grid;gap:14px;margin-top:14px"></div>
 </div>
@@ -33,6 +46,6 @@
   <div><h3>Help</h3><a href="help.html">How-to videos</a><a href="guide.html">Brains explained</a><a href="index.html#faq">Questions</a><a href="feedback.html">Leave a review or report a problem</a></div>
   <div><h3>Company</h3><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms and refunds</a><a data-mail href="about.html#contact">Contact</a></div>
 </div></footer>
-<script src="config.js"></script><script src="site.js?v=2612142035"></script>
+<script src="config.js"></script><script src="site.js?v=2612151800"></script>
 </body>
 </html>

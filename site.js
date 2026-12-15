@@ -89,6 +89,17 @@ window.NVLANG = document.documentElement.lang || 'en';
     if ($('refrun')) $('refrun').addEventListener('click', async () => { $('refmsg').textContent = 'Paying…'; try { const r = await call('/admin/ref-run', {}); $('refmsg').textContent = r.due ? 'Due: ' + r.due + '. Done: ' + JSON.stringify(r.done) : 'Nothing is due today.'; } catch (err) { $('refmsg').textContent = err.message; } refs(); });
     if ($('refcopy')) $('refcopy').addEventListener('click', async () => { const list = ((refData && refData.friends) || []).filter((x) => x.s === 'manual'); const t = list.map((x) => 'US$5 to the owner of code ' + x.code + ' (friend order ' + x.order + ', bought ' + day(x.paidAt) + ')' + (x.error ? ' - ' + x.error : '')).join('\n');
       try { await navigator.clipboard.writeText(t || 'Nothing to pay by hand.'); $('refmsg').textContent = 'Copied ' + list.length + '.'; } catch { $('refmsg').textContent = t || 'Nothing to pay by hand.'; } });
+    // Phone allowance (the relay's daily fair-use limit for one PC): look up, give extra, take it away. Same admin key.
+    const RELAY_API = 'https://relay.norvelo.app/v1/admin/room/';
+    const paCall = async (body) => { const code = $('pacode').value.trim(); if (!code) throw new Error('Paste the support code first.');
+      const r = await fetch(RELAY_API + encodeURIComponent(code), { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + key, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+      const x = await r.json().catch(() => ({})); if (!r.ok) throw new Error(x.error || ('Error ' + r.status)); return x; };
+    const paShow = (x) => { $('pares').textContent = 'Today: ' + x.today + ' of ' + x.limit + ' requests. ' + (x.extra ? 'Extra: ' + x.extra + ' a day until ' + x.extraUntil + '. ' : 'No extra. ') + 'Phones paired: ' + x.phones + '. PC last seen: ' + (x.lastSeen || 'never') + '.'; };
+    if ($('palook')) {
+      $('palook').addEventListener('click', async () => { $('pamsg').textContent = ''; $('pares').textContent = 'Looking…'; try { paShow(await paCall()); } catch (err) { $('pares').textContent = ''; $('pamsg').textContent = err.message; } });
+      $('pasave').addEventListener('click', async () => { $('pamsg').textContent = ''; try { paShow(await paCall({ extra: Number($('paextra').value) || 0, days: Number($('padays').value) || 30 })); $('pamsg').textContent = 'Saved.'; } catch (err) { $('pamsg').textContent = err.message; } });
+      $('paclear').addEventListener('click', async () => { $('pamsg').textContent = ''; try { paShow(await paCall({ extra: 0 })); $('pamsg').textContent = 'Extra taken away.'; } catch (err) { $('pamsg').textContent = err.message; } });
+    }
     $('go').addEventListener('click', () => { key = $('k').value.trim(); open(); });
     $('k').addEventListener('keydown', (e) => { if (e.key === 'Enter') { key = $('k').value.trim(); open(); } });
     $('copyall').addEventListener('click', () => copy(items, 'items'));
