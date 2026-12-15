@@ -3,6 +3,9 @@ window.NORVELO = {
   email: 'info@norvelo.app',
   repo: 'deskhandau-tech/norvelo',
   buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT',
+  // false while payments are not open: every Buy button says checkout is not open yet (and the offer bar and the
+  // phone packs are hidden). Set to true when checkout works.
+  checkoutOpen: false,
   // The phone packs' checkout links (Polar). Their metadata must hold pack = phone30 (30 days) and pack = phone365 (a year).
   // A pack whose link is empty is not offered; with both empty, "Get more phone use" says it is coming soon.
   phonePack: { month: 'https://buy.polar.sh/polar_cl_L7crE1iSXNCstjUuMo6rdLRRN2ABJEigAx7c62dmRei', year: 'https://buy.polar.sh/polar_cl_99gk1nC5GaALbCBPQBP7XH0cfMAFrLgy5FSj02WOG8y' },

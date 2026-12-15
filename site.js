@@ -8,6 +8,15 @@ window.NVLANG = document.documentElement.lang || 'en';
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
   const LINKS = { download: 'https://github.com/' + C.repo + '/releases/latest', buy: C.buy, repo: 'https://github.com/' + C.repo + '/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) { const u = LINKS[a.dataset.link]; if (/^https:\/\//.test(u || '')) { a.href = u; a.rel = 'noopener'; } }
+  // While checkout is not open, a Buy button says so instead of going to a checkout that cannot take payment.
+  if (C.checkoutOpen === false) {
+    const say = (a) => {
+      let n = a.parentNode && a.parentNode.querySelector('.soonnote');
+      if (!n) { n = document.createElement('p'); n.className = 'soonnote'; n.setAttribute('role', 'status'); n.style.cssText = 'margin:10px 0 0;font-size:14px;opacity:.85;flex-basis:100%'; a.insertAdjacentElement('afterend', n); }
+      n.textContent = T('Pro checkout is not open yet. Every new install includes a free Pro trial, so you can try everything now.');
+    };
+    for (const a of document.querySelectorAll('a[data-link="buy"]')) { a.href = '#'; a.removeAttribute('target'); a.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); say(a); }, true); }
+  }
   // The Download buttons start the Setup download straight away. If GitHub does not answer, they keep opening the release page.
   if (C.repo) fetch('https://api.github.com/repos/' + C.repo + '/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
     const f = rel && (rel.assets || []).find((x) => /^Norvelo-Setup-[\w.]+\.exe$/.test(x.name)); const u = f && f.browser_download_url;
@@ -192,7 +201,7 @@ window.NVLANG = document.documentElement.lang || 'en';
 // Buy buttons then open checkout with the code filled in. A friend's referral price takes priority.
 (() => {
   const C = window.NORVELO || {}; const o = C.offer || {};
-  if (!o.on || !o.code || !o.price) return;
+  if (!o.on || !o.code || !o.price || C.checkoutOpen === false) return;   // no offer while checkout is not open
   const end = new Date(String(o.until || '') + 'T23:59:59');
   if (!(end > new Date())) return;
   const full = Number(C.price) || 29;

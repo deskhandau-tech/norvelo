@@ -19,10 +19,10 @@
 // Opened from Norvelo (Settings, Phone, Get more phone use) with this PC's support code: ?c=<code>.
 // Each pack goes on to its checkout with the code as the reference, so the payment finds the right PC.
 (function () {
-  var c = (new URLSearchParams(location.search).get('c') || '').trim(), p = (window.NORVELO && NORVELO.phonePack) || {}, m = document.getElementById('msg'), box = document.getElementById('packs');
+  var c = (new URLSearchParams(location.search).get('c') || '').trim(), p = (window.NORVELO && NORVELO.checkoutOpen !== false && NORVELO.phonePack) || {}, m = document.getElementById('msg'), box = document.getElementById('packs');
   if (!/^[A-Za-z0-9_-]{22}$/.test(c)) { m.textContent = 'Open this from Norvelo on your PC: Settings, Phone, Get more phone use.'; return; }
   var list = [['month', '30 days', 'US$3'], ['year', '1 year', 'US$25']].filter(function (x) { return /^https:\/\//.test(p[x[0]] || ''); });
-  if (!list.length) { m.textContent = 'Extra phone use is coming soon. Please try again in a few days.'; return; }
+  if (!list.length) { m.textContent = 'Extra phone use can't be bought yet. Your daily allowance starts again each day.'; return; }
   list.forEach(function (x) {
     var link = p[x[0]], a = document.createElement('a');
     a.className = 'btn ' + (x[0] === 'year' ? 'b1' : 'b2'); a.style.justifyContent = 'space-between'; a.style.display = 'flex';
