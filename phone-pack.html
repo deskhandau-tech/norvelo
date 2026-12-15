@@ -5,23 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>More phone use · Norvelo</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="site.css?v=2612151900"><link rel="stylesheet" href="extra.css?v=2612151900">
+<link rel="stylesheet" href="site.css?v=2612151930"><link rel="stylesheet" href="extra.css?v=2612151930">
 </head>
 <body>
 <main><section class="band"><div class="wrap" style="max-width:640px;padding-top:80px">
 <h1>More phone use</h1>
-<p id="msg" style="margin-top:16px">Opening the checkout…</p>
-<p class="note" style="margin-top:18px">30 days of extra away-from-home use for this PC. It is added by itself as soon as the payment goes through.</p>
+<p style="margin-top:14px">Extra away-from-home use for this PC: 10,000 more requests a day. It is added by itself as soon as the payment goes through. One payment, nothing renews.</p>
+<div id="packs" style="display:grid;gap:14px;margin-top:26px"></div>
+<p id="msg" style="margin-top:18px"></p>
 </div></section></main>
-<script src="config.js?v=2612151900"></script>
+<script src="config.js?v=2612151930"></script>
 <script>
-// Opened from Norvelo (Settings, Phone) or the phone app, with this PC's support code: ?c=<code>.
-// Goes on to the phone pack's checkout with the code as its reference, so the payment finds the right PC.
+// Opened from Norvelo (Settings, Phone, Get more phone use) with this PC's support code: ?c=<code>.
+// Each pack goes on to its checkout with the code as the reference, so the payment finds the right PC.
 (function () {
-  var c = (new URLSearchParams(location.search).get('c') || '').trim(), link = (window.NORVELO && NORVELO.phonePack) || '', m = document.getElementById('msg');
+  var c = (new URLSearchParams(location.search).get('c') || '').trim(), p = (window.NORVELO && NORVELO.phonePack) || {}, m = document.getElementById('msg'), box = document.getElementById('packs');
   if (!/^[A-Za-z0-9_-]{22}$/.test(c)) { m.textContent = 'Open this from Norvelo on your PC: Settings, Phone, Get more phone use.'; return; }
-  if (!link) { m.textContent = 'Extra phone use is coming soon. Please try again in a few days.'; return; }
-  location.replace(link + (link.indexOf('?') < 0 ? '?' : '&') + 'reference_id=' + encodeURIComponent(c));
+  var list = [['month', '30 days', 'US$3'], ['year', '1 year', 'US$25']].filter(function (x) { return /^https:\/\//.test(p[x[0]] || ''); });
+  if (!list.length) { m.textContent = 'Extra phone use is coming soon. Please try again in a few days.'; return; }
+  list.forEach(function (x) {
+    var link = p[x[0]], a = document.createElement('a');
+    a.className = 'btn ' + (x[0] === 'year' ? 'b1' : 'b2'); a.style.justifyContent = 'space-between'; a.style.display = 'flex';
+    a.href = link + (link.indexOf('?') < 0 ? '?' : '&') + 'reference_id=' + encodeURIComponent(c);
+    a.innerHTML = '<span>' + x[1] + '</span><span>' + x[2] + '</span>';
+    box.appendChild(a);
+  });
 })();
 </script>
 </body>
