@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norvelo: een privé-AI-assistent die op je eigen pc draait</title>
-<meta name="description" content="Een privé-AI-assistent voor Windows die op je eigen pc draait. Hij praat, onthoudt wie je bent en voert taken uit. Gratis, met een eenmalige upgrade naar Pro.">
+<meta name="description" content="Een privé-AI-assistent voor Windows die op je eigen pc draait. Hij praat, onthoudt wie je bent en voert taken uit. Gratis, met een optionele upgrade naar Pro.">
 <link rel="canonical" href="https://norvelo.app/nl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norvelo">
 <meta property="og:title" content="Norvelo: een privé-AI-assistent op je eigen pc">
-<meta property="og:description" content="Een privé-AI-assistent voor Windows die op je eigen pc draait. Hij praat, onthoudt wie je bent en voert taken uit. Gratis, met een eenmalige upgrade naar Pro.">
+<meta property="og:description" content="Een privé-AI-assistent voor Windows die op je eigen pc draait. Hij praat, onthoudt wie je bent en voert taken uit. Gratis, met een optionele upgrade naar Pro.">
 <meta property="og:url" content="https://norvelo.app/nl/">
 <meta property="og:image" content="https://norvelo.app/img/nl/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -110,7 +110,7 @@ p{margin:0}a{color:var(--cy)}
     </div>
     <div class="side">
       <p class="lead">Praat of typ. Norvelo draait een AI-model op je eigen grafische kaart, onthoudt wie je bent en voert echte taken uit: bestanden, surfen, afbeeldingen. Hij vraagt het eerst voordat hij iets verandert. Geen cloudaccount nodig.</p>
-      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Gratis downloaden voor Windows</a><a class="btn b2" data-link="buy" href="#pricing">Pro kopen, US$29</a></div>
+      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Gratis downloaden voor Windows</a><a class="btn b2" data-link="buy" href="#pricing">Pro kopen, vanaf US$29</a></div>
       <p class="note">Elke installatie bevat 14 dagen Pro. Windows 10 en 11, 64-bit.</p>
       <p class="note">Heb je een Android-telefoon? <a href="/download/norvelo.apk">Download de telefoon-app</a> en bekijk <a href="/nl/help/phone/">hoe je hem gebruikt</a>.</p>
       <p class="note">Op een iPhone? Niets te downloaden: <a href="/nl/help/phone/#iphone">zo voeg je het toe</a>.</p>
@@ -264,6 +264,7 @@ p{margin:0}a{color:var(--cy)}
 .tier{border-radius:18px;padding:26px;display:grid;gap:14px;align-content:start;background:color-mix(in srgb,var(--bg) 6%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink))}
 .tier.pro{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .tier .amt{font:700 clamp(36px,4vw,48px) Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.tier .amt.alt{font-size:clamp(22px,2.4vw,28px);margin-top:-8px}
 .tier .amt small{font:500 15px Inter,sans-serif;letter-spacing:0;opacity:.75}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tier li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
@@ -275,13 +276,13 @@ p{margin:0}a{color:var(--cy)}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
-  <h2>Gratis te gebruiken. Pro betaal je één keer.</h2>
+  <h2>Gratis te gebruiken. Pro per jaar of eenmalig.</h2>
   <p class="sub">Probeer alles 14 dagen. Daarna blijft de gratis versie chatten, praten en onthouden. Met Pro behoud je de taken.</p>
   <div class="tiers">
     <div class="tier"><h3>Gratis</h3><div class="amt">US$0 <small>zo lang als je wilt</small></div>
       <ul><li>Chatten door te typen of te praten</li><li>Geheugen en het sterrenstelsel</li><li>Zoekt dingen op internet en in je bestanden</li><li>Kiest en downloadt het juiste AI-model voor je pc</li><li>14 dagen Pro bij installatie</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Gratis downloaden</a><p class="note" style="color:inherit;opacity:.75">Geen account en geen kaart nodig.</p></div>
-    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>eenmalig</small></div>
+    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>per jaar</small></div><div class="amt alt">of US$69 <small>eenmalig</small></div>
       <ul><li>Alles uit de gratis versie</li><li>Taken: bestanden wijzigen, code uitvoeren, websites voor je bezoeken</li><li>Afbeeldingen, pdf's en stemmen maken</li><li>Helpers, doelen, geplande taken en projecten</li><li>E-mail en je opgeslagen websites</li><li>Eén sleutel werkt op 2 pc's en verhuist mee als je van pc wisselt</li></ul>
       <a class="btn b1" data-link="buy" href="#pricing">Pro kopen</a>
       <p class="note">Veilig afrekenen, belasting en bonnen worden voor je geregeld. Je sleutel staat in je orderbevestiging; plak hem in Instellingen, Licentie.</p></div>
@@ -350,7 +351,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Welk AI-model gebruikt hij?</summary><p>Gratis, open modellen zoals Qwen en Gemma, uitgevoerd met llama.cpp. Bij de eerste start downloadt hij er zelf een dat bij je pc past, en je kunt altijd wisselen.</p></details>
     <details><summary>Wat gebeurt er na de proefperiode van 14 dagen?</summary><p>Hij gaat vanzelf over op de gratis versie. Er wordt niets verwijderd: je chats en geheugen blijven, en de taken komen terug zodra je een Pro-sleutel toevoegt.</p></details>
     <details><summary>Kan ik Pro op twee pc's gebruiken?</summary><p>Ja. Eén sleutel werkt op 2 pc's. Om hem te verplaatsen kies je ‘Van deze pc verwijderen’ in Instellingen, Licentie, en voeg je hem daarna toe op de nieuwe.</p></details>
-    <details><summary>Is het een abonnement?</summary><p>Nee. Pro is een eenmalige betaling. Updates voor deze versie zijn inbegrepen.</p></details>
+    <details><summary>Is het een abonnement?</summary><p>Jij kiest. Pro per jaar kost US$29 per jaar en wordt verlengd tot je opzegt. Pro eenmalig is één betaling van US$69, met updates voor deze versie inbegrepen.</p></details>
     <details><summary>Geld terug?</summary><p>Aankopen en terugbetalingen worden afgehandeld door onze betaalprovider. Werkt Pro niet voor jou, vraag het dan binnen 14 dagen aan. Je rechten als consument gelden altijd.</p></details>
     <details><summary>Werkt het op een Mac of Linux?</summary><p>Nog niet. Norvelo is voor Windows 10 en 11.</p></details>
     <details><summary>Kan ik mijn assistent een eigen naam en stem geven?</summary><p>Ja. Bij de eerste start vraagt hij hoe hij jou moet noemen, hoe je assistent moet heten en welke stem en kleur je mooi vindt.</p></details>
@@ -375,7 +376,7 @@ footer a{color:var(--dim)}
 </style>
 <section class="band end"><div class="wrap">
   <h2>Geef je pc een helpende hand. Probeer het gratis.</h2>
-  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Gratis downloaden</a><a class="btn b2" data-link="buy" href="#pricing">Pro kopen, US$29</a></div>
+  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Gratis downloaden</a><a class="btn b2" data-link="buy" href="#pricing">Pro kopen, vanaf US$29</a></div>
 </div></section>
 <footer><div class="wrap">
   <div><h3>Norvelo</h3><p>Een privé-AI-assistent die op je eigen Windows-pc draait.</p><p style="margin-top:10px">© 2026 Norvelo.</p></div>
@@ -383,7 +384,7 @@ footer a{color:var(--dim)}
   <div><h3>Hulp</h3><a href="/nl/help.html">Uitlegvideo's</a><a href="/nl/ways-to-use.html">Manieren om het te gebruiken</a><a href="/nl/guide.html">Breinen uitgelegd</a><a href="/nl/#faq">Vragen</a><a href="/nl/feedback.html">Schrijf een review of meld een probleem</a></div>
   <div><h3>Bedrijf</h3><a href="/nl/about.html">Over</a><a href="/nl/privacy.html">Privacy</a><a href="/nl/terms.html">Voorwaarden en terugbetalingen</a><a data-mail href="/nl/about.html#contact">Contact</a></div>
 </div></footer>
-<script src="/nl/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2612142035"></script><script src="/lang.js"></script><script src="/demo.js"></script>
+<script src="/nl/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2612162345"></script><script src="/lang.js"></script><script src="/demo.js"></script>
 
 <script>
 {

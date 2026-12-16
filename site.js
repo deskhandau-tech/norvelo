@@ -2,6 +2,12 @@
 // T(text, { name: value }) gives the text in the page's language, or the English when there is none.
 window.T = (s, v) => { let o = (window.NVT && window.NVT[s]) || s; if (v) for (const k in v) o = o.split('{' + k + '}').join(v[k]); return o; };
 window.NVHOME = document.documentElement.getAttribute('data-home') || '/';
+// Shows a lower price on each Pro price line (yearly and one-time), with the old one struck through and a short note.
+window.nvCut = (cut, note) => {
+  const rows = document.querySelectorAll('.tier.pro .amt');
+  for (const amt of rows) amt.innerHTML = amt.innerHTML.replace(/US\$\s*(\d+(?:\.\d+)?)/, (m, n) => '<s style="opacity:.45;font-weight:600">US$' + n + '</s> US$' + String(cut(Number(n))));
+  if (rows.length && note) rows[rows.length - 1].insertAdjacentHTML('afterend', '<small style="display:block;margin-top:-6px;opacity:.8">' + note + '</small>');
+};
 window.NVLANG = document.documentElement.lang || 'en';
 // Shared by every page: the buttons' links, the contact address, the review form, public reviews and the admin page.
 (() => {
@@ -181,8 +187,7 @@ window.NVLANG = document.documentElement.lang || 'en';
       a.classList.add('has-ref'); a.setAttribute('aria-label', a.textContent + ', ' + T('20% off from your friend'));
       const pill = document.createElement('span'); pill.className = 'refpill'; pill.setAttribute('aria-hidden', 'true'); pill.textContent = T('20% off from your friend'); a.appendChild(pill);
     }
-    const amt = document.querySelector('.tier.pro .amt');
-    if (amt) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + off + '<small style="display:block;margin-top:6px;white-space:normal">' + T('One-time.') + ' ' + T('20% off from your friend') + '.</small>';
+    nvCut((n) => Math.round(n * 80) / 100, T('20% off from your friend') + '.');   // every Pro price (yearly and one-time)
     if (!document.getElementById('refcss')) { const st = document.createElement('style'); st.id = 'refcss';
       st.textContent = 'a.btn.has-ref{position:relative;overflow:visible}.refpill{position:absolute;top:-11px;inset-inline-end:-8px;background:#16a34a;color:#fff;font:600 11.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}.nav .refpill{display:none}';
       document.head.appendChild(st); }
@@ -226,8 +231,7 @@ window.NVLANG = document.documentElement.lang || 'en';
       try { const u = new URL(C.buy); u.searchParams.set('discount_code', o.code); a.href = u.toString(); } catch { /* keep the normal link */ }
       if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*[\d.]+/, 'US$' + o.price);
     }
-    const amt = document.querySelector('.tier.pro .amt');
-    if (amt && !document.querySelector('a.has-ref')) amt.innerHTML = '<s style="opacity:.45;font-weight:600">US$' + full + '</s> US$' + o.price + '<small style="display:block;margin-top:6px;white-space:normal">' + T('One-time.') + ' ' + T('{name} until {date}.', { name: name, date: when }) + '</small>';
+    if (!document.querySelector('a.has-ref')) nvCut((n) => Math.max(0, n - (full - Number(o.price))), T('{name} until {date}.', { name: name, date: when }));   // the same amount off each Pro price
   };
   // After index.html's own inline script sets the Buy links.
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);

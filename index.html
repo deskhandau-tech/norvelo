@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norvelo: a private AI assistant that runs on your own PC</title>
-<meta name="description" content="A private AI assistant for Windows that runs on your own PC. It talks, remembers you and does jobs. Free, with a one-time Pro upgrade.">
+<meta name="description" content="A private AI assistant for Windows that runs on your own PC. It talks, remembers you and does jobs. Free, with an optional Pro upgrade.">
 <link rel="canonical" href="https://norvelo.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norvelo">
 <meta property="og:title" content="Norvelo: a private AI assistant on your own PC">
-<meta property="og:description" content="A private AI assistant for Windows that runs on your own PC. It talks, remembers you and does jobs. Free, with a one-time Pro upgrade.">
+<meta property="og:description" content="A private AI assistant for Windows that runs on your own PC. It talks, remembers you and does jobs. Free, with an optional Pro upgrade.">
 <meta property="og:url" content="https://norvelo.app/">
 <meta property="og:image" content="https://norvelo.app/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -110,7 +110,7 @@ p{margin:0}a{color:var(--cy)}
     </div>
     <div class="side">
       <p class="lead">Talk or type. Norvelo runs an AI model on your own graphics card, remembers you, and works on real jobs: files, browsing, pictures. It asks before it changes anything. No cloud account needed.</p>
-      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Download free for Windows</a><a class="btn b2" data-link="buy" href="#pricing">Buy Pro, US$29</a></div>
+      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Download free for Windows</a><a class="btn b2" data-link="buy" href="#pricing">Buy Pro, from US$29</a></div>
       <p class="note">Every install includes 14 days of Pro. Windows 10 and 11, 64-bit.</p>
       <p class="note">Have an Android phone? <a href="download/norvelo.apk">Get the phone app</a>, then see <a href="help/phone/">how to use it</a>.</p>
       <p class="note">On an iPhone? Nothing to download: <a href="help/phone/#iphone">see how to add it</a>.</p>
@@ -264,6 +264,7 @@ p{margin:0}a{color:var(--cy)}
 .tier{border-radius:18px;padding:26px;display:grid;gap:14px;align-content:start;background:color-mix(in srgb,var(--bg) 6%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink))}
 .tier.pro{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .tier .amt{font:700 clamp(36px,4vw,48px) Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.tier .amt.alt{font-size:clamp(22px,2.4vw,28px);margin-top:-8px}
 .tier .amt small{font:500 15px Inter,sans-serif;letter-spacing:0;opacity:.75}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tier li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
@@ -275,13 +276,13 @@ p{margin:0}a{color:var(--cy)}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
-  <h2>Free to use. Pro is a one-time payment.</h2>
+  <h2>Free to use. Pro is yearly or one-time.</h2>
   <p class="sub">Try everything for 14 days. After that, Free keeps chatting, talking and remembering. Pro keeps the jobs.</p>
   <div class="tiers">
     <div class="tier"><h3>Free</h3><div class="amt">US$0 <small>for as long as you like</small></div>
       <ul><li>Chat by typing or talking</li><li>Memory and the galaxy</li><li>Looks things up on the web and in your files</li><li>Picks and downloads the right AI model for your PC</li><li>14 days of Pro on install</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Download free</a><p class="note" style="color:inherit;opacity:.75">No account and no card needed.</p></div>
-    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>one-time</small></div>
+    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>a year</small></div><div class="amt alt">or US$69 <small>one-time</small></div>
       <ul><li>Everything in Free</li><li>Jobs: changing files, running code, browsing websites for you</li><li>Making pictures, PDFs and voices</li><li>Helpers, goals, scheduled tasks and projects</li><li>Email and your saved websites</li><li>One key works on 2 PCs, moves when you change PC</li></ul>
       <a class="btn b1" data-link="buy" href="#pricing">Buy Pro</a>
       <p class="note">Secure checkout, with tax and receipts handled for you. Your key is in your order confirmation; paste it in Settings, Licence.</p></div>
@@ -350,7 +351,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Which AI model does it use?</summary><p>Free, open models such as Qwen and Gemma, run with llama.cpp. On first start it downloads one that fits your PC by itself, and you can switch any time.</p></details>
     <details><summary>What happens after the 14-day trial?</summary><p>It moves to Free by itself. Nothing is deleted: your chats and memory stay, and jobs come back as soon as you add a Pro key.</p></details>
     <details><summary>Can I use Pro on two PCs?</summary><p>Yes. One key works on 2 PCs. To move it, choose Remove from this PC in Settings, Licence, then add it on the new one.</p></details>
-    <details><summary>Is it a subscription?</summary><p>No. Pro is a one-time payment. Updates for this version are included.</p></details>
+    <details><summary>Is it a subscription?</summary><p>You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.</p></details>
     <details><summary>Refunds?</summary><p>Purchases and refunds are handled by our payment provider. If Pro doesn't work for you, ask within 14 days. Your rights under consumer law always apply.</p></details>
     <details><summary>Does it work on a Mac or Linux?</summary><p>Not yet. Norvelo is for Windows 10 and 11.</p></details>
     <details><summary>Can I give my assistant its own name and voice?</summary><p>Yes. On first start it asks what to call you, what to call your assistant, and which voice and colour you like.</p></details>
@@ -375,7 +376,7 @@ footer a{color:var(--dim)}
 </style>
 <section class="band end"><div class="wrap">
   <h2>Give your PC a hand. Try it free.</h2>
-  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Download free</a><a class="btn b2" data-link="buy" href="#pricing">Buy Pro, US$29</a></div>
+  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Download free</a><a class="btn b2" data-link="buy" href="#pricing">Buy Pro, from US$29</a></div>
 </div></section>
 <footer><div class="wrap">
   <div><h3>Norvelo</h3><p>A private AI assistant that runs on your own Windows PC.</p><p style="margin-top:10px">© 2026 Norvelo.</p></div>
@@ -383,7 +384,7 @@ footer a{color:var(--dim)}
   <div><h3>Help</h3><a href="help.html">How-to videos</a><a href="ways-to-use.html">Ways to use it</a><a href="guide.html">Brains explained</a><a href="index.html#faq">Questions</a><a href="feedback.html">Leave a review or report a problem</a></div>
   <div><h3>Company</h3><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms and refunds</a><a data-mail href="about.html#contact">Contact</a></div>
 </div></footer>
-<script src="config.js"></script><script src="site.js?v=2612142035"></script><script src="lang.js"></script><script src="video-lang.js"></script><script src="demo.js"></script>
+<script src="config.js"></script><script src="site.js?v=2612162345"></script><script src="lang.js"></script><script src="video-lang.js"></script><script src="demo.js"></script>
 
 <script>
 {

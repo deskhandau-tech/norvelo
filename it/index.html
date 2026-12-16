@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norvelo: un assistente IA privato che funziona sul tuo PC</title>
-<meta name="description" content="Un assistente IA privato per Windows che funziona sul tuo PC. Parla, si ricorda di te e svolge compiti. Gratis, con passaggio a Pro in un unico pagamento.">
+<meta name="description" content="Un assistente IA privato per Windows che funziona sul tuo PC. Parla, si ricorda di te e svolge compiti. Gratis, con passaggio a Pro facoltativo.">
 <link rel="canonical" href="https://norvelo.app/it/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Norvelo">
 <meta property="og:title" content="Norvelo: un assistente IA privato sul tuo PC">
-<meta property="og:description" content="Un assistente IA privato per Windows che funziona sul tuo PC. Parla, si ricorda di te e svolge compiti. Gratis, con passaggio a Pro in un unico pagamento.">
+<meta property="og:description" content="Un assistente IA privato per Windows che funziona sul tuo PC. Parla, si ricorda di te e svolge compiti. Gratis, con passaggio a Pro facoltativo.">
 <meta property="og:url" content="https://norvelo.app/it/">
 <meta property="og:image" content="https://norvelo.app/img/it/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -110,7 +110,7 @@ p{margin:0}a{color:var(--cy)}
     </div>
     <div class="side">
       <p class="lead">Parla o scrivi. Norvelo fa girare un modello di IA sulla tua scheda grafica, si ricorda di te e svolge compiti veri: file, navigazione, immagini. Chiede prima di cambiare qualcosa. Nessun account cloud necessario.</p>
-      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Scarica gratis per Windows</a><a class="btn b2" data-link="buy" href="#pricing">Acquista Pro, US$29</a></div>
+      <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Scarica gratis per Windows</a><a class="btn b2" data-link="buy" href="#pricing">Acquista Pro, da US$29</a></div>
       <p class="note">Ogni installazione include 14 giorni di Pro. Windows 10 e 11, 64 bit.</p>
       <p class="note">Hai un telefono Android? <a href="/download/norvelo.apk">Scarica l'app per il telefono</a> e guarda <a href="/it/help/phone/">come usarla</a>.</p>
       <p class="note">Su iPhone? Niente da scaricare: <a href="/it/help/phone/#iphone">guarda come aggiungerlo</a>.</p>
@@ -264,6 +264,7 @@ p{margin:0}a{color:var(--cy)}
 .tier{border-radius:18px;padding:26px;display:grid;gap:14px;align-content:start;background:color-mix(in srgb,var(--bg) 6%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink))}
 .tier.pro{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .tier .amt{font:700 clamp(36px,4vw,48px) Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.tier .amt.alt{font-size:clamp(22px,2.4vw,28px);margin-top:-8px}
 .tier .amt small{font:500 15px Inter,sans-serif;letter-spacing:0;opacity:.75}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tier li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
@@ -275,13 +276,13 @@ p{margin:0}a{color:var(--cy)}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
-  <h2>Gratis da usare. Pro si paga una volta sola.</h2>
+  <h2>Gratis da usare. Pro annuale o una tantum.</h2>
   <p class="sub">Prova tutto per 14 giorni. Dopo, la versione gratuita continua a chattare, parlare e ricordare. Pro mantiene i compiti.</p>
   <div class="tiers">
     <div class="tier"><h3>Gratis</h3><div class="amt">US$0 <small>per tutto il tempo che vuoi</small></div>
       <ul><li>Chatta scrivendo o parlando</li><li>Memoria e galassia</li><li>Cerca cose sul web e nei tuoi file</li><li>Sceglie e scarica il modello di IA giusto per il tuo PC</li><li>14 giorni di Pro all'installazione</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Scarica gratis</a><p class="note" style="color:inherit;opacity:.75">Senza account e senza carta.</p></div>
-    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>una tantum</small></div>
+    <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>all'anno</small></div><div class="amt alt">oppure US$69 <small>una tantum</small></div>
       <ul><li>Tutto ciò che c'è nella versione gratuita</li><li>Compiti: modificare file, eseguire codice, navigare sui siti per te</li><li>Creare immagini, PDF e voci</li><li>Aiutanti, obiettivi, attività pianificate e progetti</li><li>Email e i tuoi siti web salvati</li><li>Una chiave vale per 2 PC e ti segue quando cambi PC</li></ul>
       <a class="btn b1" data-link="buy" href="#pricing">Acquista Pro</a>
       <p class="note">Pagamento sicuro, con tasse e ricevute gestite per te. La chiave è nella conferma d'ordine; incollala in Impostazioni, Licenza.</p></div>
@@ -350,7 +351,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Quale modello di IA usa?</summary><p>Modelli gratuiti e aperti come Qwen e Gemma, eseguiti con llama.cpp. Al primo avvio ne scarica da solo uno adatto al tuo PC, e puoi cambiarlo quando vuoi.</p></details>
     <details><summary>Cosa succede dopo i 14 giorni di prova?</summary><p>Passa da solo alla versione gratuita. Non viene cancellato niente: chat e memoria restano, e i compiti tornano appena aggiungi una chiave Pro.</p></details>
     <details><summary>Posso usare Pro su due PC?</summary><p>Sì. Una chiave vale per 2 PC. Per spostarla, scegli «Rimuovi da questo PC» in Impostazioni, Licenza, poi aggiungila su quello nuovo.</p></details>
-    <details><summary>È un abbonamento?</summary><p>No. Pro è un pagamento unico. Gli aggiornamenti di questa versione sono inclusi.</p></details>
+    <details><summary>È un abbonamento?</summary><p>Scegli tu. Pro annuale costa US$29 all'anno e si rinnova finché non lo annulli. Pro una tantum è un unico pagamento di US$69, con gli aggiornamenti di questa versione inclusi.</p></details>
     <details><summary>Rimborsi?</summary><p>Acquisti e rimborsi sono gestiti dal nostro fornitore di pagamenti. Se Pro non fa per te, chiedilo entro 14 giorni. I tuoi diritti di consumatore valgono sempre.</p></details>
     <details><summary>Funziona su Mac o Linux?</summary><p>Non ancora. Norvelo è per Windows 10 e 11.</p></details>
     <details><summary>Posso dare al mio assistente un nome e una voce tutti suoi?</summary><p>Sì. Al primo avvio chiede come chiamarti, come chiamare il tuo assistente e quale voce e colore preferisci.</p></details>
@@ -375,7 +376,7 @@ footer a{color:var(--dim)}
 </style>
 <section class="band end"><div class="wrap">
   <h2>Dai una mano al tuo PC. Provalo gratis.</h2>
-  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Scarica gratis</a><a class="btn b2" data-link="buy" href="#pricing">Acquista Pro, US$29</a></div>
+  <div class="cta"><a class="btn b1" data-link="download" href="#pricing">Scarica gratis</a><a class="btn b2" data-link="buy" href="#pricing">Acquista Pro, da US$29</a></div>
 </div></section>
 <footer><div class="wrap">
   <div><h3>Norvelo</h3><p>Un assistente IA privato che funziona sul tuo PC Windows.</p><p style="margin-top:10px">© 2026 Norvelo.</p></div>
@@ -383,7 +384,7 @@ footer a{color:var(--dim)}
   <div><h3>Aiuto</h3><a href="/it/help.html">Video guida</a><a href="/it/ways-to-use.html">Modi di usarlo</a><a href="/it/guide.html">I cervelli spiegati</a><a href="/it/#faq">Domande</a><a href="/it/feedback.html">Lascia una recensione o segnala un problema</a></div>
   <div><h3>Azienda</h3><a href="/it/about.html">Chi siamo</a><a href="/it/privacy.html">Privacy</a><a href="/it/terms.html">Condizioni e rimborsi</a><a data-mail href="/it/about.html#contact">Contatti</a></div>
 </div></footer>
-<script src="/it/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2612142035"></script><script src="/lang.js"></script><script src="/demo.js"></script>
+<script src="/it/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2612162345"></script><script src="/lang.js"></script><script src="/demo.js"></script>
 
 <script>
 {
