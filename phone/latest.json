@@ -1,17 +1,17 @@
 {
   "version": "0.1.0",
-  "versionCode": 46,
+  "versionCode": 52,
   "url": "https://norvelo.app/download/norvelo.apk",
-  "sha256": "605c24e4e07a8da1393bf86496fb88d84beee7b65b1e3b8e23f447f73d950023",
-  "size": 17005259,
-  "notes": "New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
-  "minWeb": 46,
-  "nativeHash": "5b5e3435bdaa070f40afc4f886e090c9742aa84685eb710ccd614a611fc4173a",
+  "sha256": "0cdeb0b60b62b7b08b3509c9bf9632cb47a345d85b045874701f31ad2a4984e1",
+  "size": 17181705,
+  "notes": "Notifications can now reach your phone when the app is closed. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
+  "minWeb": 52,
+  "nativeHash": "b8a628170e7c597b5c2db910cf70e79940362f02bb14a43acab4b76e3c1051e2",
   "web": {
-    "version": 46,
-    "url": "https://norvelo.app/phone/web/46.zip",
-    "sha256": "dc6a9630cf0f07cda687a0e30439ae8a4cdbfd20aa170a528012081869a4c090",
-    "sig": "MEUCID2CVqJIpaiZo+TLLVenL1R5Sqjo4bJ/v2OIHhSL+rwCAiEA2iXwkuFYOmJQ7hFgbD3F2OmhxoBlJySWexS6BtzNcdw=",
-    "minVersionCode": 46
+    "version": 52,
+    "url": "https://norvelo.app/phone/web/52.zip",
+    "sha256": "41de41786f4ad63a50f534dbe6f2165b8212ff86df0eafb59f5d9831f6d1257d",
+    "sig": "MEUCIEZyDpSlxgQ1w8H6SXR3Wdpo21r9IF4BDiFqa9h0ytpbAiEAqZgvRpH6BzsKgVxsqN33IjRDl/6T63nsoEHcz79WYsY=",
+    "minVersionCode": 52
   }
 }
