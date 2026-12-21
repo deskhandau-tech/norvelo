@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 52,
+  "versionCode": 55,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "0cdeb0b60b62b7b08b3509c9bf9632cb47a345d85b045874701f31ad2a4984e1",
-  "size": 17181705,
-  "notes": "Notifications can now reach your phone when the app is closed. Test build 52. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
-  "minWeb": 52,
+  "sha256": "854a4764dfb9dd0aa0e55d25aa2e470af39dd986e216375c94aae1a739e41131",
+  "size": 17188653,
+  "notes": "Test build 55. Your chats now open in a side panel, with pinned chats, recent chats and a search box. Files in a chat now show as tiles, and tapping one opens it on your phone. Saving a file asks you first, then lets you choose where it goes. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
+  "minWeb": 55,
   "nativeHash": "b8a628170e7c597b5c2db910cf70e79940362f02bb14a43acab4b76e3c1051e2",
   "web": {
-    "version": 52,
-    "url": "https://norvelo.app/t/x7k2q9/web/52.zip",
-    "sha256": "41de41786f4ad63a50f534dbe6f2165b8212ff86df0eafb59f5d9831f6d1257d",
-    "sig": "MEUCIEZyDpSlxgQ1w8H6SXR3Wdpo21r9IF4BDiFqa9h0ytpbAiEAqZgvRpH6BzsKgVxsqN33IjRDl/6T63nsoEHcz79WYsY=",
-    "minVersionCode": 52
+    "version": 55,
+    "url": "https://norvelo.app/t/x7k2q9/web/55.zip",
+    "sha256": "e5593cc4125cf36c6b82f14c0a7c89c89c29c5e3627c0010ee41d4a3f3fa644c",
+    "sig": "MEYCIQCYYU4pyaFxhxJGBExzVnhlJw8M1eWwtopGj/j9PizJmgIhAOz0cieOuRQhRuTpjxlyfnc/68fvbNClb6K7y571D5Qs",
+    "minVersionCode": 55
   },
   "channel": "test"
 }
