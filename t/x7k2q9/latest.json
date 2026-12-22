@@ -1,18 +1,18 @@
 {
   "version": "0.1.0",
-  "versionCode": 56,
+  "versionCode": 57,
   "url": "https://norvelo.app/t/x7k2q9/norvelo-test.apk",
-  "sha256": "7de020f3a88b96d036cefd7f87872099e45444b74ae188571e92e95e14229db8",
-  "size": 17188705,
-  "notes": "Test build 56. Your chats now open in a side panel, with pinned chats, recent chats and a search box. Files in a chat now show as tiles, and tapping one opens it on your phone. Saving a file asks you first, then lets you choose where it goes. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
-  "minWeb": 56,
+  "sha256": "dbb75c515de498680424dbf059af11451d44d54455283f16e8f420932eca2c12",
+  "size": 17189393,
+  "notes": "Test build 57. Web addresses in a chat are now links you can tap. Your chats now open in a side panel, with pinned chats, recent chats and a search box. Files in a chat now show as tiles, and tapping one opens it on your phone. Saving a file asks you first, then lets you choose where it goes. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
+  "minWeb": 57,
   "nativeHash": "b8a628170e7c597b5c2db910cf70e79940362f02bb14a43acab4b76e3c1051e2",
   "web": {
-    "version": 56,
-    "url": "https://norvelo.app/t/x7k2q9/web/56.zip",
-    "sha256": "93a0ced2d0638b1bd6a7df8caa0453d4c383c852ad5647ac988adddfc394447e",
-    "sig": "MEYCIQD8EmoSj8gCGj0cVQollf8Ya5meY57QM4otLHALG7+nCwIhAMZHY/tSrMZ8AqWQyiwasXieDigyUOLuQ1RmwxLOvdfK",
-    "minVersionCode": 56
+    "version": 57,
+    "url": "https://norvelo.app/t/x7k2q9/web/57.zip",
+    "sha256": "26a19fcec118e84613a6769c34f30b455fb4c10f8366ffc1d65656d60abefa82",
+    "sig": "MEUCIQDzsUzoVv6ksqNCC3X3eCnnPCgpGX/1BM0edFuYMrhHpAIgNIRPV2KlIdhMngcBErUlMk4tugBvtdzAhaNTeeQeMko=",
+    "minVersionCode": 57
   },
   "channel": "test"
 }
