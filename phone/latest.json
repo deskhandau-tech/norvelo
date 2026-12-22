@@ -8,10 +8,10 @@
   "minWeb": 55,
   "nativeHash": "b8a628170e7c597b5c2db910cf70e79940362f02bb14a43acab4b76e3c1051e2",
   "web": {
-    "version": 55,
-    "url": "https://norvelo.app/phone/web/55.zip",
-    "sha256": "e5593cc4125cf36c6b82f14c0a7c89c89c29c5e3627c0010ee41d4a3f3fa644c",
-    "sig": "MEYCIQCYYU4pyaFxhxJGBExzVnhlJw8M1eWwtopGj/j9PizJmgIhAOz0cieOuRQhRuTpjxlyfnc/68fvbNClb6K7y571D5Qs",
+    "version": 56,
+    "url": "https://norvelo.app/phone/web/56.zip",
+    "sha256": "93a0ced2d0638b1bd6a7df8caa0453d4c383c852ad5647ac988adddfc394447e",
+    "sig": "MEYCIQD8EmoSj8gCGj0cVQollf8Ya5meY57QM4otLHALG7+nCwIhAMZHY/tSrMZ8AqWQyiwasXieDigyUOLuQ1RmwxLOvdfK",
     "minVersionCode": 55
   }
 }
