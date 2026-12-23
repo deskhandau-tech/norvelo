@@ -575,5 +575,10 @@
  "US$29 <small>a year</small>": "US$29 <small>per tahun</small>",
  "or US$69 <small>one-time</small>": "atau US$69 <small>sekali bayar</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "Kamu yang pilih. Pro tahunan US$29 per tahun dan diperpanjang sampai kamu membatalkannya. Pro sekali bayar adalah satu kali pembayaran US$69, sudah termasuk pembaruan untuk versi ini.",
- "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Versi Gratis boleh dipakai selama kamu mau. Pro dijual tahunan, diperpanjang setiap tahun sampai kamu membatalkannya, atau sebagai pembelian sekali bayar untuk versi utama saat ini. Satu kunci berlaku di dua PC milikmu sendiri. Setiap instalasi sudah termasuk uji coba Pro 14 hari."
+ "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Versi Gratis boleh dipakai selama kamu mau. Pro dijual tahunan, diperpanjang setiap tahun sampai kamu membatalkannya, atau sebagai pembelian sekali bayar untuk versi utama saat ini. Satu kunci berlaku di dua PC milikmu sendiri. Setiap instalasi sudah termasuk uji coba Pro 14 hari.",
+ "One key works on one PC, and moves with Remove from this PC": "Satu kunci berlaku di satu PC, dan pindah lewat “Hapus dari PC ini”",
+ "Buy yearly, US$29": "Beli tahunan, US$29",
+ "Buy one-time, US$69": "Beli sekali bayar, US$69",
+ "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "Satu kunci berlaku di satu PC. Untuk memakainya di PC lain, pilih “Hapus dari PC ini” di Pengaturan, Lisensi, lalu tambahkan di PC yang baru.",
+ "One key works on one PC. To move it, press Remove from this PC first.": "Satu kunci berlaku di satu PC. Untuk memindahkannya, tekan “Hapus dari PC ini” dulu."
 }

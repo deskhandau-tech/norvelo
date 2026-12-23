@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>Trò chuyện bằng cách gõ hoặc nói</li><li>Bộ nhớ và thiên hà</li><li>Tra cứu trên web và trong tệp của bạn</li><li>Chọn và tải mô hình AI phù hợp với máy tính của bạn</li><li>14 ngày dùng Pro khi cài đặt</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Tải miễn phí</a><p class="note" style="color:inherit;opacity:.75">Không cần tài khoản, không cần thẻ.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>mỗi năm</small></div><div class="amt alt">hoặc US$69 <small>trả một lần</small></div>
-      <ul><li>Mọi thứ trong bản Miễn phí</li><li>Làm việc: thay đổi tệp, chạy mã, duyệt trang web giúp bạn</li><li>Tạo hình ảnh, PDF và giọng nói</li><li>Trợ thủ, mục tiêu, việc lên lịch và dự án</li><li>Email và các trang web đã lưu của bạn</li><li>Một khóa dùng được trên 2 máy tính, chuyển theo khi bạn đổi máy</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">Mua Pro</a>
+      <ul><li>Mọi thứ trong bản Miễn phí</li><li>Làm việc: thay đổi tệp, chạy mã, duyệt trang web giúp bạn</li><li>Tạo hình ảnh, PDF và giọng nói</li><li>Trợ thủ, mục tiêu, việc lên lịch và dự án</li><li>Email và các trang web đã lưu của bạn</li><li>Một khóa dùng được trên một máy tính, chuyển bằng “Gỡ khỏi PC này”</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Mua theo năm, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Mua trả một lần, US$69</a></div>
       <p class="note">Thanh toán an toàn, thuế và biên nhận được lo sẵn cho bạn. Khóa nằm trong thư xác nhận đơn hàng; dán vào Cài đặt, Bản quyền.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Những gì tôi nói có rời khỏi máy tính của tôi không?</summary><p>Trò chuyện, bộ nhớ và tệp của bạn nằm trên máy tính của bạn. Norvelo chỉ lên mạng để làm điều bạn yêu cầu (tìm trên web, tải về), để lấy mô hình và công cụ lần đầu, để kiểm tra cập nhật và để kiểm tra khóa Pro của bạn.</p></details>
     <details><summary>Nó dùng mô hình AI nào?</summary><p>Các mô hình mở, miễn phí như Qwen và Gemma, chạy bằng llama.cpp. Lần đầu khởi động, nó tự tải một mô hình vừa với máy tính của bạn, và bạn có thể đổi bất cứ lúc nào.</p></details>
     <details><summary>Sau 14 ngày dùng thử thì sao?</summary><p>Nó tự chuyển sang bản Miễn phí. Không có gì bị xóa: trò chuyện và bộ nhớ vẫn còn, và phần làm việc trở lại ngay khi bạn thêm khóa Pro.</p></details>
-    <details><summary>Tôi dùng Pro trên hai máy tính được không?</summary><p>Được. Một khóa dùng được trên 2 máy tính. Để chuyển, chọn “Gỡ khỏi PC này” trong Cài đặt, Bản quyền, rồi thêm khóa trên máy mới.</p></details>
+    <details><summary>Tôi dùng Pro trên hai máy tính được không?</summary><p>Một khóa dùng được trên một máy tính. Để dùng trên máy khác, chọn “Gỡ khỏi PC này” trong Cài đặt, Bản quyền, rồi thêm khóa trên máy mới.</p></details>
     <details><summary>Đây có phải thuê bao không?</summary><p>Bạn tự chọn. Pro theo năm là US$29 mỗi năm và tự gia hạn cho đến khi bạn hủy. Pro trả một lần là một khoản thanh toán US$69 duy nhất, đã gồm các bản cập nhật cho phiên bản này.</p></details>
     <details><summary>Hoàn tiền?</summary><p>Việc mua và hoàn tiền do nhà cung cấp thanh toán của chúng tôi xử lý. Nếu Pro không hợp với bạn, hãy yêu cầu trong vòng 14 ngày. Quyền của bạn theo luật bảo vệ người tiêu dùng luôn được áp dụng.</p></details>
     <details><summary>Nó có chạy trên Mac hay Linux không?</summary><p>Chưa. Norvelo dành cho Windows 10 và 11.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

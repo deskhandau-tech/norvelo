@@ -13,7 +13,8 @@ window.NVLANG = document.documentElement.lang || 'en';
 (() => {
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
   const LINKS = { download: 'https://github.com/' + C.repo + '/releases/latest', buy: C.buy, repo: 'https://github.com/' + C.repo + '/releases' };
-  for (const a of document.querySelectorAll('a[data-link]')) { const u = LINKS[a.dataset.link]; if (/^https:\/\//.test(u || '')) { a.href = u; a.rel = 'noopener'; } }
+  // A Buy button with data-cycle opens checkout on that choice: annual (yearly) or lifetime (one-time).
+  for (const a of document.querySelectorAll('a[data-link]')) { const u = LINKS[a.dataset.link]; if (/^https:\/\//.test(u || '')) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; } }
   // While checkout is not open, a Buy button says so instead of going to a checkout that cannot take payment.
   if (C.checkoutOpen === false) {
     const say = (a) => {
@@ -170,7 +171,8 @@ window.NVLANG = document.documentElement.lang || 'en';
 })();
 
 // Refer a friend: norvelo.app/?r=CODE (or norvelo.app/r/CODE, which 404.html sends here) remembers the friend's code
-// for 60 days, and every Buy button then goes to a Polar checkout with the friend's 20% off already applied.
+// for 60 days, and every Buy button then goes to checkout with the friend's 20% off already applied.
+// While referral is false in config.js the code is still remembered, but no lower price is shown and the buttons stay as they are.
 (() => {
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, ''); if (!api) return;
   const KEY = 'nv_ref', KEEP = 60 * 86400000; const ok = (c) => /^[A-Z0-9]{4,12}$/.test(c || '');
@@ -193,7 +195,7 @@ window.NVLANG = document.documentElement.lang || 'en';
       document.head.appendChild(st); }
   }
   // After the page's own scripts: index.html sets the Buy links again in an inline script that runs after this file.
-  const apply = (code) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => paint(code)) : paint(code));
+  const apply = (code) => { if (C.referral === false) return; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => paint(code)); else paint(code); };
   if (ok(fresh) && (!saved || saved.code !== fresh)) {
     fetch(api + '/ref/click', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: fresh }) }).then((r) => r.json()).then((j) => {
       if (j && j.valid) { try { localStorage.setItem(KEY, JSON.stringify({ code: fresh, at: Date.now() })); } catch { /* private window: works for this visit */ } apply(fresh); }
@@ -228,8 +230,10 @@ window.NVLANG = document.documentElement.lang || 'en';
     }
     for (const a of document.querySelectorAll('a[data-link="buy"]')) {
       if (a.classList.contains('has-ref')) continue;
-      try { const u = new URL(C.buy); u.searchParams.set('discount_code', o.code); a.href = u.toString(); } catch { /* keep the normal link */ }
-      if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*[\d.]+/, 'US$' + o.price);
+      // the checkout takes the code as ?coupon=; a button's own choice (yearly or one-time) is kept
+      try { const u = new URL(/^https:\/\//.test(a.href) && a.href.indexOf(C.buy) === 0 ? a.href : C.buy); u.searchParams.set('coupon', o.code); a.href = u.toString(); } catch { /* keep the normal link */ }
+      // the same amount comes off whichever price the button shows
+      if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*([\d.]+)/, (m, n) => 'US$' + Math.max(0, Number(n) - (full - Number(o.price))));
     }
     if (!document.querySelector('a.has-ref')) nvCut((n) => Math.max(0, n - (full - Number(o.price))), T('{name} until {date}.', { name: name, date: when }));   // the same amount off each Pro price
   };

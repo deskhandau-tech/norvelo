@@ -575,5 +575,10 @@
  "US$29 <small>a year</small>": "US$29 <small>年額</small>",
  "or US$69 <small>one-time</small>": "または US$69 <small>買い切り</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "お好きな方を選べます。Pro 年額は年 US$29 で、解約するまで更新されます。Pro 買い切りは US$69 の一回払いで、このバージョンの更新が含まれます。",
- "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "無料版は好きなだけお使いいただけます。Pro は、解約するまで毎年更新される年額プラン、または現在のメジャーバージョンの買い切りとして販売します。1 つのキーで、ご自身の PC 2 台で使えます。すべてのインストールに 14 日間の Pro お試しが含まれます。"
+ "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "無料版は好きなだけお使いいただけます。Pro は、解約するまで毎年更新される年額プラン、または現在のメジャーバージョンの買い切りとして販売します。1 つのキーで、ご自身の PC 2 台で使えます。すべてのインストールに 14 日間の Pro お試しが含まれます。",
+ "One key works on one PC, and moves with Remove from this PC": "1 つのキーで 1 台の PC に対応。「この PC から削除」で移せます",
+ "Buy yearly, US$29": "年額で購入、US$29",
+ "Buy one-time, US$69": "買い切りで購入、US$69",
+ "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "1 つのキーで 1 台の PC に対応します。別の PC で使うときは、「設定」の「ライセンス」で「この PC から削除」を選び、新しい PC で追加します。",
+ "One key works on one PC. To move it, press Remove from this PC first.": "1 つのキーで 1 台の PC に対応します。移すときは、先に「この PC から削除」を押します。"
 }

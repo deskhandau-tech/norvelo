@@ -575,5 +575,10 @@
  "US$29 <small>a year</small>": "US$29 <small>al año</small>",
  "or US$69 <small>one-time</small>": "o US$69 <small>pago único</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "Tú eliges. Pro anual cuesta US$29 al año y se renueva hasta que lo canceles. Pro de pago único es un solo pago de US$69, con las actualizaciones de esta versión incluidas.",
- "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "La versión Free puede usarse todo el tiempo que quieras. Pro se vende anual, con renovación cada año hasta que lo canceles, o como compra única para la versión principal actual. Una clave funciona en dos de tus propios PC. Cada instalación incluye una prueba de Pro de 14 días."
+ "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "La versión Free puede usarse todo el tiempo que quieras. Pro se vende anual, con renovación cada año hasta que lo canceles, o como compra única para la versión principal actual. Una clave funciona en dos de tus propios PC. Cada instalación incluye una prueba de Pro de 14 días.",
+ "One key works on one PC, and moves with Remove from this PC": "Una clave sirve para un PC y se mueve con «Quitar de este PC»",
+ "Buy yearly, US$29": "Comprar anual, US$29",
+ "Buy one-time, US$69": "Comprar pago único, US$69",
+ "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "Una clave sirve para un PC. Para usarla en otro PC, elige «Quitar de este PC» en Configuración, Licencia, y luego añádela en el nuevo.",
+ "One key works on one PC. To move it, press Remove from this PC first.": "Una clave sirve para un PC. Para moverla, pulsa primero «Quitar de este PC»."
 }

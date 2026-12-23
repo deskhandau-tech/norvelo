@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>Chatten per Tippen oder Sprechen</li><li>Gedächtnis und die Galaxie</li><li>Schlägt Dinge im Web und in Ihren Dateien nach</li><li>Wählt das passende KI-Modell für Ihren PC und lädt es herunter</li><li>14 Tage Pro bei der Installation</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Kostenlos herunterladen</a><p class="note" style="color:inherit;opacity:.75">Kein Konto und keine Karte nötig.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>pro Jahr</small></div><div class="amt alt">oder US$69 <small>einmalig</small></div>
-      <ul><li>Alles aus der kostenlosen Version</li><li>Aufgaben: Dateien ändern, Code ausführen, für Sie auf Websites surfen</li><li>Bilder, PDFs und Stimmen erstellen</li><li>Helfer, Ziele, geplante Aufgaben und Projekte</li><li>E-Mail und Ihre gespeicherten Websites</li><li>Ein Schlüssel gilt für 2 PCs und zieht mit um, wenn Sie den PC wechseln</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">Pro kaufen</a>
+      <ul><li>Alles aus der kostenlosen Version</li><li>Aufgaben: Dateien ändern, Code ausführen, für Sie auf Websites surfen</li><li>Bilder, PDFs und Stimmen erstellen</li><li>Helfer, Ziele, geplante Aufgaben und Projekte</li><li>E-Mail und Ihre gespeicherten Websites</li><li>Ein Schlüssel gilt für einen PC und zieht mit „Von diesem PC entfernen“ um</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Jährlich kaufen, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Einmalig kaufen, US$69</a></div>
       <p class="note">Sichere Bezahlung, Steuern und Belege werden für Sie erledigt. Ihr Schlüssel steht in Ihrer Bestellbestätigung; fügen Sie ihn unter Einstellungen, Lizenz ein.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Verlässt irgendetwas, das ich sage, meinen PC?</summary><p>Ihre Chats, Ihr Gedächtnis und Ihre Dateien bleiben auf Ihrem PC. Norvelo geht nur online, um zu tun, worum Sie bitten (eine Websuche, ein Download), um beim ersten Mal Modelle und Werkzeuge zu holen, um nach Updates zu suchen und um Ihren Pro-Schlüssel zu prüfen.</p></details>
     <details><summary>Welches KI-Modell verwendet er?</summary><p>Kostenlose, offene Modelle wie Qwen und Gemma, ausgeführt mit llama.cpp. Beim ersten Start lädt er von selbst eines herunter, das zu Ihrem PC passt, und Sie können jederzeit wechseln.</p></details>
     <details><summary>Was passiert nach den 14 Testtagen?</summary><p>Er wechselt von selbst zur kostenlosen Version. Nichts wird gelöscht: Ihre Chats und Ihr Gedächtnis bleiben, und die Aufgaben sind wieder da, sobald Sie einen Pro-Schlüssel eingeben.</p></details>
-    <details><summary>Kann ich Pro auf zwei PCs nutzen?</summary><p>Ja. Ein Schlüssel gilt für 2 PCs. Zum Umziehen wählen Sie unter Einstellungen, Lizenz „Von diesem PC entfernen“ und geben ihn dann auf dem neuen PC ein.</p></details>
+    <details><summary>Kann ich Pro auf zwei PCs nutzen?</summary><p>Ein Schlüssel gilt für einen PC. Um ihn auf einem anderen PC zu nutzen, wählen Sie unter Einstellungen, Lizenz „Von diesem PC entfernen“ und geben ihn dann auf dem neuen PC ein.</p></details>
     <details><summary>Ist es ein Abo?</summary><p>Sie haben die Wahl. Pro jährlich kostet US$29 pro Jahr und verlängert sich, bis Sie kündigen. Pro einmalig ist eine einzige Zahlung von US$69, Updates für diese Version sind enthalten.</p></details>
     <details><summary>Rückerstattungen?</summary><p>Käufe und Rückerstattungen wickelt unser Zahlungsanbieter ab. Wenn Pro für Sie nicht funktioniert, melden Sie sich innerhalb von 14 Tagen. Ihre Rechte nach dem Verbraucherrecht gelten immer.</p></details>
     <details><summary>Läuft er auf Mac oder Linux?</summary><p>Noch nicht. Norvelo ist für Windows 10 und 11.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

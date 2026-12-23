@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>打字或说话聊天</li><li>记忆和星系</li><li>在网上和你的文件里查资料</li><li>为你的电脑挑选并下载合适的 AI 模型</li><li>安装即送 14 天 Pro</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">免费下载</a><p class="note" style="color:inherit;opacity:.75">不需要账号，也不需要银行卡。</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>每年</small></div><div class="amt alt">或 US$69 <small>一次性</small></div>
-      <ul><li>免费版的全部功能</li><li>做事：修改文件、运行代码、替你浏览网站</li><li>制作图片、PDF 和语音</li><li>帮手、目标、定时任务和项目</li><li>电子邮件和你保存的网站</li><li>一个密钥可用于 2 台电脑，换电脑时可以转移</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">购买 Pro</a>
+      <ul><li>免费版的全部功能</li><li>做事：修改文件、运行代码、替你浏览网站</li><li>制作图片、PDF 和语音</li><li>帮手、目标、定时任务和项目</li><li>电子邮件和你保存的网站</li><li>一个密钥可用于 1 台电脑，通过“从此电脑移除”转移</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">按年购买，US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">一次性购买，US$69</a></div>
       <p class="note">安全付款，税费和收据都会替你处理好。密钥在订单确认信息里；把它粘贴到“设置”的“许可证”中。</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>我说的话会离开我的电脑吗？</summary><p>你的对话、记忆和文件都留在你的电脑上。Norvelo 只在以下情况联网：完成你的要求（网上搜索、下载）、首次获取模型和工具、检查更新，以及检查你的 Pro 密钥。</p></details>
     <details><summary>它用的是哪个 AI 模型？</summary><p>免费的开放模型，例如 Qwen 和 Gemma，通过 llama.cpp 运行。第一次启动时，它会自己下载一个适合你电脑的模型，你也可以随时更换。</p></details>
     <details><summary>14 天试用结束后会怎样？</summary><p>它会自动转为免费版。什么都不会删除：对话和记忆都在，只要添加 Pro 密钥，做事的功能马上恢复。</p></details>
-    <details><summary>我可以在两台电脑上用 Pro 吗？</summary><p>可以。一个密钥可用于 2 台电脑。要转移时，在“设置”的“许可证”里选择“从此电脑移除”，再到新电脑上添加。</p></details>
+    <details><summary>我可以在两台电脑上用 Pro 吗？</summary><p>一个密钥可用于 1 台电脑。要在另一台电脑上使用，在“设置”的“许可证”里选择“从此电脑移除”，再到新电脑上添加。</p></details>
     <details><summary>这是订阅吗？</summary><p>由你选择。Pro 年付为每年 US$29，会自动续订，直到你取消。Pro 一次性购买只需付款 US$69 一次，包含此版本的更新。</p></details>
     <details><summary>可以退款吗？</summary><p>购买和退款由我们的支付服务商处理。如果 Pro 不适合你，请在 14 天内提出。你依据消费者保护法享有的权利始终有效。</p></details>
     <details><summary>能在 Mac 或 Linux 上用吗？</summary><p>暂时不行。Norvelo 适用于 Windows 10 和 11。</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

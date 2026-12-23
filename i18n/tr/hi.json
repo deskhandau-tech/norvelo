@@ -576,5 +576,10 @@
  "US$29 <small>a year</small>": "US$29 <small>प्रति वर्ष</small>",
  "or US$69 <small>one-time</small>": "या US$69 <small>एक बार</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "आप चुनें। सालाना Pro US$29 प्रति वर्ष है और जब तक आप रद्द न करें, रिन्यू होता रहता है। एक बार वाला Pro US$69 का एक ही भुगतान है, जिसमें इस वर्ज़न के अपडेट शामिल हैं।",
- "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Free वर्ज़न आप जब तक चाहें इस्तेमाल कर सकते हैं। Pro सालाना बेचा जाता है, जो रद्द करने तक हर साल रिन्यू होता है, या मौजूदा मुख्य वर्ज़न के लिए एक बार की खरीद के रूप में। एक कुंजी आपके अपने दो PC पर चलती है। हर इंस्टॉल में 14 दिन का Pro ट्रायल शामिल है।"
+ "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Free वर्ज़न आप जब तक चाहें इस्तेमाल कर सकते हैं। Pro सालाना बेचा जाता है, जो रद्द करने तक हर साल रिन्यू होता है, या मौजूदा मुख्य वर्ज़न के लिए एक बार की खरीद के रूप में। एक कुंजी आपके अपने दो PC पर चलती है। हर इंस्टॉल में 14 दिन का Pro ट्रायल शामिल है।",
+ "One key works on one PC, and moves with Remove from this PC": "एक की एक PC पर चलती है, और “इस PC से हटाएँ” से दूसरे PC पर जाती है",
+ "Buy yearly, US$29": "सालाना खरीदें, US$29",
+ "Buy one-time, US$69": "एक बार में खरीदें, US$69",
+ "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "एक की एक PC पर चलती है। उसे दूसरे PC पर इस्तेमाल करने के लिए सेटिंग्स, लाइसेंस में “इस PC से हटाएँ” चुनिए, फिर नए PC पर जोड़ दीजिए।",
+ "One key works on one PC. To move it, press Remove from this PC first.": "एक की एक PC पर चलती है। उसे दूसरे PC पर ले जाने के लिए पहले “इस PC से हटाएँ” दबाइए।"
 }

@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>Спілкування текстом або голосом</li><li>Пам'ять і галактика</li><li>Шукає інформацію в інтернеті та у ваших файлах</li><li>Добирає й завантажує відповідну модель ШІ для вашого ПК</li><li>14 днів Pro після встановлення</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Завантажити безкоштовно</a><p class="note" style="color:inherit;opacity:.75">Не потрібні ні обліковий запис, ні картка.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>на рік</small></div><div class="amt alt">або US$69 <small>разово</small></div>
-      <ul><li>Усе з безкоштовної версії</li><li>Завдання: зміна файлів, запуск коду, робота із сайтами за вас</li><li>Створення зображень, PDF і голосів</li><li>Помічники, цілі, заплановані завдання та проєкти</li><li>Пошта й ваші збережені сайти</li><li>Один ключ працює на 2 ПК і переїжджає разом із вами, коли ви міняєте ПК</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">Купити Pro</a>
+      <ul><li>Усе з безкоштовної версії</li><li>Завдання: зміна файлів, запуск коду, робота із сайтами за вас</li><li>Створення зображень, PDF і голосів</li><li>Помічники, цілі, заплановані завдання та проєкти</li><li>Пошта й ваші збережені сайти</li><li>Один ключ працює на одному ПК і переноситься через «Видалити з цього ПК»</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Купити на рік, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Купити разово, US$69</a></div>
       <p class="note">Безпечна оплата, податки й чеки оформлюються за вас. Ключ зазначено в підтвердженні замовлення; вставте його в розділі Налаштування, Ліцензія.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Чи залишає мій ПК щось зі сказаного мною?</summary><p>Ваші чати, пам'ять і файли залишаються на вашому ПК. Norvelo виходить в інтернет лише щоб зробити те, про що ви просите (пошук в інтернеті, завантаження), щоб першого разу завантажити моделі та інструменти, щоб перевірити оновлення і щоб перевірити ваш ключ Pro.</p></details>
     <details><summary>Яку модель ШІ він використовує?</summary><p>Безкоштовні відкриті моделі, як-от Qwen і Gemma, що запускаються за допомогою llama.cpp. Під час першого запуску він сам завантажує ту, що підходить вашому ПК, і ви можете змінити її будь-коли.</p></details>
     <details><summary>Що буде після 14 днів пробного періоду?</summary><p>Він сам перейде на безкоштовну версію. Нічого не видаляється: чати й пам'ять залишаються, а завдання повернуться, щойно ви додасте ключ Pro.</p></details>
-    <details><summary>Чи можна користуватися Pro на двох ПК?</summary><p>Так. Один ключ працює на 2 ПК. Щоб перенести його, виберіть «Видалити з цього ПК» у розділі Налаштування, Ліцензія, а потім додайте на новому.</p></details>
+    <details><summary>Чи можна користуватися Pro на двох ПК?</summary><p>Один ключ працює на одному ПК. Щоб використати його на іншому ПК, виберіть «Видалити з цього ПК» у розділі Налаштування, Ліцензія, а потім додайте на новому.</p></details>
     <details><summary>Це підписка?</summary><p>Вибір за вами. Pro на рік коштує US$29 на рік і подовжується, доки ви його не скасуєте. Pro з разовою оплатою — це один платіж US$69, оновлення цієї версії включено.</p></details>
     <details><summary>Повернення коштів?</summary><p>Покупки та повернення обробляє наш платіжний провайдер. Якщо Pro вам не підійшов, зверніться протягом 14 днів. Ваші права споживача діють завжди.</p></details>
     <details><summary>Чи працює він на Mac або Linux?</summary><p>Поки що ні. Norvelo призначений для Windows 10 і 11.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

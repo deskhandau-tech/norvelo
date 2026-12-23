@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>Yazarak ya da konuşarak sohbet</li><li>Bellek ve galaksi</li><li>Web'de ve dosyalarında bilgi arar</li><li>Bilgisayarın için doğru yapay zekâ modelini seçer ve indirir</li><li>Kurulumda 14 gün Pro</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Ücretsiz indir</a><p class="note" style="color:inherit;opacity:.75">Hesap da kart da gerekmez.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>yıllık</small></div><div class="amt alt">veya US$69 <small>tek seferlik</small></div>
-      <ul><li>Ücretsiz sürümdeki her şey</li><li>İşler: dosyaları değiştirme, kod çalıştırma, senin için web sitelerinde gezinme</li><li>Resim, PDF ve ses hazırlama</li><li>Yardımcılar, hedefler, zamanlanmış görevler ve projeler</li><li>E-posta ve kayıtlı web sitelerin</li><li>Bir anahtar 2 bilgisayarda çalışır, bilgisayar değiştirdiğinde seninle taşınır</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">Pro satın al</a>
+      <ul><li>Ücretsiz sürümdeki her şey</li><li>İşler: dosyaları değiştirme, kod çalıştırma, senin için web sitelerinde gezinme</li><li>Resim, PDF ve ses hazırlama</li><li>Yardımcılar, hedefler, zamanlanmış görevler ve projeler</li><li>E-posta ve kayıtlı web sitelerin</li><li>Bir anahtar tek bilgisayarda çalışır, “Bu bilgisayardan kaldır” ile taşınır</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Yıllık satın al, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Tek seferlik satın al, US$69</a></div>
       <p class="note">Güvenli ödeme; vergi ve makbuzlar senin için halledilir. Anahtarın sipariş onayında yer alır; Ayarlar, Lisans bölümüne yapıştır.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Söylediklerimden herhangi biri bilgisayarımdan çıkıyor mu?</summary><p>Sohbetlerin, belleğin ve dosyaların bilgisayarında kalır. Norvelo yalnızca istediğini yapmak (bir web araması, bir indirme), ilk seferde modelleri ve araçları almak, güncellemeleri denetlemek ve Pro anahtarını denetlemek için internete bağlanır.</p></details>
     <details><summary>Hangi yapay zekâ modelini kullanıyor?</summary><p>Qwen ve Gemma gibi ücretsiz, açık modelleri; llama.cpp ile çalıştırır. İlk açılışta bilgisayarına uygun olanı kendisi indirir ve istediğin zaman değiştirebilirsin.</p></details>
     <details><summary>14 günlük denemeden sonra ne olur?</summary><p>Kendiliğinden ücretsiz sürüme geçer. Hiçbir şey silinmez: sohbetlerin ve belleğin kalır, bir Pro anahtarı eklediğin anda işler geri gelir.</p></details>
-    <details><summary>Pro'yu iki bilgisayarda kullanabilir miyim?</summary><p>Evet. Bir anahtar 2 bilgisayarda çalışır. Taşımak için Ayarlar, Lisans bölümünde “Bu bilgisayardan kaldır”ı seç, sonra yeni bilgisayarda ekle.</p></details>
+    <details><summary>Pro'yu iki bilgisayarda kullanabilir miyim?</summary><p>Bir anahtar tek bilgisayarda çalışır. Başka bir bilgisayarda kullanmak için Ayarlar, Lisans bölümünde “Bu bilgisayardan kaldır”ı seç, sonra yeni bilgisayarda ekle.</p></details>
     <details><summary>Abonelik mi?</summary><p>Sen seçersin. Yıllık Pro yılda US$29'dır ve iptal edene kadar yenilenir. Tek seferlik Pro, bu sürümün güncellemeleri dahil tek bir US$69 ödemesidir.</p></details>
     <details><summary>İade?</summary><p>Satın alma ve iade işlemlerini ödeme sağlayıcımız yürütür. Pro sana uymazsa 14 gün içinde talep et. Tüketici haklarından doğan hakların her zaman geçerlidir.</p></details>
     <details><summary>Mac veya Linux'ta çalışır mı?</summary><p>Henüz değil. Norvelo, Windows 10 ve 11 içindir.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

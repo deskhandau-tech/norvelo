@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>צ'אט בהקלדה או בדיבור</li><li>זיכרון והגלקסיה</li><li>מחפש מידע באינטרנט ובקבצים שלכם</li><li>בוחר ומוריד את מודל הבינה המלאכותית המתאים למחשב שלכם</li><li>14 ימים של Pro עם ההתקנה</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">הורדה בחינם</a><p class="note" style="color:inherit;opacity:.75">בלי חשבון ובלי כרטיס אשראי.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>לשנה</small></div><div class="amt alt">או US$69 <small>חד-פעמי</small></div>
-      <ul><li>כל מה שיש בגרסה החינמית</li><li>משימות: שינוי קבצים, הרצת קוד, גלישה באתרים בשבילכם</li><li>יצירת תמונות, קובצי PDF וקולות</li><li>עוזרים, יעדים, משימות מתוזמנות ופרויקטים</li><li>מייל והאתרים השמורים שלכם</li><li>מפתח אחד פועל על 2 מחשבים, ועובר איתכם כשמחליפים מחשב</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">קניית Pro</a>
+      <ul><li>כל מה שיש בגרסה החינמית</li><li>משימות: שינוי קבצים, הרצת קוד, גלישה באתרים בשבילכם</li><li>יצירת תמונות, קובצי PDF וקולות</li><li>עוזרים, יעדים, משימות מתוזמנות ופרויקטים</li><li>מייל והאתרים השמורים שלכם</li><li>מפתח אחד פועל על מחשב אחד, ועובר עם "להסיר מהמחשב הזה"</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">קנייה שנתית, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">קנייה חד-פעמית, US$69</a></div>
       <p class="note">תשלום מאובטח, והמיסים והקבלות מטופלים בשבילכם. המפתח נמצא באישור ההזמנה; מדביקים אותו בהגדרות, רישיון.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>האם משהו ממה שאני אומר יוצא מהמחשב שלי?</summary><p>הצ'אטים, הזיכרון והקבצים שלכם נשארים במחשב שלכם. Norvelo מתחבר לאינטרנט רק כדי לעשות את מה שביקשתם (חיפוש באינטרנט, הורדה), כדי להביא מודלים וכלים בפעם הראשונה, כדי לבדוק עדכונים וכדי לבדוק את מפתח ה-Pro שלכם.</p></details>
     <details><summary>באיזה מודל בינה מלאכותית הוא משתמש?</summary><p>במודלים חינמיים ופתוחים כמו Qwen ו-Gemma, שמופעלים עם llama.cpp. בהפעלה הראשונה הוא מוריד בעצמו מודל שמתאים למחשב שלכם, ואפשר להחליף בכל רגע.</p></details>
     <details><summary>מה קורה אחרי 14 ימי הניסיון?</summary><p>הוא עובר לגרסה החינמית בעצמו. שום דבר לא נמחק: הצ'אטים והזיכרון נשארים, והמשימות חוזרות ברגע שמוסיפים מפתח Pro.</p></details>
-    <details><summary>אפשר להשתמש ב-Pro על שני מחשבים?</summary><p>כן. מפתח אחד פועל על 2 מחשבים. כדי להעביר אותו, בוחרים "להסיר מהמחשב הזה" בהגדרות, רישיון, ואז מוסיפים אותו במחשב החדש.</p></details>
+    <details><summary>אפשר להשתמש ב-Pro על שני מחשבים?</summary><p>מפתח אחד פועל על מחשב אחד. כדי להשתמש בו במחשב אחר, בוחרים "להסיר מהמחשב הזה" בהגדרות, רישיון, ואז מוסיפים אותו במחשב החדש.</p></details>
     <details><summary>זה מנוי?</summary><p>אתם בוחרים. Pro שנתי עולה US$29 לשנה ומתחדש עד שתבטלו. Pro חד-פעמי הוא תשלום אחד של US$69, כולל עדכונים לגרסה הזו.</p></details>
     <details><summary>החזרים כספיים?</summary><p>הרכישות וההחזרים מטופלים על ידי ספק התשלומים שלנו. אם Pro לא מתאים לכם, פנו בתוך 14 ימים. הזכויות שלכם לפי חוקי הגנת הצרכן חלות תמיד.</p></details>
     <details><summary>זה עובד על Mac או Linux?</summary><p>עדיין לא. Norvelo מיועד ל-Windows 10 ו-11.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;

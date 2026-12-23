@@ -283,8 +283,8 @@ p{margin:0}a{color:var(--cy)}
       <ul><li>Chat by typing or talking</li><li>Memory and the galaxy</li><li>Looks things up on the web and in your files</li><li>Picks and downloads the right AI model for your PC</li><li>14 days of Pro on install</li></ul>
       <a class="btn b1" data-link="download" href="#pricing">Download free</a><p class="note" style="color:inherit;opacity:.75">No account and no card needed.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>a year</small></div><div class="amt alt">or US$69 <small>one-time</small></div>
-      <ul><li>Everything in Free</li><li>Jobs: changing files, running code, browsing websites for you</li><li>Making pictures, PDFs and voices</li><li>Helpers, goals, scheduled tasks and projects</li><li>Email and your saved websites</li><li>One key works on 2 PCs, moves when you change PC</li></ul>
-      <a class="btn b1" data-link="buy" href="#pricing">Buy Pro</a>
+      <ul><li>Everything in Free</li><li>Jobs: changing files, running code, browsing websites for you</li><li>Making pictures, PDFs and voices</li><li>Helpers, goals, scheduled tasks and projects</li><li>Email and your saved websites</li><li>One key works on one PC, and moves with Remove from this PC</li></ul>
+      <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Buy yearly, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Buy one-time, US$69</a></div>
       <p class="note">Secure checkout, with tax and receipts handled for you. Your key is in your order confirmation; paste it in Settings, Licence.</p></div>
   </div>
 </div></section>
@@ -350,7 +350,7 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Does anything I say leave my PC?</summary><p>Your chats, memory and files stay on your PC. Norvelo goes online only to do what you ask (a web search, a download), to fetch models and tools the first time, to check for updates, and to check your Pro key.</p></details>
     <details><summary>Which AI model does it use?</summary><p>Free, open models such as Qwen and Gemma, run with llama.cpp. On first start it downloads one that fits your PC by itself, and you can switch any time.</p></details>
     <details><summary>What happens after the 14-day trial?</summary><p>It moves to Free by itself. Nothing is deleted: your chats and memory stay, and jobs come back as soon as you add a Pro key.</p></details>
-    <details><summary>Can I use Pro on two PCs?</summary><p>Yes. One key works on 2 PCs. To move it, choose Remove from this PC in Settings, Licence, then add it on the new one.</p></details>
+    <details><summary>Can I use Pro on two PCs?</summary><p>One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.</p></details>
     <details><summary>Is it a subscription?</summary><p>You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.</p></details>
     <details><summary>Refunds?</summary><p>Purchases and refunds are handled by our payment provider. If Pro doesn't work for you, ask within 14 days. Your rights under consumer law always apply.</p></details>
     <details><summary>Does it work on a Mac or Linux?</summary><p>Not yet. Norvelo is for Windows 10 and 11.</p></details>
@@ -389,10 +389,10 @@ footer a{color:var(--dim)}
 <script>
 {
   // Paste the live links here at launch. Empty ones keep pointing at the pricing section.
-  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://buy.polar.sh/polar_cl_mb650XQgA9QkoXPgoamwm1h97yk1acFzGsVTo4cjQrT', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
+  const LINKS = { download: 'https://github.com/deskhandau-tech/norvelo/releases/latest', buy: 'https://checkout.freemius.com/product/49292/plan/87061/', repo: 'https://github.com/deskhandau-tech/norvelo/releases' };
   for (const a of document.querySelectorAll('a[data-link]')) {
     const u = LINKS[a.dataset.link];
-    if (/^https:\/\//.test(u)) { a.href = u; a.rel = 'noopener'; }
+    if (/^https:\/\//.test(u)) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; }
   }
   const box = document.getElementById('gx');
   let seed = 7;
