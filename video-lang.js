@@ -4,6 +4,9 @@
 // This file only adds one small choice on the English pages: the British/Australian voice or the American one.
 // It starts with the one that matches the visitor's region (UK, Australia, NZ, Ireland, South Africa, India).
 (function () {
+  // 24 Dec 2026: the English pages play one narrator for now (the UK/AU track says the name differently).
+  // Take the next line out to bring the voice choice back.
+  return;
   if ((document.documentElement.lang || 'en') !== 'en') return;
   var VOICES = [['en-GB', 'English (UK/AU)'], ['en', 'English (US)']];
   function pick() {
