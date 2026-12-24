@@ -4,14 +4,14 @@
   "url": "https://norvelo.app/download/norvelo.apk",
   "sha256": "854a4764dfb9dd0aa0e55d25aa2e470af39dd986e216375c94aae1a739e41131",
   "size": 17188653,
-  "notes": "Work now lists your Chats and your Code chats apart, with your Favourites on top. Open a chat to rename it, make it a favourite or delete it. The chat panel on Talk has the same Chats and Code switch. Settings now shows one build number for the app. Web addresses in a chat are now links you can tap. Your chats now open in a side panel, with pinned chats, recent chats and a search box. Files in a chat now show as tiles, and tapping one opens it on your phone. Saving a file asks you first, then lets you choose where it goes. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
+  "notes": "An opened picture now has Share and Download at the top: Download keeps it in your gallery under Pictures > Norvelo, and Share lets you pick who to send it to. Press and hold a picture or file in the chat for the same. Work now lists your Chats and your Code chats apart, with your Favourites on top. Open a chat to rename it, make it a favourite or delete it. The chat panel on Talk has the same Chats and Code switch. Settings now shows one build number for the app. Web addresses in a chat are now links you can tap. Your chats now open in a side panel, with pinned chats, recent chats and a search box. Files in a chat now show as tiles, and tapping one opens it on your phone. Saving a file asks you first, then lets you choose where it goes. The camera button in a chat now opens the camera, so you can take a photo and send it straight to your PC. Pictures and files now stay in their own place in the chat, and pictures you send show as tiles. New: pictures slide as you swipe between them, and Show all in a chat now has Show less to fold it back. New: swipe left or right on a picture to see the next one. The Back button now goes back one step at a time and only closes the app when there is nowhere left to go back to. More shows your PC's Norvelo version under Restart. Choose Light, Dark or Automatic in Settings, with a softer grey and white. Pictures and files now sit beside the message they belong to. New versions now show up soon after they are out.",
   "minWeb": 55,
   "nativeHash": "b8a628170e7c597b5c2db910cf70e79940362f02bb14a43acab4b76e3c1051e2",
   "web": {
-    "version": 60,
-    "url": "https://norvelo.app/phone/web/60.zip",
-    "sha256": "b3da3224fd01acdf4612e39f002037aa385c37cbb867de0302b6fe1cd2c2a685",
-    "sig": "MEYCIQDMrb8gVfQkYBmaBMDpuCtTR2UnSv4+9VK4z4Jy6EY4IwIhAKTIJOTAz8ZY6aLJENrFN0zrxlPPiyq0RqpoenM5IueV",
+    "version": 61,
+    "url": "https://norvelo.app/phone/web/61.zip",
+    "sha256": "e62a1c9f84f34647839d102460b4e1dc3beafcbc4fdfaeda0fe087d3fb46751d",
+    "sig": "MEQCIDwPisZ8VpRInR68NjSfOUDBpgI+xha6IKIPQeeTZt7DAiAwwqQRfbSgzbz+tasb15LkjmCXHqlZJAvICSa0g4Yglw==",
     "minVersionCode": 55
   }
 }
