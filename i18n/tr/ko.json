@@ -576,9 +576,9 @@
  "or US$69 <small>one-time</small>": "또는 US$69 <small>1회 결제</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "직접 고르세요. 연간 Pro는 1년에 US$29이며 취소할 때까지 갱신돼요. 1회 결제 Pro는 US$69를 한 번만 결제하며, 이 버전의 업데이트가 포함돼요.",
  "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Free 버전은 원하는 만큼 사용할 수 있습니다. Pro는 취소할 때까지 매년 갱신되는 연간 플랜 또는 현재 주요 버전에 대한 1회 구매로 판매됩니다. 키 하나로 본인 PC 두 대에서 사용할 수 있습니다. 모든 설치에는 14일 Pro 체험이 포함됩니다.",
- "One key works on one PC, and moves with Remove from this PC": "키 하나로 PC 1대에서 사용, ‘이 PC에서 제거’로 옮길 수 있어요",
+ "One key works on 2 PCs, and moves with Remove from this PC": "키 하나로 PC 2대에서 사용, ‘이 PC에서 제거’로 옮길 수 있어요",
  "Buy yearly, US$29": "연간 구매, US$29",
  "Buy one-time, US$69": "1회 결제로 구매, US$69",
- "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "키 하나로 PC 1대에서 쓸 수 있어요. 다른 PC에서 쓰려면 설정의 라이선스에서 ‘이 PC에서 제거’를 선택한 다음, 새 PC에서 추가하세요.",
- "One key works on one PC. To move it, press Remove from this PC first.": "키 하나로 PC 1대에서 쓸 수 있어요. 옮기려면 먼저 ‘이 PC에서 제거’를 누르세요."
+ "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "네. 키 하나로 PC 2대에서 쓸 수 있어요. 세 번째 PC에서 쓰려면 둘 중 한 대의 설정, 라이선스에서 ‘이 PC에서 제거’를 선택한 다음, 새 PC에서 추가하세요.",
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "키 하나로 PC 2대에서 쓸 수 있어요. 옮기려면 먼저 ‘이 PC에서 제거’를 누르세요."
 }

@@ -577,9 +577,9 @@
  "or US$69 <small>one-time</small>": "หรือ US$69 <small>จ่ายครั้งเดียว</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "คุณเลือกได้ Pro รายปีราคา US$29 ต่อปี และต่ออายุไปเรื่อย ๆ จนกว่าคุณจะยกเลิก Pro แบบจ่ายครั้งเดียวคือการจ่าย US$69 ครั้งเดียว รวมอัปเดตสำหรับเวอร์ชันนี้",
  "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "คุณใช้เวอร์ชัน Free ได้นานเท่าที่ต้องการ Pro ขายแบบรายปี ซึ่งต่ออายุทุกปีจนกว่าจะยกเลิก หรือแบบซื้อครั้งเดียวสำหรับเวอร์ชันหลักปัจจุบัน คีย์เดียวใช้ได้กับพีซีของคุณเองสองเครื่อง ทุกการติดตั้งมีช่วงทดลองใช้ Pro 14 วัน",
- "One key works on one PC, and moves with Remove from this PC": "คีย์เดียวใช้ได้กับพีซี 1 เครื่อง ย้ายได้ด้วย “ลบออกจากพีซีนี้”",
+ "One key works on 2 PCs, and moves with Remove from this PC": "คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ย้ายได้ด้วย “ลบออกจากพีซีนี้”",
  "Buy yearly, US$29": "ซื้อแบบรายปี US$29",
  "Buy one-time, US$69": "ซื้อแบบจ่ายครั้งเดียว US$69",
- "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "คีย์เดียวใช้ได้กับพีซี 1 เครื่อง ถ้าจะใช้กับพีซีเครื่องอื่น ให้เลือก “ลบออกจากพีซีนี้” ใน การตั้งค่า แล้วไปที่ ใบอนุญาต จากนั้นใส่คีย์ในเครื่องใหม่",
- "One key works on one PC. To move it, press Remove from this PC first.": "คีย์เดียวใช้ได้กับพีซี 1 เครื่อง ถ้าจะย้าย ให้กด “ลบออกจากพีซีนี้” ก่อน"
+ "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "ได้ คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะใช้กับพีซีเครื่องที่สาม ให้เลือก “ลบออกจากพีซีนี้” ใน การตั้งค่า แล้วไปที่ ใบอนุญาต บนเครื่องใดเครื่องหนึ่ง จากนั้นใส่คีย์ในเครื่องใหม่",
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะย้าย ให้กด “ลบออกจากพีซีนี้” ก่อน"
 }

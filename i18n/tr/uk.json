@@ -577,9 +577,9 @@
  "or US$69 <small>one-time</small>": "або US$69 <small>разово</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "Вибір за вами. Pro на рік коштує US$29 на рік і подовжується, доки ви його не скасуєте. Pro з разовою оплатою — це один платіж US$69, оновлення цієї версії включено.",
  "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "Безкоштовною версією можна користуватися скільки завгодно. Pro продається на рік, із подовженням щороку до скасування, або як разова покупка для поточної основної версії. Один ключ працює на двох ваших комп'ютерах. Кожне встановлення містить 14 днів пробного Pro.",
- "One key works on one PC, and moves with Remove from this PC": "Один ключ працює на одному ПК і переноситься через «Видалити з цього ПК»",
+ "One key works on 2 PCs, and moves with Remove from this PC": "Один ключ працює на 2 ПК і переноситься через «Видалити з цього ПК»",
  "Buy yearly, US$29": "Купити на рік, US$29",
  "Buy one-time, US$69": "Купити разово, US$69",
- "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "Один ключ працює на одному ПК. Щоб використати його на іншому ПК, виберіть «Видалити з цього ПК» у розділі Налаштування, Ліцензія, а потім додайте на новому.",
- "One key works on one PC. To move it, press Remove from this PC first.": "Один ключ працює на одному ПК. Щоб перенести його, спершу натисніть «Видалити з цього ПК»."
+ "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Так. Один ключ працює на 2 ПК. Щоб використати його на третьому ПК, на одному з них виберіть «Видалити з цього ПК» у розділі Налаштування, Ліцензія, а потім додайте на новому.",
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Один ключ працює на 2 ПК. Щоб перенести його, спершу натисніть «Видалити з цього ПК»."
 }

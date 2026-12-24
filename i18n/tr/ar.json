@@ -576,9 +576,9 @@
  "or US$69 <small>one-time</small>": "أو US$69 <small>مرة واحدة</small>",
  "You choose. Pro yearly is US$29 a year and renews until you cancel. Pro one-time is a single US$69 payment, with updates for this version included.": "الاختيار لك. Pro السنوي بسعر US$29 في السنة ويتجدد حتى تلغيه. Pro بدفعة واحدة هو دفعة واحدة بقيمة US$69، وتحديثات هذا الإصدار مشمولة.",
  "The Free version may be used for as long as you like. Pro is sold yearly, renewing each year until you cancel, or as a one-time purchase for the current major version. One key works on two of your own PCs. Every install includes a 14-day Pro trial.": "يمكنك استخدام النسخة المجانية للمدة التي تريدها. يُباع Pro باشتراك سنوي يتجدد كل عام حتى تلغيه، أو كشراء لمرة واحدة للإصدار الرئيسي الحالي. يعمل المفتاح الواحد على جهازين من أجهزتك. كل تثبيت يتضمن تجربة Pro لمدة 14 يومًا.",
- "One key works on one PC, and moves with Remove from this PC": "مفتاح واحد يعمل على حاسوب واحد، وتنقله عبر «إزالة من هذا الحاسوب»",
+ "One key works on 2 PCs, and moves with Remove from this PC": "مفتاح واحد يعمل على حاسوبين، وتنقله عبر «إزالة من هذا الحاسوب»",
  "Buy yearly, US$29": "شراء سنوي، US$29",
  "Buy one-time, US$69": "شراء لمرة واحدة، US$69",
- "One key works on one PC. To use it on another PC, choose Remove from this PC in Settings, Licence, then add it on the new one.": "مفتاح واحد يعمل على حاسوب واحد. لاستخدامه على حاسوب آخر، اختر «إزالة من هذا الحاسوب» في الإعدادات، الترخيص، ثم أضفه على الحاسوب الجديد.",
- "One key works on one PC. To move it, press Remove from this PC first.": "مفتاح واحد يعمل على حاسوب واحد. لنقله، اضغط «إزالة من هذا الحاسوب» أولًا."
+ "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "نعم. مفتاح واحد يعمل على حاسوبين. لاستخدامه على حاسوب ثالث، اختر «إزالة من هذا الحاسوب» في الإعدادات، الترخيص، على أحدهما، ثم أضفه على الحاسوب الجديد.",
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "مفتاح واحد يعمل على حاسوبين. لنقله، اضغط «إزالة من هذا الحاسوب» أولًا."
 }
