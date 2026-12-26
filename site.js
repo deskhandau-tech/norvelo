@@ -42,9 +42,21 @@ window.NVLANG = document.documentElement.lang || 'en';
     box.addEventListener('click', (e) => { const k = e.target.closest('button'); if (k && k.dataset.k !== 'close') show(at + (k.dataset.k === 'next' ? 1 : -1)); else if (k || e.target === box) box.close(); });
     box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(at + (rtl ? -d : d)); });
     box.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-    box.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + ((d < 0) === !rtl ? 1 : -1)); });
+    box.addEventListener('touchend', (e) => { if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + ((d < 0) === !rtl ? 1 : -1)); });
   };
-  links.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!box) make(); show(i); box.showModal(); }));
+  const open = (i) => { if (!box) make(); show(i); box.showModal(); };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(i); }));
+  // Turning a phone on its side while a screenshot is on screen opens it over the whole screen; turning it back closes it again.
+  // The pictures on screen are noted before the turn, because the page moves as it turns.
+  if (!window.IntersectionObserver) return;
+  const seen = links.map(() => 0); let byTurn = false;
+  const io = new IntersectionObserver((l) => { for (const x of l) seen[links.indexOf(x.target)] = x.intersectionRatio; }, { threshold: [0, .25, .5, .75, .95] });
+  links.forEach((a) => io.observe(a));
+  matchMedia('(orientation:landscape) and (max-height:560px) and (pointer:coarse)').addEventListener('change', (e) => {
+    if (!e.matches) { if (byTurn && box.open) box.close(); byTurn = false; return; }
+    const most = Math.max(...seen); if (most < .75 || document.querySelector('dialog[open],.nav.open') || document.fullscreenElement) return;
+    byTurn = true; open(seen.indexOf(most));
+  });
 })();
 // Only one video or voice plays at a time: starting one pauses whatever was playing (it keeps its place).
 // Players on the page are caught as they start; a player made in a script (the voice samples) calls nvOnlyOne itself.
