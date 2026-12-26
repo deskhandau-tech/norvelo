@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1c);--ink:light-dark(#0c1222,#e9eef7);--dim:light-dark(#4a5568,#a3b1c6);--line:light-dark(#e3e8f0,#1f2a40);--soft:light-dark(#f3f7fb,#111a2c);--cy:light-dark(#0894ad,#3be8ff);--cyb:light-dark(#08b6d4,#3be8ff);--vi:light-dark(#5a3ee6,#9b86ff);--btnink:light-dark(#ffffff,#06121a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1c);--ink:light-dark(#0c1222,#e9eef7);--dim:light-dark(#4a5568,#a3b1c6);--line:light-dark(#e3e8f0,#1f2a40);--soft:light-dark(#f3f7fb,#111a2c);--cy:light-dark(#08758b,#3be8ff);--cyb:light-dark(#08b6d4,#3be8ff);--vi:light-dark(#5a3ee6,#9b86ff);--btnink:light-dark(#ffffff,#06121a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}

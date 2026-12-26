@@ -9,6 +9,43 @@ window.nvCut = (cut, note) => {
   if (rows.length && note) rows[rows.length - 1].insertAdjacentHTML('afterend', '<small style="display:block;margin-top:-6px;opacity:.8">' + note + '</small>');
 };
 window.NVLANG = document.documentElement.lang || 'en';
+// The menu button on phones and narrow windows: the top bar stays one row and the links open as a full list.
+// With scripts off there is no button and the links show under the bar (see extra.css).
+(() => {
+  const bar = document.querySelector('.nav'), nav = bar && bar.querySelector('nav'); if (!nav) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'menub'; nav.id = nav.id || 'sitemenu';
+  b.setAttribute('aria-label', T('Menu')); b.setAttribute('aria-controls', nav.id); b.setAttribute('aria-expanded', 'false'); b.innerHTML = '<i></i><i></i>';
+  bar.querySelector('.wrap').appendChild(b);
+  const set = (open) => {
+    if (open) nav.style.setProperty('--under', Math.round(bar.getBoundingClientRect().bottom) + 'px');
+    bar.classList.toggle('open', open); document.documentElement.classList.toggle('menuopen', open); b.setAttribute('aria-expanded', String(open));
+  };
+  b.addEventListener('click', () => set(!bar.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  const lang = bar.querySelector('details.lang'); if (lang) lang.addEventListener('toggle', () => { if (lang.open) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { set(false); b.focus(); } });
+  matchMedia('(min-width:901px)').addEventListener('change', () => set(false));
+})();
+// Screenshots open larger on the same page, with arrows, arrow keys and swipe. Without this they open as a plain picture.
+(() => {
+  const links = [...document.querySelectorAll('.shots a')]; if (!links.length || !window.HTMLDialogElement) return;
+  let box = null, at = 0, x0 = null; const rtl = document.documentElement.dir === 'rtl';
+  const show = (i) => {
+    at = (i + links.length) % links.length; const a = links[at], im = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
+    const big = box.querySelector('img'); big.src = a.href; big.alt = im ? im.alt : ''; box.querySelector('p').textContent = cap ? cap.textContent : '';
+  };
+  const make = () => {
+    box = document.createElement('dialog'); box.className = 'viewer';
+    const btn = (k, label, d) => '<button type="button" data-k="' + k + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+    box.innerHTML = btn('close', T('Close'), 'M6 6l12 12M18 6L6 18') + '<img alt="">' + '<div>' + btn('prev', T('Previous picture'), 'M15 5l-7 7 7 7') + '<p aria-live="polite"></p>' + btn('next', T('Next picture'), 'M9 5l7 7-7 7') + '</div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => { const k = e.target.closest('button'); if (k && k.dataset.k !== 'close') show(at + (k.dataset.k === 'next' ? 1 : -1)); else if (k || e.target === box) box.close(); });
+    box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(at + (rtl ? -d : d)); });
+    box.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + ((d < 0) === !rtl ? 1 : -1)); });
+  };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (!box) make(); show(i); box.showModal(); }));
+})();
 // Only one video or voice plays at a time: starting one pauses whatever was playing (it keeps its place).
 // Players on the page are caught as they start; a player made in a script (the voice samples) calls nvOnlyOne itself.
 (() => {
@@ -143,7 +180,22 @@ window.NVLANG = document.documentElement.lang || 'en';
   // An iPhone cannot install the Android app (.apk): it only sees the iPhone way; an Android phone only sees its own.
   if (ios) document.querySelectorAll('a[href$="norvelo.apk"]').forEach((a) => { const p = a.closest('p,li'); if (p) p.hidden = true; else a.hidden = true; });
   if (android) document.querySelectorAll('a[href$="#iphone"]').forEach((a) => { const p = a.closest('p'); if (p) p.hidden = true; });
-  if (!mobile) return;
+  // On a PC the Setup file starts downloading; say what to do with it, as people often lose track of it here.
+  if (!mobile) {
+    let next = null;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-link="download"]'); if (!a || e.defaultPrevented || !/\.exe$/.test(a.href)) return;
+      if (!next) {
+        next = document.createElement('dialog'); next.className = 'nextup'; next.setAttribute('aria-labelledby', 'nx-t');
+        next.innerHTML = '<h2 id="nx-t">' + T('Your download has started') + '</h2><ol><li>' + T('Open the file you just downloaded. Its name starts with Norvelo-Setup.') + '</li><li><b>' + T('If Windows warns you when installing') + '</b><br>' + T('Click <b>More info</b>, then <b>Run anyway</b>.') + '</li><li>' +
+          T('Follow the steps on screen. The first start downloads what it needs, so it can take a while.') + '</li></ol><div class="cta"><button type="button" class="btn b1">' + T('Close') + '</button><a class="btn b2">' + T('Download again') + '</a></div>';
+        next.addEventListener('click', (ev) => { if (ev.target === next || ev.target.closest('button')) next.close(); });
+        document.body.appendChild(next);
+      }
+      next.querySelector('a').href = a.href; if (next.showModal && !next.open) next.showModal();
+    });
+    return;
+  }
   const pcLink = 'https://norvelo.app' + NVHOME;
   let apk = '';   // filled in when the phone app is published
   const links = [...document.querySelectorAll('a[data-link="download"]')];
