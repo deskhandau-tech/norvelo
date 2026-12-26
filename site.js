@@ -9,6 +9,13 @@ window.nvCut = (cut, note) => {
   if (rows.length && note) rows[rows.length - 1].insertAdjacentHTML('afterend', '<small style="display:block;margin-top:-6px;opacity:.8">' + note + '</small>');
 };
 window.NVLANG = document.documentElement.lang || 'en';
+// Only one video or voice plays at a time: starting one pauses whatever was playing (it keeps its place).
+// Players on the page are caught as they start; a player made in a script (the voice samples) calls nvOnlyOne itself.
+(() => {
+  let now = null;
+  window.nvOnlyOne = (m) => { if (now && now !== m && !now.paused) now.pause(); now = m; for (const x of document.querySelectorAll('video,audio')) if (x !== m && !x.paused) x.pause(); };
+  document.addEventListener('play', (e) => nvOnlyOne(e.target), true);   // "play" does not bubble, so listen on the way down
+})();
 // Shared by every page: the buttons' links, the contact address, the review form, public reviews and the admin page.
 (() => {
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
