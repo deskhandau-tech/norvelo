@@ -18,7 +18,12 @@
     for (const r of rows) { await wait(950); if (me !== run) return; r.className = 'done'; }
     await wait(600); if (me !== run) return; add('out', s.out);
   }
-  for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => play(b.dataset.s));
+  for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { stage.setAttribute('aria-live', 'polite'); play(b.dataset.s); });
+  // The first sample starts by itself once the box is on screen. Not for people who ask for less movement, and screen readers are not interrupted.
+  if (!still && window.IntersectionObserver) {
+    const io = new IntersectionObserver((seen) => { if (!seen.some((x) => x.isIntersecting)) return; io.disconnect(); if (run) return; stage.setAttribute('aria-live', 'off'); play('poster'); }, { threshold: .5 });
+    io.observe(stage);
+  }
   // voices: one at a time. A voice that ends, or is paused because something else started, sets its own button back to Play.
   let audio = null;
   for (const b of document.querySelectorAll('.voices button')) b.addEventListener('click', () => {

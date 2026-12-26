@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "सालाना खरीदें, US$29",
  "Buy one-time, US$69": "एक बार में खरीदें, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "हाँ। एक की 2 PC पर चलती है। उसे तीसरे PC पर इस्तेमाल करने के लिए उन दोनों में से किसी एक पर सेटिंग्स, लाइसेंस में “इस PC से हटाएँ” चुनिए, फिर नए PC पर जोड़ दीजिए।",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "एक की 2 PC पर चलती है। उसे दूसरे PC पर ले जाने के लिए पहले “इस PC से हटाएँ” दबाइए।"
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "एक की 2 PC पर चलती है। उसे दूसरे PC पर ले जाने के लिए पहले “इस PC से हटाएँ” दबाइए।",
+ "Menu": "मेन्यू",
+ "Previous picture": "पिछली तस्वीर",
+ "Next picture": "अगली तस्वीर",
+ "Your download has started": "आपका डाउनलोड शुरू हो गया है",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "अभी डाउनलोड की गई फ़ाइल खोलें। उसका नाम Norvelo-Setup से शुरू होता है।",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "स्क्रीन पर दिए चरणों का पालन करें। पहली बार शुरू होने पर ज़रूरी चीज़ें डाउनलोड होती हैं, इसलिए थोड़ा समय लग सकता है।",
+ "Download again": "फिर से डाउनलोड करें"
 }

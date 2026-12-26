@@ -580,5 +580,12 @@
  "Buy yearly, US$29": "Beli tahunan, US$29",
  "Buy one-time, US$69": "Beli sekali bayar, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Ya. Satu kunci berlaku di 2 PC. Untuk memakainya di PC ketiga, pilih “Hapus dari PC ini” di Pengaturan, Lisensi, pada salah satunya, lalu tambahkan di PC yang baru.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Satu kunci berlaku di 2 PC. Untuk memindahkannya, tekan “Hapus dari PC ini” dulu."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Satu kunci berlaku di 2 PC. Untuk memindahkannya, tekan “Hapus dari PC ini” dulu.",
+ "Menu": "Menu",
+ "Previous picture": "Gambar sebelumnya",
+ "Next picture": "Gambar berikutnya",
+ "Your download has started": "Unduhan Anda sudah dimulai",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Buka file yang baru diunduh. Namanya diawali dengan Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Ikuti langkah-langkah di layar. Saat pertama dibuka, aplikasi mengunduh yang diperlukan, jadi bisa butuh waktu agak lama.",
+ "Download again": "Unduh lagi"
 }

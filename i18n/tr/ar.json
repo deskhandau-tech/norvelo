@@ -580,5 +580,12 @@
  "Buy yearly, US$29": "شراء سنوي، US$29",
  "Buy one-time, US$69": "شراء لمرة واحدة، US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "نعم. مفتاح واحد يعمل على حاسوبين. لاستخدامه على حاسوب ثالث، اختر «إزالة من هذا الحاسوب» في الإعدادات، الترخيص، على أحدهما، ثم أضفه على الحاسوب الجديد.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "مفتاح واحد يعمل على حاسوبين. لنقله، اضغط «إزالة من هذا الحاسوب» أولًا."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "مفتاح واحد يعمل على حاسوبين. لنقله، اضغط «إزالة من هذا الحاسوب» أولًا.",
+ "Menu": "القائمة",
+ "Previous picture": "الصورة السابقة",
+ "Next picture": "الصورة التالية",
+ "Your download has started": "بدأ التنزيل",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "افتح الملف الذي نزّلته للتو. يبدأ اسمه بـ Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "اتبع الخطوات على الشاشة. عند التشغيل الأول يُنزَّل ما يلزم، لذا قد يستغرق الأمر بعض الوقت.",
+ "Download again": "التنزيل مرة أخرى"
 }

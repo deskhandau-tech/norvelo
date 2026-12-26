@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "Acheter à l'année, US$29",
  "Buy one-time, US$69": "Acheter en une fois, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Oui. Une clé fonctionne sur 2 PC. Pour l'utiliser sur un troisième PC, choisissez « Retirer de ce PC » dans Paramètres, Licence, sur l'un des deux, puis ajoutez-la sur le nouveau.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Une clé fonctionne sur 2 PC. Pour la déplacer, cliquez d'abord sur « Retirer de ce PC »."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Une clé fonctionne sur 2 PC. Pour la déplacer, cliquez d'abord sur « Retirer de ce PC ».",
+ "Menu": "Menu",
+ "Previous picture": "Image précédente",
+ "Next picture": "Image suivante",
+ "Your download has started": "Votre téléchargement a commencé",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Ouvrez le fichier que vous venez de télécharger. Son nom commence par Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Suivez les étapes à l’écran. Le premier démarrage télécharge le nécessaire, cela peut donc prendre un moment.",
+ "Download again": "Télécharger à nouveau"
 }

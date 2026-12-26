@@ -108,3 +108,34 @@ html:lang(ja) :is(h1,h2,h3,p,li){word-break:auto-phrase}
 [dir=rtl] .hp{left:auto;right:-9999px}
 @media(min-width:901px){.nav .wrap{max-width:1360px}}
 @media(min-width:1101px) and (max-width:1360px){.nav .wrap{gap:14px}.nav nav{column-gap:14px}}
+
+/* the larger view of a screenshot, and the steps after a PC download (both made by site.js) */
+.viewer{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#070b14;color:#e9eef7}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px}
+.viewer img{width:100%;height:100%;object-fit:contain}
+.viewer>div{display:flex;align-items:center;justify-content:center;gap:14px}.viewer p{max-width:46ch;flex:1 1 auto;text-align:center;font-size:15.5px}
+.viewer button{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #2b3a55;background:#111a2c;color:inherit;cursor:pointer}
+.viewer>button{justify-self:end}.viewer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.viewer button:focus-visible{outline:3px solid #3be8ff;outline-offset:2px}
+[dir=rtl] .viewer>div svg{transform:scaleX(-1)}
+.nextup{max-width:min(480px,92vw);border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--bg);color:var(--ink)}
+.nextup::backdrop{background:rgba(7,11,20,.6)}
+.nextup h2{font-size:24px}.nextup ol{margin:18px 0 22px;padding-inline-start:22px;display:grid;gap:12px;color:var(--dim)}.nextup b{color:var(--ink)}.nextup .cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.hero .cta .btn,.end .cta .btn{flex:1 1 100%}.stage{min-height:490px}}
+
+/* the menu button (made by site.js) and the full list it opens, on phones and narrow windows */
+.menub{display:none}
+html.menuopen{overflow:hidden}
+@media(max-width:900px) and (scripting:enabled){
+  .nav .wrap{flex-wrap:nowrap}
+  .menub{display:grid;place-content:center;gap:7px;flex:none;width:44px;height:44px;margin-inline-end:-10px;padding:0;background:none;border:0;border-radius:12px;color:var(--ink);cursor:pointer}
+  .menub i{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s}
+  .nav.open .menub i:first-child{transform:translateY(4.5px) rotate(45deg)}.nav.open .menub i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  .menub:focus-visible{outline:3px solid var(--cyb);outline-offset:-3px}
+  .nav nav{display:none}
+  .nav.open{background:var(--bg)}
+  .nav.open nav{display:block;position:absolute;inset-inline:0;top:100%;width:auto;height:calc(100dvh - var(--under,64px));overflow:auto;overscroll-behavior:contain;padding:8px max(5vw,16px) 40px;background:var(--bg);border-top:1px solid var(--line)}
+  .nav.open nav a{display:block;padding:17px 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 19px/1.3 Sora,Inter,sans-serif;white-space:normal}
+}
+@media(max-width:460px) and (scripting:enabled){.nav .wrap{gap:8px}html .nav .wrap>.btn{flex:0 1 auto;min-width:0;white-space:normal;text-align:center;line-height:1.15;padding:4px 11px}}
+@media(max-width:350px){.brand{font-size:0;gap:0}}

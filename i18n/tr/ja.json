@@ -580,5 +580,12 @@
  "Buy yearly, US$29": "年額で購入、US$29",
  "Buy one-time, US$69": "買い切りで購入、US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "はい。1 つのキーで 2 台の PC に対応します。3 台目の PC で使うときは、どちらか 1 台の「設定」の「ライセンス」で「この PC から削除」を選び、新しい PC で追加します。",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "1 つのキーで 2 台の PC に対応します。移すときは、先に「この PC から削除」を押します。"
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "1 つのキーで 2 台の PC に対応します。移すときは、先に「この PC から削除」を押します。",
+ "Menu": "メニュー",
+ "Previous picture": "前の画像",
+ "Next picture": "次の画像",
+ "Your download has started": "ダウンロードが始まりました",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "ダウンロードしたファイルを開いてください。ファイル名は Norvelo-Setup で始まります。",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "画面の手順に沿って進めてください。初回起動時に必要なものをダウンロードするため、時間がかかることがあります。",
+ "Download again": "もう一度ダウンロード"
 }

@@ -580,5 +580,12 @@
  "Buy yearly, US$29": "Mua theo năm, US$29",
  "Buy one-time, US$69": "Mua trả một lần, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Có. Một khóa dùng được trên 2 máy tính. Để dùng trên máy thứ ba, chọn “Gỡ khỏi PC này” trong Cài đặt, Bản quyền trên một trong hai máy, rồi thêm khóa trên máy mới.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Một khóa dùng được trên 2 máy tính. Để chuyển, hãy bấm “Gỡ khỏi PC này” trước."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Một khóa dùng được trên 2 máy tính. Để chuyển, hãy bấm “Gỡ khỏi PC này” trước.",
+ "Menu": "Menu",
+ "Previous picture": "Ảnh trước",
+ "Next picture": "Ảnh tiếp theo",
+ "Your download has started": "Đã bắt đầu tải xuống",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Mở tệp bạn vừa tải xuống. Tên tệp bắt đầu bằng Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Làm theo các bước trên màn hình. Lần mở đầu tiên sẽ tải những thứ cần thiết nên có thể mất một lúc.",
+ "Download again": "Tải lại"
 }

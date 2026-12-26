@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "ซื้อแบบรายปี US$29",
  "Buy one-time, US$69": "ซื้อแบบจ่ายครั้งเดียว US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "ได้ คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะใช้กับพีซีเครื่องที่สาม ให้เลือก “ลบออกจากพีซีนี้” ใน การตั้งค่า แล้วไปที่ ใบอนุญาต บนเครื่องใดเครื่องหนึ่ง จากนั้นใส่คีย์ในเครื่องใหม่",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะย้าย ให้กด “ลบออกจากพีซีนี้” ก่อน"
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะย้าย ให้กด “ลบออกจากพีซีนี้” ก่อน",
+ "Menu": "เมนู",
+ "Previous picture": "รูปก่อนหน้า",
+ "Next picture": "รูปถัดไป",
+ "Your download has started": "เริ่มดาวน์โหลดแล้ว",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "เปิดไฟล์ที่เพิ่งดาวน์โหลด ชื่อไฟล์ขึ้นต้นด้วย Norvelo-Setup",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "ทำตามขั้นตอนบนหน้าจอ การเปิดครั้งแรกจะดาวน์โหลดสิ่งที่จำเป็น จึงอาจใช้เวลาสักครู่",
+ "Download again": "ดาวน์โหลดอีกครั้ง"
 }

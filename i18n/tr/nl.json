@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "Per jaar kopen, US$29",
  "Buy one-time, US$69": "Eenmalig kopen, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Ja. Eén sleutel werkt op 2 pc's. Om hem op een derde pc te gebruiken kies je op een van de twee ‘Van deze pc verwijderen’ in Instellingen, Licentie, en voeg je hem daarna toe op de nieuwe.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Eén sleutel werkt op 2 pc's. Om hem te verplaatsen klik je eerst op ‘Van deze pc verwijderen’."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Eén sleutel werkt op 2 pc's. Om hem te verplaatsen klik je eerst op ‘Van deze pc verwijderen’.",
+ "Menu": "Menu",
+ "Previous picture": "Vorige afbeelding",
+ "Next picture": "Volgende afbeelding",
+ "Your download has started": "Je download is gestart",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Open het bestand dat je net hebt gedownload. De naam begint met Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Volg de stappen op het scherm. Bij de eerste start wordt gedownload wat nodig is, dus dat kan even duren.",
+ "Download again": "Opnieuw downloaden"
 }

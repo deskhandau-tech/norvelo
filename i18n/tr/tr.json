@@ -580,5 +580,12 @@
  "Buy yearly, US$29": "Yıllık satın al, US$29",
  "Buy one-time, US$69": "Tek seferlik satın al, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Evet. Bir anahtar 2 bilgisayarda çalışır. Üçüncü bir bilgisayarda kullanmak için ikisinden birinde Ayarlar, Lisans bölümünde “Bu bilgisayardan kaldır”ı seç, sonra yeni bilgisayarda ekle.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Bir anahtar 2 bilgisayarda çalışır. Taşımak için önce “Bu bilgisayardan kaldır”a bas."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Bir anahtar 2 bilgisayarda çalışır. Taşımak için önce “Bu bilgisayardan kaldır”a bas.",
+ "Menu": "Menü",
+ "Previous picture": "Önceki resim",
+ "Next picture": "Sonraki resim",
+ "Your download has started": "İndirme başladı",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Az önce indirdiğiniz dosyayı açın. Adı Norvelo-Setup ile başlar.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Ekrandaki adımları izleyin. İlk açılışta gerekenler indirilir, bu yüzden biraz sürebilir.",
+ "Download again": "Yeniden indir"
 }

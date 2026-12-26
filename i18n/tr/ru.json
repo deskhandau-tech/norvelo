@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "Купить на год, US$29",
  "Buy one-time, US$69": "Купить разово, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "Да. Один ключ работает на 2 ПК. Чтобы использовать его на третьем ПК, на одном из них выберите «Удалить с этого ПК» в разделе Настройки, Лицензия, а затем добавьте на новом.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "Один ключ работает на 2 ПК. Чтобы перенести его, сначала нажмите «Удалить с этого ПК»."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "Один ключ работает на 2 ПК. Чтобы перенести его, сначала нажмите «Удалить с этого ПК».",
+ "Menu": "Меню",
+ "Previous picture": "Предыдущее изображение",
+ "Next picture": "Следующее изображение",
+ "Your download has started": "Загрузка началась",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "Откройте только что скачанный файл. Его имя начинается с Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "Следуйте указаниям на экране. При первом запуске загружается всё необходимое, поэтому это может занять некоторое время.",
+ "Download again": "Скачать ещё раз"
 }

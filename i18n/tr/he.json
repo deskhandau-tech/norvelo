@@ -581,5 +581,12 @@
  "Buy yearly, US$29": "קנייה שנתית, US$29",
  "Buy one-time, US$69": "קנייה חד-פעמית, US$69",
  "Yes. One key works on 2 PCs. To use it on a third PC, choose Remove from this PC in Settings, Licence on one of them, then add it on the new one.": "כן. מפתח אחד פועל על 2 מחשבים. כדי להשתמש בו במחשב שלישי, בוחרים \"להסיר מהמחשב הזה\" בהגדרות, רישיון, באחד מהם, ואז מוסיפים אותו במחשב החדש.",
- "One key works on 2 PCs. To move it, press Remove from this PC first.": "מפתח אחד פועל על 2 מחשבים. כדי להעביר אותו, לוחצים קודם על \"להסיר מהמחשב הזה\"."
+ "One key works on 2 PCs. To move it, press Remove from this PC first.": "מפתח אחד פועל על 2 מחשבים. כדי להעביר אותו, לוחצים קודם על \"להסיר מהמחשב הזה\".",
+ "Menu": "תפריט",
+ "Previous picture": "התמונה הקודמת",
+ "Next picture": "התמונה הבאה",
+ "Your download has started": "ההורדה התחילה",
+ "Open the file you just downloaded. Its name starts with Norvelo-Setup.": "פתחו את הקובץ שהורדתם עכשיו. השם שלו מתחיל ב-Norvelo-Setup.",
+ "Follow the steps on screen. The first start downloads what it needs, so it can take a while.": "פעלו לפי השלבים שעל המסך. בהפעלה הראשונה יורד כל מה שנדרש, ולכן זה עשוי לקחת זמן.",
+ "Download again": "הורדה חוזרת"
 }
