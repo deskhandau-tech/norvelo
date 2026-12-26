@@ -305,8 +305,16 @@ def source(page):
     return re.sub(r'<script src="(?:[^"]*/)?lang\.js"></script>', '', s)
 
 
+def foreign(s):
+    """The page as other languages see it. <!--en-->...<!--/en--> is left out of translated pages (such as a video that only
+    exists in English), and <!--other ... /other--> is a block that only translated pages show."""
+    s = re.sub(r'<!--en-->.*?<!--/en-->', '', s, flags=re.S)
+    return re.sub(r'<!--other\n(.*?)/other-->', lambda m: m.group(1), s, flags=re.S)
+
+
 def with_notes(s, page, lang):
     """Adds the small notes that only translated pages carry. With lang None (collecting) all of them are added."""
+    s = foreign(s)
     if page in LEGAL:
         note = '<p class="note trnote">' + NOTE_LEGAL.replace('<1>', '<a href="%s/%s" hreflang="en" lang="en">' % (SITE, page)).replace('</1>', '</a>') + '</p>'
         s, n = re.subn(r'(<p class="lead">.*?</p>)', lambda m: m.group(1) + '\n' + note, s, count=1, flags=re.S)
