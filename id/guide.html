@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>Otak dalam bentuk aslinya terlalu besar untuk kartu grafis rumahan. Otak <b>terkuantisasi</b> adalah model yang sama dengan angka-angkanya disimpan lebih ringkas, mirip menyimpan foto sebagai JPEG. File-nya menyusut menjadi kira-kira sepertiga, dan jawabannya tetap sangat dekat dengan aslinya.</p>
 <ul><li>Kamu akan melihat label seperti <b>Q4</b>, <b>Q5</b>, atau <b>Q8</b> di halaman unduhan. Angkanya menunjukkan berapa bit yang disimpan tiap nilai: lebih rendah berarti lebih kecil dan cepat, lebih tinggi berarti lebih dekat dengan aslinya.</li><li><b>Q4 adalah titik paling pas</b> untuk kebanyakan PC, dan itulah yang dipilihkan Norvelo untukmu.</li><li>Jika kartu grafismu masih punya sisa memori, file Q5 atau Q6 dari otak yang sama memberi jawaban sedikit lebih baik. Jika otaknya tidak muat, solusinya file Q3 atau otak yang lebih kecil.</li><li>Otak lebih besar di Q4 hampir selalu mengalahkan otak lebih kecil di Q8.</li></ul>
 <h2 id="choose">Mana yang sebaiknya kupakai?</h2>
+<p>Norvelo bekerja sesuai kemampuan PC-mu. Ia berjalan di komputermu sendiri, bukan di cloud, jadi kartu grafis dan memorimu menentukan seberapa cepat ia menjawab dan seberapa besar tugas yang bisa dikerjakannya.</p>
+<h3>Perangkat keras minimum untuk setiap tingkat</h3>
+<table class="lv"><thead><tr><th scope="col">Tingkat</th><th scope="col">Kartu grafis</th><th scope="col">Memori (RAM)</th><th scope="col">Model AI</th></tr></thead><tbody>
+  <tr><th scope="row">Terbaik</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Disarankan</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Minimum</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">Di bawah minimum</th><td colspan="3">Kartu yang lebih kecil, lebih lama, atau tanpa kartu. Berjalan lambat, hanya untuk chat sederhana.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Ini panduan, bukan janji. Coba versi Gratis di PC-mu sebelum membeli.</p>
 <table class="pick"><tbody>
-<tr><th>Tanpa kartu grafis, atau di bawah 4 GB</th><td>Otak bawaan, yang kecil. Bisa jalan, tetapi jawaban butuh waktu lebih lama.</td></tr>
-<tr><th>Kartu grafis 4 sampai 8 GB, RAM 16 GB</th><td>Otak bawaan. Norvelo memilih ukuran sedang yang pas.</td></tr>
-<tr><th>NVIDIA 12 GB atau lebih, RAM 32 GB</th><td>Otak bawaan dengan model lebih besar. Strata opsional di sini.</td></tr>
+<tr><th>Kartu grafis</th><td>Kartu AMD dan Intel juga bisa. Tingkat di atas berlaku untuk kartu NVIDIA.</td></tr>
 <tr><th>Model sangat besar</th><td>Butuh kartu NVIDIA yang kuat dan RAM yang banyak. Strata bisa membantu, tetapi periksa memorimu dulu (lihat di bawah).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">Ini panduan, bukan janji. Coba versi Gratis dulu dan perhatikan panel “PC ini”.</p>
 
 <h2 id="slow">Jika Norvelo lambat, atau PC-mu macet</h2>
 <p>Buka panel <b>PC ini</b> di Norvelo. Panel itu menampilkan CPU, RAM, dan memori grafismu.</p>

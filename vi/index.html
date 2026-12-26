@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">Tải miễn phí</a><p class="note" style="color:inherit;opacity:.75">Không cần tài khoản, không cần thẻ.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>mỗi năm</small></div><div class="amt alt">hoặc US$69 <small>trả một lần</small></div>
       <ul><li>Mọi thứ trong bản Miễn phí</li><li>Làm việc: thay đổi tệp, chạy mã, duyệt trang web giúp bạn</li><li>Tạo hình ảnh, PDF và giọng nói</li><li>Trợ thủ, mục tiêu, việc lên lịch và dự án</li><li>Email và các trang web đã lưu của bạn</li><li>Một khóa dùng được trên 2 máy tính, chuyển bằng “Gỡ khỏi PC này”</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>Tôi hiểu rằng Norvelo chạy trên chính máy tính của tôi, không phải trên đám mây, nên tốc độ và chất lượng phụ thuộc vào phần cứng của tôi.</span></label><a href="#pc">Máy tính của bạn cần gì</a><p class="hwneed" id="hwneed" role="alert" hidden>Vui lòng đánh dấu vào ô này trước, rồi chọn mua theo năm hoặc trả một lần.</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Mua theo năm, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Mua trả một lần, US$69</a></div>
       <p class="note">Thanh toán an toàn, thuế và biên nhận được lo sẵn cho bạn. Khóa nằm trong thư xác nhận đơn hàng; dán vào Cài đặt, Bản quyền.</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>Máy tính của bạn cần gì</h2>
+    <p class="pcsub">Norvelo làm việc theo mức cấu hình máy tính của bạn. Nó chạy trên chính máy tính của bạn, không phải trên đám mây, nên card đồ họa và bộ nhớ quyết định nó trả lời nhanh đến đâu và nhận được việc lớn đến đâu.</p>
+    <h3 class="lvh">Phần cứng tối thiểu cho từng mức</h3>
+    <table class="lv"><thead><tr><th scope="col">Mức</th><th scope="col">Card đồ họa</th><th scope="col">Bộ nhớ (RAM)</th><th scope="col">Mô hình AI</th></tr></thead><tbody>
+      <tr><th scope="row">Tốt nhất</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">Khuyên dùng</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">Tối thiểu</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">Dưới mức tối thiểu</th><td colspan="3">Card nhỏ hơn, cũ hơn hoặc không có card. Chạy chậm, chỉ trò chuyện đơn giản.</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">Đây là gợi ý, không phải cam kết. Hãy thử bản Miễn phí trên máy tính của bạn trước khi mua.</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 hoặc 11, 64-bit</td></tr>
-      <tr><th>Card đồ họa</th><td>Loại nào cũng được: NVIDIA, AMD hoặc Intel, từ 4 GB, hoặc không có. Tốt nhất: NVIDIA từ 12 GB trở lên cho các mô hình lớn nhất.</td></tr>
-      <tr><th>Bộ nhớ (RAM)</th><td>16 GB là chạy tốt; 32 GB cho các mô hình lớn nhất</td></tr>
+      <tr><th>Card đồ họa</th><td>Card AMD và Intel cũng dùng được. Các mức ở trên dành cho card NVIDIA.</td></tr>
       <tr><th>Dung lượng ổ đĩa</th><td>Còn trống khoảng 10 GB để bắt đầu</td></tr>
       <tr><th>Internet</th><td>Cho các lần tải đầu tiên. Sau đó, trò chuyện hoạt động không cần mạng.</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">Chưa chắc? Cài bản Miễn phí và xem nó chạy thế nào trên máy tính của bạn trước khi mua.</p>
   </div>
   <div><h3 style="margin-bottom:12px">Nếu Windows cảnh báo khi cài đặt</h3>
     <p style="color:var(--dim);margin-bottom:16px">Bấm <b>Thông tin thêm</b>, rồi bấm <b>Vẫn chạy</b>.</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>Câu hỏi</h2>
   <div class="qs">
     <details><summary>Những gì tôi nói có rời khỏi máy tính của tôi không?</summary><p>Trò chuyện, bộ nhớ và tệp của bạn nằm trên máy tính của bạn. Norvelo chỉ lên mạng để làm điều bạn yêu cầu (tìm trên web, tải về), để lấy mô hình và công cụ lần đầu, để kiểm tra cập nhật và để kiểm tra khóa Pro của bạn.</p></details>
+    <details><summary>Norvelo có chạy giống nhau trên mọi máy tính không?</summary><p>Không. Nó chạy trên chính máy tính của bạn, không phải trên đám mây, nên card đồ họa mạnh hơn và nhiều bộ nhớ hơn nghĩa là câu trả lời nhanh hơn và làm được việc lớn hơn. Xem <a href="#pc">Máy tính của bạn cần gì</a> và thử bản Miễn phí trên máy tính của bạn trước khi mua.</p></details>
     <details><summary>Nó dùng mô hình AI nào?</summary><p>Các mô hình mở, miễn phí như Qwen và Gemma, chạy bằng llama.cpp. Lần đầu khởi động, nó tự tải một mô hình vừa với máy tính của bạn, và bạn có thể đổi bất cứ lúc nào.</p></details>
     <details><summary>Sau 14 ngày dùng thử thì sao?</summary><p>Nó tự chuyển sang bản Miễn phí. Không có gì bị xóa: trò chuyện và bộ nhớ vẫn còn, và phần làm việc trở lại ngay khi bạn thêm khóa Pro.</p></details>
     <details><summary>Tôi dùng Pro trên hai máy tính được không?</summary><p>Có. Một khóa dùng được trên 2 máy tính. Để dùng trên máy thứ ba, chọn “Gỡ khỏi PC này” trong Cài đặt, Bản quyền trên một trong hai máy, rồi thêm khóa trên máy mới.</p></details>

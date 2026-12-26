@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>Ein Gehirn in seiner ursprünglichen Form ist viel zu groß für eine Heim-Grafikkarte. Ein <b>quantisiertes</b> Gehirn ist dasselbe Modell, nur sind seine Zahlen kompakter gespeichert, ein bisschen wie ein Foto, das als JPEG gespeichert wird. Die Datei schrumpft auf etwa ein Drittel, und die Antworten bleiben sehr nah am Original.</p>
 <ul><li>Auf Download-Seiten sehen Sie Bezeichnungen wie <b>Q4</b>, <b>Q5</b> oder <b>Q8</b>. Die Zahl gibt an, wie viele Bits jeder Wert behält: niedriger ist kleiner und schneller, höher ist näher am Original.</li><li><b>Q4 ist der beste Mittelweg</b> für die meisten PCs, und das wählt Norvelo für Sie.</li><li>Hat Ihre Karte noch Speicher frei, liefert eine Q5- oder Q6-Datei desselben Gehirns etwas bessere Antworten. Passt das Gehirn nicht, hilft eine Q3-Datei oder ein kleineres Gehirn.</li><li>Ein größeres Gehirn mit Q4 schlägt fast immer ein kleineres mit Q8.</li></ul>
 <h2 id="choose">Welches soll ich nehmen?</h2>
+<p>Norvelo arbeitet so gut, wie Ihr PC es zulässt. Er läuft auf Ihrem eigenen Computer, nicht in der Cloud. Deshalb bestimmen Ihre Grafikkarte und Ihr Arbeitsspeicher, wie schnell er antwortet und wie große Aufgaben er übernehmen kann.</p>
+<h3>Mindestausstattung für jede Stufe</h3>
+<table class="lv"><thead><tr><th scope="col">Stufe</th><th scope="col">Grafikkarte</th><th scope="col">Arbeitsspeicher (RAM)</th><th scope="col">KI-Modell</th></tr></thead><tbody>
+  <tr><th scope="row">Optimal</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Empfohlen</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Minimum</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">Unter dem Minimum</th><td colspan="3">Kleinere, ältere oder keine Karte. Läuft langsam, nur einfaches Chatten.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Das sind Richtwerte, keine Zusagen. Probieren Sie die kostenlose Version auf Ihrem PC aus, bevor Sie kaufen.</p>
 <table class="pick"><tbody>
-<tr><th>Keine Grafikkarte oder unter 4 GB</th><td>Eingebautes Gehirn, ein kleines. Es funktioniert, aber Antworten dauern länger.</td></tr>
-<tr><th>Grafikkarte mit 4 bis 8 GB, 16 GB RAM</th><td>Eingebautes Gehirn. Norvelo wählt ein mittleres, das passt.</td></tr>
-<tr><th>NVIDIA mit 12 GB oder mehr, 32 GB RAM</th><td>Eingebautes Gehirn mit einem größeren Modell. Strata ist hier optional.</td></tr>
+<tr><th>Grafikkarte</th><td>Karten von AMD und Intel funktionieren auch. Die Stufen oben gelten für NVIDIA-Karten.</td></tr>
 <tr><th>Sehr große Modelle</th><td>Brauchen eine starke NVIDIA-Karte und reichlich RAM. Strata kann helfen, aber prüfen Sie zuerst Ihren Speicher (siehe unten).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">Das sind Richtwerte, keine Zusagen. Probieren Sie zuerst die kostenlose Version und behalten Sie den Bereich „Dieser PC“ im Blick.</p>
 
 <h2 id="slow">Wenn Norvelo langsam ist oder Ihr PC einfriert</h2>
 <p>Öffnen Sie in Norvelo den Bereich <b>Dieser PC</b>. Er zeigt CPU, RAM und Grafikspeicher.</p>

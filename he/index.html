@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">הורדה בחינם</a><p class="note" style="color:inherit;opacity:.75">בלי חשבון ובלי כרטיס אשראי.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>לשנה</small></div><div class="amt alt">או US$69 <small>חד-פעמי</small></div>
       <ul><li>כל מה שיש בגרסה החינמית</li><li>משימות: שינוי קבצים, הרצת קוד, גלישה באתרים בשבילכם</li><li>יצירת תמונות, קובצי PDF וקולות</li><li>עוזרים, יעדים, משימות מתוזמנות ופרויקטים</li><li>מייל והאתרים השמורים שלכם</li><li>מפתח אחד פועל על 2 מחשבים, ועובר עם "להסיר מהמחשב הזה"</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>ידוע לי ש-Norvelo רץ על המחשב שלי, לא בענן, ולכן המהירות והאיכות שלו תלויות בחומרה שלי.</span></label><a href="#pc">מה המחשב שלכם צריך</a><p class="hwneed" id="hwneed" role="alert" hidden>סמנו קודם את התיבה הזו, ואז בחרו קנייה שנתית או חד-פעמית.</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">קנייה שנתית, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">קנייה חד-פעמית, US$69</a></div>
       <p class="note">תשלום מאובטח, והמיסים והקבלות מטופלים בשבילכם. המפתח נמצא באישור ההזמנה; מדביקים אותו בהגדרות, רישיון.</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>מה המחשב שלכם צריך</h2>
+    <p class="pcsub">Norvelo עובד ברמה של המחשב שלכם. הוא רץ על המחשב שלכם, לא בענן, ולכן כרטיס המסך והזיכרון קובעים כמה מהר הוא עונה וכמה גדולה המשימה שהוא יכול לקחת על עצמו.</p>
+    <h3 class="lvh">חומרה מינימלית לכל רמה</h3>
+    <table class="lv"><thead><tr><th scope="col">רמה</th><th scope="col">כרטיס מסך</th><th scope="col">זיכרון (RAM)</th><th scope="col">מודל בינה מלאכותית</th></tr></thead><tbody>
+      <tr><th scope="row">הכי טוב</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">מומלץ</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">מינימום</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">מתחת למינימום</th><td colspan="3">כרטיס קטן יותר, ישן יותר או בלי כרטיס. רץ לאט, שיחה פשוטה בלבד.</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">אלה קווים מנחים, לא הבטחות. נסו את הגרסה החינמית על המחשב שלכם לפני שקונים.</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 או 11, 64 סיביות</td></tr>
-      <tr><th>כרטיס מסך</th><td>כל כרטיס: NVIDIA, AMD או Intel, מ-4 GB, או בלי כרטיס בכלל. הכי טוב: NVIDIA עם 12 GB ומעלה למודלים הגדולים ביותר.</td></tr>
-      <tr><th>זיכרון (RAM)</th><td>16 GB עובדים טוב; 32 GB למודלים הגדולים ביותר</td></tr>
+      <tr><th>כרטיס מסך</th><td>גם כרטיסי AMD ו-Intel עובדים. הרמות שלמעלה מתייחסות לכרטיסי NVIDIA.</td></tr>
       <tr><th>מקום בדיסק</th><td>כ-10 GB פנויים כדי להתחיל</td></tr>
       <tr><th>אינטרנט</th><td>להורדות הראשונות. אחר כך הצ'אט עובד גם בלי חיבור.</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">לא בטוחים? התקינו את הגרסה החינמית וראו איך היא רצה על המחשב שלכם לפני שקונים.</p>
   </div>
   <div><h3 style="margin-bottom:12px">אם Windows מציג אזהרה בזמן ההתקנה</h3>
     <p style="color:var(--dim);margin-bottom:16px">לחצו על <b>מידע נוסף</b>, ואז על <b>הפעל בכל זאת</b>.</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>שאלות</h2>
   <div class="qs">
     <details><summary>האם משהו ממה שאני אומר יוצא מהמחשב שלי?</summary><p>הצ'אטים, הזיכרון והקבצים שלכם נשארים במחשב שלכם. Norvelo מתחבר לאינטרנט רק כדי לעשות את מה שביקשתם (חיפוש באינטרנט, הורדה), כדי להביא מודלים וכלים בפעם הראשונה, כדי לבדוק עדכונים וכדי לבדוק את מפתח ה-Pro שלכם.</p></details>
+    <details><summary>האם Norvelo יעבוד אותו דבר על כל מחשב?</summary><p>לא. הוא רץ על המחשב שלכם, לא בענן, ולכן כרטיס מסך חזק יותר ויותר זיכרון פירושם תשובות מהירות יותר ומשימות גדולות יותר. ראו <a href="#pc">מה המחשב שלכם צריך</a>, ונסו את הגרסה החינמית על המחשב שלכם לפני שקונים.</p></details>
     <details><summary>באיזה מודל בינה מלאכותית הוא משתמש?</summary><p>במודלים חינמיים ופתוחים כמו Qwen ו-Gemma, שמופעלים עם llama.cpp. בהפעלה הראשונה הוא מוריד בעצמו מודל שמתאים למחשב שלכם, ואפשר להחליף בכל רגע.</p></details>
     <details><summary>מה קורה אחרי 14 ימי הניסיון?</summary><p>הוא עובר לגרסה החינמית בעצמו. שום דבר לא נמחק: הצ'אטים והזיכרון נשארים, והמשימות חוזרות ברגע שמוסיפים מפתח Pro.</p></details>
     <details><summary>אפשר להשתמש ב-Pro על שני מחשבים?</summary><p>כן. מפתח אחד פועל על 2 מחשבים. כדי להשתמש בו במחשב שלישי, בוחרים "להסיר מהמחשב הזה" בהגדרות, רישיון, באחד מהם, ואז מוסיפים אותו במחשב החדש.</p></details>

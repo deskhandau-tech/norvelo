@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">ดาวน์โหลดฟรี</a><p class="note" style="color:inherit;opacity:.75">ไม่ต้องมีบัญชี ไม่ต้องใช้บัตร</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>ต่อปี</small></div><div class="amt alt">หรือ US$69 <small>จ่ายครั้งเดียว</small></div>
       <ul><li>ทุกอย่างในรุ่นฟรี</li><li>ทำงานให้: แก้ไขไฟล์ รันโค้ด ท่องเว็บไซต์แทนคุณ</li><li>สร้างรูปภาพ PDF และเสียง</li><li>ผู้ช่วยย่อย เป้าหมาย งานตั้งเวลา และโปรเจกต์</li><li>อีเมลและเว็บไซต์ที่คุณบันทึกไว้</li><li>คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ย้ายได้ด้วย “ลบออกจากพีซีนี้”</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>ฉันเข้าใจว่า Norvelo รันบนพีซีของฉันเอง ไม่ใช่บนคลาวด์ ความเร็วและคุณภาพจึงขึ้นอยู่กับฮาร์ดแวร์ของฉัน</span></label><a href="#pc">พีซีของคุณต้องมีอะไรบ้าง</a><p class="hwneed" id="hwneed" role="alert" hidden>โปรดติ๊กช่องนี้ก่อน แล้วจึงเลือกแบบรายปีหรือแบบจ่ายครั้งเดียว</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">ซื้อแบบรายปี US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">ซื้อแบบจ่ายครั้งเดียว US$69</a></div>
       <p class="note">ชำระเงินอย่างปลอดภัย เรื่องภาษีและใบเสร็จมีการจัดการให้ คีย์ของคุณอยู่ในการยืนยันคำสั่งซื้อ นำไปวางที่ การตั้งค่า แล้วไปที่ ใบอนุญาต</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>พีซีของคุณต้องมีอะไรบ้าง</h2>
+    <p class="pcsub">Norvelo ทำงานได้ตามระดับของพีซีของคุณ มันรันบนคอมพิวเตอร์ของคุณเอง ไม่ใช่บนคลาวด์ การ์ดจอและหน่วยความจำจึงเป็นตัวกำหนดว่ามันตอบเร็วแค่ไหนและรับงานใหญ่ได้แค่ไหน</p>
+    <h3 class="lvh">ฮาร์ดแวร์ขั้นต่ำของแต่ละระดับ</h3>
+    <table class="lv"><thead><tr><th scope="col">ระดับ</th><th scope="col">การ์ดจอ</th><th scope="col">หน่วยความจำ (RAM)</th><th scope="col">โมเดล AI</th></tr></thead><tbody>
+      <tr><th scope="row">ดีที่สุด</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">แนะนำ</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">ขั้นต่ำ</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">ต่ำกว่าขั้นต่ำ</th><td colspan="3">การ์ดเล็กกว่า เก่ากว่า หรือไม่มีการ์ด ทำงานช้า ใช้แชทง่าย ๆ ได้เท่านั้น</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">นี่เป็นแนวทาง ไม่ใช่คำรับประกัน ลองรุ่นฟรีบนพีซีของคุณก่อนตัดสินใจซื้อ</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 หรือ 11 แบบ 64 บิต</td></tr>
-      <tr><th>การ์ดจอ</th><td>ใช้ได้ทุกแบบ: NVIDIA, AMD หรือ Intel ตั้งแต่ 4 GB หรือไม่มีก็ได้ ดีที่สุด: NVIDIA ที่มี 12 GB ขึ้นไปสำหรับโมเดลขนาดใหญ่ที่สุด</td></tr>
-      <tr><th>หน่วยความจำ (RAM)</th><td>16 GB ก็ใช้งานได้ดี ส่วน 32 GB สำหรับโมเดลขนาดใหญ่ที่สุด</td></tr>
+      <tr><th>การ์ดจอ</th><td>การ์ด AMD และ Intel ก็ใช้ได้ ระดับด้านบนเป็นของการ์ด NVIDIA</td></tr>
       <tr><th>พื้นที่ดิสก์</th><td>ว่างประมาณ 10 GB เพื่อเริ่มต้น</td></tr>
       <tr><th>อินเทอร์เน็ต</th><td>สำหรับการดาวน์โหลดครั้งแรก หลังจากนั้นแชทได้แบบออฟไลน์</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">ยังไม่แน่ใจ? ติดตั้งรุ่นฟรีแล้วดูว่าทำงานบนพีซีของคุณเป็นอย่างไรก่อนตัดสินใจซื้อ</p>
   </div>
   <div><h3 style="margin-bottom:12px">ถ้า Windows เตือนขณะติดตั้ง</h3>
     <p style="color:var(--dim);margin-bottom:16px">คลิก <b>ข้อมูลเพิ่มเติม</b> แล้วคลิก <b>เรียกใช้ต่อไป</b></p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>คำถาม</h2>
   <div class="qs">
     <details><summary>สิ่งที่ฉันพูดมีอะไรออกไปจากพีซีของฉันไหม</summary><p>แชท ความจำ และไฟล์ของคุณอยู่บนพีซีของคุณ Norvelo ออนไลน์เฉพาะเมื่อทำสิ่งที่คุณขอ (ค้นเว็บ ดาวน์โหลด) เมื่อดึงโมเดลและเครื่องมือมาครั้งแรก เมื่อตรวจหาอัปเดต และเมื่อตรวจคีย์ Pro ของคุณ</p></details>
+    <details><summary>Norvelo จะทำงานเหมือนกันบนพีซีทุกเครื่องไหม?</summary><p>ไม่ มันรันบนพีซีของคุณเอง ไม่ใช่บนคลาวด์ การ์ดจอที่แรงกว่าและหน่วยความจำที่มากกว่าจึงหมายถึงคำตอบที่เร็วกว่าและงานที่ใหญ่กว่า ดู <a href="#pc">พีซีของคุณต้องมีอะไรบ้าง</a> และลองรุ่นฟรีบนพีซีของคุณก่อนตัดสินใจซื้อ</p></details>
     <details><summary>มันใช้โมเดล AI ตัวไหน</summary><p>โมเดลแบบเปิดที่ใช้ฟรี เช่น Qwen และ Gemma รันด้วย llama.cpp เมื่อเปิดครั้งแรก มันจะดาวน์โหลดตัวที่พอดีกับพีซีของคุณเอง และคุณเปลี่ยนได้ทุกเมื่อ</p></details>
     <details><summary>หลังช่วงทดลอง 14 วันจะเป็นอย่างไร</summary><p>มันจะเปลี่ยนเป็นรุ่นฟรีเอง ไม่มีอะไรถูกลบ แชทและความจำของคุณยังอยู่ และการทำงานให้จะกลับมาทันทีที่คุณใส่คีย์ Pro</p></details>
     <details><summary>ใช้ Pro บนพีซีสองเครื่องได้ไหม</summary><p>ได้ คีย์เดียวใช้ได้กับพีซี 2 เครื่อง ถ้าจะใช้กับพีซีเครื่องที่สาม ให้เลือก “ลบออกจากพีซีนี้” ใน การตั้งค่า แล้วไปที่ ใบอนุญาต บนเครื่องใดเครื่องหนึ่ง จากนั้นใส่คีย์ในเครื่องใหม่</p></details>

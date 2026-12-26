@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">免费下载</a><p class="note" style="color:inherit;opacity:.75">不需要账号，也不需要银行卡。</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>每年</small></div><div class="amt alt">或 US$69 <small>一次性</small></div>
       <ul><li>免费版的全部功能</li><li>做事：修改文件、运行代码、替你浏览网站</li><li>制作图片、PDF 和语音</li><li>帮手、目标、定时任务和项目</li><li>电子邮件和你保存的网站</li><li>一个密钥可用于 2 台电脑，通过“从此电脑移除”转移</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>我了解 Norvelo 在我自己的电脑上运行，而不是在云端，因此它的速度和质量取决于我的硬件。</span></label><a href="#pc">电脑需要什么配置</a><p class="hwneed" id="hwneed" role="alert" hidden>请先勾选此框，再选择按年购买或一次性购买。</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">按年购买，US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">一次性购买，US$69</a></div>
       <p class="note">安全付款，税费和收据都会替你处理好。密钥在订单确认信息里；把它粘贴到“设置”的“许可证”中。</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>电脑需要什么配置</h2>
+    <p class="pcsub">Norvelo 的表现取决于你电脑的水平。它在你自己的电脑上运行，而不是在云端，所以显卡和内存决定了它回答得有多快、能承担多大的任务。</p>
+    <h3 class="lvh">各级别的最低硬件要求</h3>
+    <table class="lv"><thead><tr><th scope="col">级别</th><th scope="col">显卡</th><th scope="col">内存 (RAM)</th><th scope="col">AI 模型</th></tr></thead><tbody>
+      <tr><th scope="row">最佳</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">推荐</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">最低</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">低于最低要求</th><td colspan="3">显卡较小、较旧或没有显卡。运行缓慢，只适合简单聊天。</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">这些只是参考，不是保证。购买前，请先在你的电脑上试用免费版。</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 或 11，64 位</td></tr>
-      <tr><th>显卡</th><td>都可以：NVIDIA、AMD 或 Intel，4 GB 起，没有显卡也行。最佳：12 GB 或以上的 NVIDIA，可运行最大的模型。</td></tr>
-      <tr><th>内存 (RAM)</th><td>16 GB 就很好用；最大的模型需要 32 GB</td></tr>
+      <tr><th>显卡</th><td>AMD 和 Intel 显卡也能用。以上级别针对 NVIDIA 显卡。</td></tr>
       <tr><th>磁盘空间</th><td>开始时需要约 10 GB 可用空间</td></tr>
       <tr><th>网络</th><td>首次下载时需要。之后聊天可以离线使用。</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">拿不准？先安装免费版，看看在你电脑上运行得怎么样，再决定是否购买。</p>
   </div>
   <div><h3 style="margin-bottom:12px">如果安装时 Windows 弹出警告</h3>
     <p style="color:var(--dim);margin-bottom:16px">点击<b>更多信息</b>，然后点击<b>仍要运行</b>。</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>常见问题</h2>
   <div class="qs">
     <details><summary>我说的话会离开我的电脑吗？</summary><p>你的对话、记忆和文件都留在你的电脑上。Norvelo 只在以下情况联网：完成你的要求（网上搜索、下载）、首次获取模型和工具、检查更新，以及检查你的 Pro 密钥。</p></details>
+    <details><summary>Norvelo 在每台电脑上的表现都一样吗？</summary><p>不一样。它在你自己的电脑上运行，而不是在云端，所以显卡越强、内存越大，回答就越快，能做的任务也越大。请查看<a href="#pc">电脑需要什么配置</a>，并在购买前先在你的电脑上试用免费版。</p></details>
     <details><summary>它用的是哪个 AI 模型？</summary><p>免费的开放模型，例如 Qwen 和 Gemma，通过 llama.cpp 运行。第一次启动时，它会自己下载一个适合你电脑的模型，你也可以随时更换。</p></details>
     <details><summary>14 天试用结束后会怎样？</summary><p>它会自动转为免费版。什么都不会删除：对话和记忆都在，只要添加 Pro 密钥，做事的功能马上恢复。</p></details>
     <details><summary>我可以在两台电脑上用 Pro 吗？</summary><p>可以。一个密钥可用于 2 台电脑。要在第三台电脑上使用，在其中一台的“设置”的“许可证”里选择“从此电脑移除”，再到新电脑上添加。</p></details>

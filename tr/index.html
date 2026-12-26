@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">Ücretsiz indir</a><p class="note" style="color:inherit;opacity:.75">Hesap da kart da gerekmez.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>yıllık</small></div><div class="amt alt">veya US$69 <small>tek seferlik</small></div>
       <ul><li>Ücretsiz sürümdeki her şey</li><li>İşler: dosyaları değiştirme, kod çalıştırma, senin için web sitelerinde gezinme</li><li>Resim, PDF ve ses hazırlama</li><li>Yardımcılar, hedefler, zamanlanmış görevler ve projeler</li><li>E-posta ve kayıtlı web sitelerin</li><li>Bir anahtar 2 bilgisayarda çalışır, “Bu bilgisayardan kaldır” ile taşınır</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>Norvelo'nun bulutta değil, kendi bilgisayarımda çalıştığını, bu yüzden hızının ve kalitesinin donanımıma bağlı olduğunu anlıyorum.</span></label><a href="#pc">Bilgisayarında neler olmalı</a><p class="hwneed" id="hwneed" role="alert" hidden>Lütfen önce bu kutuyu işaretle, sonra yıllık veya tek seferlik seçeneğini seç.</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Yıllık satın al, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Tek seferlik satın al, US$69</a></div>
       <p class="note">Güvenli ödeme; vergi ve makbuzlar senin için halledilir. Anahtarın sipariş onayında yer alır; Ayarlar, Lisans bölümüne yapıştır.</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>Bilgisayarında neler olmalı</h2>
+    <p class="pcsub">Norvelo, bilgisayarının düzeyine göre çalışır. Bulutta değil, kendi bilgisayarında çalıştığı için ne kadar hızlı cevap vereceğini ve ne kadar büyük işleri üstlenebileceğini ekran kartın ve belleğin belirler.</p>
+    <h3 class="lvh">Her düzey için en düşük donanım</h3>
+    <table class="lv"><thead><tr><th scope="col">Düzey</th><th scope="col">Ekran kartı</th><th scope="col">Bellek (RAM)</th><th scope="col">Yapay zekâ modeli</th></tr></thead><tbody>
+      <tr><th scope="row">En iyi</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">Önerilen</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">En düşük</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">En düşüğün altı</th><td colspan="3">Daha küçük, daha eski kart ya da kart yok. Yavaş çalışır, yalnızca basit sohbet.</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">Bunlar yol göstericidir, söz değildir. Satın almadan önce ücretsiz sürümü kendi bilgisayarında dene.</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 veya 11, 64 bit</td></tr>
-      <tr><th>Ekran kartı</th><td>Herhangi biri: NVIDIA, AMD veya Intel, 4 GB ve üzeri, ya da hiç olmasa da olur. En iyisi: en büyük modeller için 12 GB veya daha fazlasına sahip NVIDIA.</td></tr>
-      <tr><th>Bellek (RAM)</th><td>16 GB iyi çalışır; en büyük modeller için 32 GB</td></tr>
+      <tr><th>Ekran kartı</th><td>AMD ve Intel kartlar da çalışır. Yukarıdaki düzeyler NVIDIA kartlar içindir.</td></tr>
       <tr><th>Disk alanı</th><td>Başlangıç için yaklaşık 10 GB boş alan</td></tr>
       <tr><th>İnternet</th><td>İlk indirmeler için. Sonrasında sohbet çevrimdışı çalışır.</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">Emin değil misin? Satın almadan önce ücretsiz sürümü kur ve bilgisayarında nasıl çalıştığına bak.</p>
   </div>
   <div><h3 style="margin-bottom:12px">Kurulum sırasında Windows seni uyarırsa</h3>
     <p style="color:var(--dim);margin-bottom:16px">Önce <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a tıkla.</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>Sorular</h2>
   <div class="qs">
     <details><summary>Söylediklerimden herhangi biri bilgisayarımdan çıkıyor mu?</summary><p>Sohbetlerin, belleğin ve dosyaların bilgisayarında kalır. Norvelo yalnızca istediğini yapmak (bir web araması, bir indirme), ilk seferde modelleri ve araçları almak, güncellemeleri denetlemek ve Pro anahtarını denetlemek için internete bağlanır.</p></details>
+    <details><summary>Norvelo her bilgisayarda aynı şekilde mi çalışır?</summary><p>Hayır. Bulutta değil, kendi bilgisayarında çalışır; bu yüzden daha güçlü bir ekran kartı ve daha fazla bellek, daha hızlı cevaplar ve daha büyük işler demektir. <a href="#pc">Bilgisayarında neler olmalı</a> bölümüne bak ve satın almadan önce ücretsiz sürümü kendi bilgisayarında dene.</p></details>
     <details><summary>Hangi yapay zekâ modelini kullanıyor?</summary><p>Qwen ve Gemma gibi ücretsiz, açık modelleri; llama.cpp ile çalıştırır. İlk açılışta bilgisayarına uygun olanı kendisi indirir ve istediğin zaman değiştirebilirsin.</p></details>
     <details><summary>14 günlük denemeden sonra ne olur?</summary><p>Kendiliğinden ücretsiz sürüme geçer. Hiçbir şey silinmez: sohbetlerin ve belleğin kalır, bir Pro anahtarı eklediğin anda işler geri gelir.</p></details>
     <details><summary>Pro'yu iki bilgisayarda kullanabilir miyim?</summary><p>Evet. Bir anahtar 2 bilgisayarda çalışır. Üçüncü bir bilgisayarda kullanmak için ikisinden birinde Ayarlar, Lisans bölümünde “Bu bilgisayardan kaldır”ı seç, sonra yeni bilgisayarda ekle.</p></details>

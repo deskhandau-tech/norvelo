@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">無料ダウンロード</a><p class="note" style="color:inherit;opacity:.75">アカウントもカードも不要です。</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>年額</small></div><div class="amt alt">または US$69 <small>買い切り</small></div>
       <ul><li>無料版のすべて</li><li>作業: ファイルの変更、コードの実行、あなたに代わってウェブサイトを閲覧</li><li>画像、PDF、音声の作成</li><li>ヘルパー、目標、予約タスク、プロジェクト</li><li>メールと保存済みのウェブサイト</li><li>1 つのキーで 2 台の PC に対応。「この PC から削除」で移せます</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>Norvelo はクラウドではなく自分の PC で動くため、速度と品質は自分のハードウェアによって変わることを理解しました。</span></label><a href="#pc">必要な PC の性能</a><p class="hwneed" id="hwneed" role="alert" hidden>先にこのボックスにチェックを入れてから、年額か買い切りを選んでください。</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">年額で購入、US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">買い切りで購入、US$69</a></div>
       <p class="note">安全なお支払い。税金や領収書の処理もお任せください。キーは注文確認に記載されています。「設定」の「ライセンス」に貼り付けてください。</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>必要な PC の性能</h2>
+    <p class="pcsub">Norvelo の働きは、お使いの PC の性能に応じて変わります。クラウドではなくあなたのパソコンで動くため、回答の速さや、こなせる作業の大きさはグラフィックカードとメモリで決まります。</p>
+    <h3 class="lvh">各レベルに最低限必要なハードウェア</h3>
+    <table class="lv"><thead><tr><th scope="col">レベル</th><th scope="col">グラフィックカード</th><th scope="col">メモリ (RAM)</th><th scope="col">AI モデル</th></tr></thead><tbody>
+      <tr><th scope="row">最適</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">推奨</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">最低</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">最低未満</th><td colspan="3">小さい、または古いカード、もしくはカードなし。動作は遅く、簡単なチャットのみ。</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">これは目安であり、保証ではありません。購入前に、あなたの PC で無料版を試してください。</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 または 11、64 ビット</td></tr>
-      <tr><th>グラフィックカード</th><td>NVIDIA、AMD、Intel のどれでも、4 GB 以上、またはなしでも動きます。おすすめ: 最大級のモデルには 12 GB 以上の NVIDIA。</td></tr>
-      <tr><th>メモリ (RAM)</th><td>16 GB で快適。最大級のモデルには 32 GB</td></tr>
+      <tr><th>グラフィックカード</th><td>AMD と Intel のカードでも動きます。上のレベルは NVIDIA のカードの場合です。</td></tr>
       <tr><th>ディスクの空き容量</th><td>最初に約 10 GB の空き</td></tr>
       <tr><th>インターネット</th><td>初回のダウンロードに必要です。その後、チャットはオフラインで使えます。</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">迷ったら、購入前に無料版をインストールして、あなたの PC での動きを確かめてください。</p>
   </div>
   <div><h3 style="margin-bottom:12px">インストール時に Windows が警告を出したら</h3>
     <p style="color:var(--dim);margin-bottom:16px"><b>詳細情報</b>をクリックし、次に<b>実行</b>をクリックします。</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>よくある質問</h2>
   <div class="qs">
     <details><summary>話した内容が PC の外に出ることはありますか？</summary><p>チャット、記憶、ファイルは PC に残ります。Norvelo がオンラインになるのは、頼まれたこと (ウェブ検索やダウンロード) を行うとき、初回にモデルやツールを取得するとき、更新を確認するとき、Pro キーを確認するときだけです。</p></details>
+    <details><summary>Norvelo はどの PC でも同じように動きますか？</summary><p>いいえ。クラウドではなくあなたの PC で動くため、グラフィックカードの性能が高く、メモリが多いほど、回答は速くなり、大きな作業もこなせます。<a href="#pc">必要な PC の性能</a>を確認し、購入前にあなたの PC で無料版を試してください。</p></details>
     <details><summary>どの AI モデルを使っていますか？</summary><p>Qwen や Gemma などの無料のオープンなモデルを、llama.cpp で動かしています。初回起動時に PC に合うものを自動でダウンロードし、いつでも切り替えられます。</p></details>
     <details><summary>14 日間の試用が終わるとどうなりますか？</summary><p>自動で無料版に切り替わります。何も削除されません。チャットと記憶は残り、Pro キーを追加すればすぐに作業機能が戻ります。</p></details>
     <details><summary>Pro を 2 台の PC で使えますか？</summary><p>はい。1 つのキーで 2 台の PC に対応します。3 台目の PC で使うときは、どちらか 1 台の「設定」の「ライセンス」で「この PC から削除」を選び、新しい PC で追加します。</p></details>

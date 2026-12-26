@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>Een brein in zijn oorspronkelijke vorm is veel te groot voor een grafische kaart thuis. Een <b>gekwantiseerd</b> brein is hetzelfde model waarvan de getallen compacter zijn opgeslagen, een beetje zoals een foto opslaan als JPEG. Het bestand krimpt tot ongeveer een derde, en de antwoorden blijven heel dicht bij het origineel.</p>
 <ul><li>Op downloadpagina's zie je labels zoals <b>Q4</b>, <b>Q5</b> of <b>Q8</b>. Het getal geeft aan hoeveel bits elke waarde behoudt: lager is kleiner en sneller, hoger ligt dichter bij het origineel.</li><li><b>Q4 is de gulden middenweg</b> voor de meeste pc's, en dat is wat Norvelo voor je kiest.</li><li>Heeft je kaart geheugen over, dan geeft een Q5- of Q6-bestand van hetzelfde brein iets betere antwoorden. Past het brein niet, dan is een Q3-bestand of een kleiner brein de oplossing.</li><li>Een groter brein op Q4 wint bijna altijd van een kleiner brein op Q8.</li></ul>
 <h2 id="choose">Welke moet ik gebruiken?</h2>
+<p>Norvelo werkt op het niveau van je pc. Het draait op je eigen computer, niet in de cloud, dus je grafische kaart en geheugen bepalen hoe snel het antwoordt en hoe grote taken het aankan.</p>
+<h3>Minimale hardware voor elk niveau</h3>
+<table class="lv"><thead><tr><th scope="col">Niveau</th><th scope="col">Grafische kaart</th><th scope="col">Geheugen (RAM)</th><th scope="col">AI-model</th></tr></thead><tbody>
+  <tr><th scope="row">Beste</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Aanbevolen</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Minimum</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">Onder het minimum</th><td colspan="3">Kleinere, oudere of geen kaart. Werkt traag, alleen eenvoudig chatten.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Dit zijn richtlijnen, geen beloften. Probeer de gratis versie op je pc voordat je koopt.</p>
 <table class="pick"><tbody>
-<tr><th>Geen grafische kaart, of minder dan 4 GB</th><td>Ingebouwd brein, een kleine. Het werkt, maar antwoorden duren langer.</td></tr>
-<tr><th>Grafische kaart van 4 tot 8 GB, 16 GB RAM</th><td>Ingebouwd brein. Norvelo kiest een middelgroot brein dat past.</td></tr>
-<tr><th>NVIDIA met 12 GB of meer, 32 GB RAM</th><td>Ingebouwd brein met een groter model. Strata is hier optioneel.</td></tr>
+<tr><th>Grafische kaart</th><td>Kaarten van AMD en Intel werken ook. De niveaus hierboven gelden voor NVIDIA-kaarten.</td></tr>
 <tr><th>Heel grote modellen</th><td>Daarvoor heb je een krachtige NVIDIA-kaart en veel RAM nodig. Strata kan helpen, maar controleer eerst je geheugen (zie hieronder).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">Dit zijn richtlijnen, geen beloften. Probeer eerst de gratis versie en houd het paneel ‘Deze pc’ in de gaten.</p>
 
 <h2 id="slow">Als Norvelo traag is, of je pc vastloopt</h2>
 <p>Open het paneel <b>Deze pc</b> in Norvelo. Het toont je CPU, RAM en grafisch geheugen.</p>

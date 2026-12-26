@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>원래 형태의 두뇌는 가정용 그래픽 카드에는 너무 커요. <b>양자화된</b> 두뇌는 같은 모델의 숫자를 더 작게 저장한 것으로, 사진을 JPEG로 저장하는 것과 조금 비슷해요. 파일은 약 3분의 1로 줄고, 답변은 원본과 아주 비슷하게 유지돼요.</p>
 <ul><li>다운로드 페이지에서 <b>Q4</b>, <b>Q5</b>, <b>Q8</b> 같은 표시를 보게 돼요. 숫자는 각 값이 몇 비트를 유지하는지를 뜻해요. 낮을수록 작고 빠르며, 높을수록 원본에 가까워요.</li><li>대부분의 PC에는 <b>Q4가 가장 적당</b>하고, Norvelo도 이것을 골라 줘요.</li><li>그래픽 카드 메모리에 여유가 있다면 같은 두뇌의 Q5나 Q6 파일이 조금 더 좋은 답변을 줘요. 두뇌가 들어가지 않으면 Q3 파일이나 더 작은 두뇌를 쓰면 돼요.</li><li>Q4의 큰 두뇌가 Q8의 작은 두뇌보다 거의 항상 나아요.</li></ul>
 <h2 id="choose">어떤 것을 써야 하나요?</h2>
+<p>Norvelo는 내 PC의 수준에 맞춰 작동해요. 클라우드가 아니라 내 컴퓨터에서 실행되기 때문에, 그래픽 카드와 메모리에 따라 답변 속도와 맡을 수 있는 작업의 크기가 정해져요.</p>
+<h3>수준별 최소 하드웨어</h3>
+<table class="lv"><thead><tr><th scope="col">수준</th><th scope="col">그래픽 카드</th><th scope="col">메모리(RAM)</th><th scope="col">AI 모델</th></tr></thead><tbody>
+  <tr><th scope="row">최적</th><td>NVIDIA 12GB</td><td>32GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">권장</th><td>NVIDIA 8GB</td><td>32GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">최소</th><td>NVIDIA 8GB</td><td>16GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">최소 미만</th><td colspan="3">더 작거나 오래된 카드, 또는 카드 없음. 느리게 실행되며 간단한 채팅만 가능해요.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">이것은 참고용 안내이며 보장이 아니에요. 구매하기 전에 내 PC에서 무료 버전을 써 보세요.</p>
 <table class="pick"><tbody>
-<tr><th>그래픽 카드 없음, 또는 4GB 미만</th><td>기본 두뇌, 작은 것. 작동은 하지만 답변이 더 오래 걸려요.</td></tr>
-<tr><th>그래픽 카드 4~8GB, RAM 16GB</th><td>기본 두뇌. Norvelo가 맞는 중간 크기를 골라 줘요.</td></tr>
-<tr><th>NVIDIA 12GB 이상, RAM 32GB</th><td>더 큰 모델의 기본 두뇌. 여기서 Strata는 선택 사항이에요.</td></tr>
+<tr><th>그래픽 카드</th><td>AMD와 Intel 카드도 작동해요. 위의 수준은 NVIDIA 카드 기준이에요.</td></tr>
 <tr><th>아주 큰 모델</th><td>성능 좋은 NVIDIA 카드와 넉넉한 RAM이 필요해요. Strata가 도움이 될 수 있지만, 먼저 메모리를 확인하세요(아래 참고).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">이것은 참고용 안내이며 보장이 아니에요. 먼저 무료 버전을 써 보고 ‘이 PC’ 패널을 살펴보세요.</p>
 
 <h2 id="slow">Norvelo가 느리거나 PC가 멈출 때</h2>
 <p>Norvelo에서 <b>이 PC</b> 패널을 여세요. CPU, RAM, 그래픽 메모리를 보여 줘요.</p>

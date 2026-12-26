@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>अपने मूल रूप में दिमाग घर के ग्राफ़िक्स कार्ड के लिए बहुत बड़ा होता है। <b>क्वांटाइज़्ड</b> दिमाग वही मॉडल है, जिसकी संख्याएँ कम जगह में रखी गई हैं, कुछ वैसे ही जैसे फ़ोटो को JPEG में सेव करना। फ़ाइल सिकुड़कर लगभग एक तिहाई रह जाती है, और जवाब मूल के बहुत करीब रहते हैं।</p>
 <ul><li>डाउनलोड पेजों पर आपको <b>Q4</b>, <b>Q5</b> या <b>Q8</b> जैसे लेबल दिखेंगे। यह संख्या बताती है कि हर मान कितने बिट रखता है: कम मतलब छोटा और तेज़, ज़्यादा मतलब मूल के ज़्यादा करीब।</li><li>ज़्यादातर PC के लिए <b>Q4 सबसे सही संतुलन है</b>, और Norvelo आपके लिए यही चुनता है।</li><li>अगर आपके कार्ड में मेमोरी बची है, तो उसी दिमाग की Q5 या Q6 फ़ाइल थोड़े बेहतर जवाब देती है। अगर दिमाग फ़िट नहीं होता, तो Q3 फ़ाइल या छोटा दिमाग इसका हल है।</li><li>Q4 वाला बड़ा दिमाग लगभग हमेशा Q8 वाले छोटे दिमाग से बेहतर होता है।</li></ul>
 <h2 id="choose">मुझे कौन सा इस्तेमाल करना चाहिए?</h2>
+<p>Norvelo आपके PC के स्तर के हिसाब से काम करता है। यह क्लाउड में नहीं, आपके अपने कंप्यूटर पर चलता है, इसलिए आपका ग्राफ़िक्स कार्ड और मेमोरी तय करते हैं कि यह कितनी तेज़ी से जवाब देगा और कितना बड़ा काम संभाल पाएगा।</p>
+<h3>हर स्तर के लिए न्यूनतम हार्डवेयर</h3>
+<table class="lv"><thead><tr><th scope="col">स्तर</th><th scope="col">ग्राफ़िक्स कार्ड</th><th scope="col">मेमोरी (RAM)</th><th scope="col">AI मॉडल</th></tr></thead><tbody>
+  <tr><th scope="row">सबसे अच्छा</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">अनुशंसित</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">न्यूनतम</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">न्यूनतम से कम</th><td colspan="3">छोटा या पुराना कार्ड, या कोई कार्ड नहीं। धीमा चलता है, सिर्फ़ साधारण चैट।</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">ये सुझाव हैं, वादे नहीं। खरीदने से पहले अपने PC पर मुफ़्त संस्करण आज़माइए।</p>
 <table class="pick"><tbody>
-<tr><th>ग्राफ़िक्स कार्ड नहीं, या 4 GB से कम</th><td>पहले से मौजूद दिमाग, छोटा वाला। चलता है, लेकिन जवाबों में ज़्यादा समय लगता है।</td></tr>
-<tr><th>ग्राफ़िक्स कार्ड 4 से 8 GB, 16 GB RAM</th><td>पहले से मौजूद दिमाग। Norvelo ठीक बैठने वाला मध्यम आकार का चुनता है।</td></tr>
-<tr><th>NVIDIA 12 GB या ज़्यादा, 32 GB RAM</th><td>बड़े मॉडल वाला पहले से मौजूद दिमाग। यहाँ Strata वैकल्पिक है।</td></tr>
+<tr><th>ग्राफ़िक्स कार्ड</th><td>AMD और Intel कार्ड भी चलते हैं। ऊपर दिए गए स्तर NVIDIA कार्ड के लिए हैं।</td></tr>
 <tr><th>बहुत बड़े मॉडल</th><td>ताकतवर NVIDIA कार्ड और भरपूर RAM चाहिए। Strata मदद कर सकता है, लेकिन पहले अपनी मेमोरी जाँचिए (नीचे देखिए)।</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">ये सुझाव हैं, वादे नहीं। पहले मुफ़्त संस्करण आज़माइए और “यह PC” पैनल पर नज़र रखिए।</p>
 
 <h2 id="slow">अगर Norvelo धीमा है, या आपका PC अटक जाता है</h2>
 <p>Norvelo में <b>यह PC</b> पैनल खोलिए। यह आपका CPU, RAM और ग्राफ़िक्स मेमोरी दिखाता है।</p>

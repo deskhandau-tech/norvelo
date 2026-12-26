@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>Un cerveau dans sa forme d'origine est bien trop gros pour une carte graphique familiale. Un cerveau <b>quantifié</b> est le même modèle, avec ses nombres stockés de façon plus compacte, un peu comme une photo enregistrée en JPEG. Le fichier est réduit à environ un tiers de sa taille, et les réponses restent très proches de l'original.</p>
 <ul><li>Vous verrez des mentions comme <b>Q4</b>, <b>Q5</b> ou <b>Q8</b> sur les pages de téléchargement. Le chiffre indique combien de bits chaque valeur conserve : plus bas, c'est plus petit et plus rapide ; plus haut, c'est plus proche de l'original.</li><li><b>Q4 est le bon compromis</b> pour la plupart des PC, et c'est ce que Norvelo choisit pour vous.</li><li>Si votre carte a de la mémoire en réserve, un fichier Q5 ou Q6 du même cerveau donne des réponses un peu meilleures. Si le cerveau ne rentre pas, la solution est un fichier Q3 ou un cerveau plus petit.</li><li>Un cerveau plus gros en Q4 bat presque toujours un cerveau plus petit en Q8.</li></ul>
 <h2 id="choose">Lequel utiliser ?</h2>
+<p>Norvelo travaille au niveau de votre PC. Il tourne sur votre propre ordinateur, pas dans le cloud : votre carte graphique et votre mémoire déterminent donc la vitesse de ses réponses et la taille des tâches qu'il peut accomplir.</p>
+<h3>Matériel minimum pour chaque niveau</h3>
+<table class="lv"><thead><tr><th scope="col">Niveau</th><th scope="col">Carte graphique</th><th scope="col">Mémoire (RAM)</th><th scope="col">Modèle d'IA</th></tr></thead><tbody>
+  <tr><th scope="row">Idéal</th><td>NVIDIA 12 Go</td><td>32 Go</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Recommandé</th><td>NVIDIA 8 Go</td><td>32 Go</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Minimum</th><td>NVIDIA 8 Go</td><td>16 Go</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">Sous le minimum</th><td colspan="3">Carte plus petite, plus ancienne ou absente. Fonctionne lentement, discussion simple uniquement.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Ce sont des repères, pas des promesses. Essayez la version gratuite sur votre PC avant d'acheter.</p>
 <table class="pick"><tbody>
-<tr><th>Pas de carte graphique, ou moins de 4 Go</th><td>Cerveau intégré, un petit. Cela fonctionne, mais les réponses prennent plus de temps.</td></tr>
-<tr><th>Carte graphique de 4 à 8 Go, 16 Go de RAM</th><td>Cerveau intégré. Norvelo en choisit un moyen, adapté.</td></tr>
-<tr><th>NVIDIA 12 Go ou plus, 32 Go de RAM</th><td>Cerveau intégré avec un modèle plus gros. Strata est facultatif ici.</td></tr>
+<tr><th>Carte graphique</th><td>Les cartes AMD et Intel fonctionnent aussi. Les niveaux ci-dessus concernent les cartes NVIDIA.</td></tr>
 <tr><th>Très gros modèles</th><td>Il faut une carte NVIDIA puissante et beaucoup de RAM. Strata peut aider, mais vérifiez d'abord votre mémoire (voir ci-dessous).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">Ce sont des repères, pas des promesses. Essayez d'abord la version gratuite et surveillez le panneau « Ce PC ».</p>
 
 <h2 id="slow">Si Norvelo est lent, ou si votre PC se fige</h2>
 <p>Ouvrez le panneau <b>Ce PC</b> dans Norvelo. Il affiche votre processeur, votre RAM et votre mémoire graphique.</p>

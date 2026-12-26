@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>الدماغ بصورته الأصلية أكبر بكثير من أن تتحمله بطاقة رسوميات منزلية. الدماغ <b>المكمَّم</b> هو النموذج نفسه مع تخزين أرقامه بشكل أكثر إيجازًا، مثل حفظ صورة بصيغة JPEG تقريبًا. يتقلص الملف إلى نحو ثلث الحجم، وتبقى الإجابات قريبة جدًا من الأصل.</p>
 <ul><li>سترى تسميات مثل <b>Q4</b> أو <b>Q5</b> أو <b>Q8</b> في صفحات التنزيل. الرقم يدل على عدد البتات التي تحتفظ بها كل قيمة: الأقل أصغر وأسرع، والأعلى أقرب إلى الأصل.</li><li><b>Q4 هو الخيار الأنسب</b> لمعظم الحواسيب، وهو ما يختاره Norvelo لك.</li><li>إذا كانت في بطاقتك ذاكرة فائضة، فملف Q5 أو Q6 من الدماغ نفسه يعطي إجابات أفضل قليلًا. وإذا لم يتسع الدماغ، فالحل ملف Q3 أو دماغ أصغر.</li><li>دماغ أكبر بمستوى Q4 يتفوق في الغالب على دماغ أصغر بمستوى Q8.</li></ul>
 <h2 id="choose">أيها أستخدم؟</h2>
+<p>يعمل Norvelo بمستوى حاسوبك. فهو يعمل على حاسوبك أنت، لا في السحابة، لذا تحدد بطاقة الرسوميات والذاكرة مدى سرعة إجاباته وحجم المهام التي يستطيع توليها.</p>
+<h3>الحد الأدنى من العتاد لكل مستوى</h3>
+<table class="lv"><thead><tr><th scope="col">المستوى</th><th scope="col">بطاقة الرسوميات</th><th scope="col">الذاكرة (RAM)</th><th scope="col">نموذج الذكاء الاصطناعي</th></tr></thead><tbody>
+  <tr><th scope="row">الأفضل</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">موصى به</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">الحد الأدنى</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">أقل من الحد الأدنى</th><td colspan="3">بطاقة أصغر أو أقدم أو بدون بطاقة. يعمل ببطء، وللمحادثة البسيطة فقط.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">هذه إرشادات لا وعود. جرّب النسخة المجانية على حاسوبك قبل أن تشتري.</p>
 <table class="pick"><tbody>
-<tr><th>بدون بطاقة رسوميات، أو أقل من 4 GB</th><td>الدماغ المضمّن، بحجم صغير. يعمل، لكن الإجابات تستغرق وقتًا أطول.</td></tr>
-<tr><th>بطاقة رسوميات من 4 إلى 8 GB، وذاكرة RAM بحجم 16 GB</th><td>الدماغ المضمّن. يختار Norvelo حجمًا متوسطًا مناسبًا.</td></tr>
-<tr><th>NVIDIA بـ 12 GB أو أكثر، وذاكرة RAM بحجم 32 GB</th><td>الدماغ المضمّن مع نموذج أكبر. Strata اختيارية هنا.</td></tr>
+<tr><th>بطاقة الرسوميات</th><td>بطاقات AMD وIntel تعمل أيضًا. المستويات أعلاه خاصة ببطاقات NVIDIA.</td></tr>
 <tr><th>نماذج كبيرة جدًا</th><td>تحتاج إلى بطاقة NVIDIA قوية وذاكرة RAM وافرة. قد تساعد Strata، لكن تحقق من ذاكرتك أولًا (انظر أدناه).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">هذه إرشادات لا وعود. جرّب النسخة المجانية أولًا وراقب لوحة «هذا الحاسوب».</p>
 
 <h2 id="slow">إذا كان Norvelo بطيئًا، أو تجمّد حاسوبك</h2>
 <p>افتح لوحة <b>هذا الحاسوب</b> في Norvelo. تعرض المعالج وذاكرة RAM وذاكرة الرسوميات.</p>

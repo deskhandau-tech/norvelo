@@ -64,6 +64,11 @@ p{margin:0}a{color:var(--cy)}
 .doc ul,.doc ol{padding-left:22px;margin:10px 0 0}
 .doc b{color:var(--ink)}
 .lead{font-size:19px!important;color:var(--ink)!important}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:15.5px}
 .pick th,.pick td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pick th{font-weight:600;color:var(--ink);width:30%}.pick td{color:var(--dim)}
@@ -126,13 +131,19 @@ p{margin:0}a{color:var(--cy)}
 <p>Un cervello nella sua forma originale è troppo grande per una scheda grafica di casa. Un cervello <b>quantizzato</b> è lo stesso modello con i numeri salvati in modo più compatto, un po' come salvare una foto in JPEG. Il file si riduce a circa un terzo, e le risposte restano molto vicine all'originale.</p>
 <ul><li>Nelle pagine di download vedrai sigle come <b>Q4</b>, <b>Q5</b> o <b>Q8</b>. Il numero indica quanti bit conserva ogni valore: più basso è più piccolo e veloce, più alto è più vicino all'originale.</li><li><b>Q4 è il giusto equilibrio</b> per la maggior parte dei PC, ed è quello che Norvelo sceglie per te.</li><li>Se alla tua scheda avanza memoria, un file Q5 o Q6 dello stesso cervello dà risposte leggermente migliori. Se il cervello non ci sta, la soluzione è un file Q3 o un cervello più piccolo.</li><li>Un cervello più grande in Q4 batte quasi sempre un cervello più piccolo in Q8.</li></ul>
 <h2 id="choose">Quale devo usare?</h2>
+<p>Norvelo lavora al livello del tuo PC. Gira sul tuo computer, non nel cloud, quindi la scheda grafica e la memoria decidono quanto velocemente risponde e quanto grandi sono i compiti che può svolgere.</p>
+<h3>Hardware minimo per ogni livello</h3>
+<table class="lv"><thead><tr><th scope="col">Livello</th><th scope="col">Scheda grafica</th><th scope="col">Memoria (RAM)</th><th scope="col">Modello di IA</th></tr></thead><tbody>
+  <tr><th scope="row">Ideale</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Consigliato</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+  <tr><th scope="row">Minimo</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+  <tr><th scope="row">Sotto il minimo</th><td colspan="3">Scheda più piccola, più vecchia o assente. Va lento, solo chat semplice.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Sono indicazioni, non promesse. Prova la versione gratuita sul tuo PC prima di comprare.</p>
 <table class="pick"><tbody>
-<tr><th>Nessuna scheda grafica, o meno di 4 GB</th><td>Cervello integrato, uno piccolo. Funziona, ma le risposte richiedono più tempo.</td></tr>
-<tr><th>Scheda grafica da 4 a 8 GB, 16 GB di RAM</th><td>Cervello integrato. Norvelo ne sceglie uno medio, adatto.</td></tr>
-<tr><th>NVIDIA da 12 GB o più, 32 GB di RAM</th><td>Cervello integrato con un modello più grande. Qui Strata è facoltativo.</td></tr>
+<tr><th>Scheda grafica</th><td>Anche le schede AMD e Intel funzionano. I livelli qui sopra valgono per le schede NVIDIA.</td></tr>
 <tr><th>Modelli molto grandi</th><td>Servono una scheda NVIDIA potente e molta RAM. Strata può aiutare, ma prima controlla la memoria (vedi sotto).</td></tr>
 </tbody></table>
-<p class="note" style="margin-top:12px">Sono indicazioni, non promesse. Prova prima la versione gratuita e tieni d'occhio il pannello «Questo PC».</p>
 
 <h2 id="slow">Se Norvelo è lento, o il PC si blocca</h2>
 <p>Apri il pannello <b>Questo PC</b> in Norvelo. Mostra CPU, RAM e memoria grafica.</p>

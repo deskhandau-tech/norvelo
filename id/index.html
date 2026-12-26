@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">Unduh gratis</a><p class="note" style="color:inherit;opacity:.75">Tanpa akun dan tanpa kartu.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>per tahun</small></div><div class="amt alt">atau US$69 <small>sekali bayar</small></div>
       <ul><li>Semua yang ada di versi Gratis</li><li>Tugas: mengubah file, menjalankan kode, menjelajah situs web untukmu</li><li>Membuat gambar, PDF, dan suara</li><li>Pembantu, target, tugas terjadwal, dan proyek</li><li>Email dan situs web tersimpanmu</li><li>Satu kunci berlaku di 2 PC, dan pindah lewat “Hapus dari PC ini”</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>Saya memahami bahwa Norvelo berjalan di PC saya sendiri, bukan di cloud, jadi kecepatan dan kualitasnya bergantung pada perangkat keras saya.</span></label><a href="#pc">Yang dibutuhkan PC-mu</a><p class="hwneed" id="hwneed" role="alert" hidden>Centang kotak ini dulu, lalu pilih tahunan atau sekali bayar.</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">Beli tahunan, US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">Beli sekali bayar, US$69</a></div>
       <p class="note">Pembayaran aman, pajak dan tanda terima diurus untukmu. Kuncimu ada di konfirmasi pesanan; tempelkan di Pengaturan, Lisensi.</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>Yang dibutuhkan PC-mu</h2>
+    <p class="pcsub">Norvelo bekerja sesuai kemampuan PC-mu. Ia berjalan di komputermu sendiri, bukan di cloud, jadi kartu grafis dan memorimu menentukan seberapa cepat ia menjawab dan seberapa besar tugas yang bisa dikerjakannya.</p>
+    <h3 class="lvh">Perangkat keras minimum untuk setiap tingkat</h3>
+    <table class="lv"><thead><tr><th scope="col">Tingkat</th><th scope="col">Kartu grafis</th><th scope="col">Memori (RAM)</th><th scope="col">Model AI</th></tr></thead><tbody>
+      <tr><th scope="row">Terbaik</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">Disarankan</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">Minimum</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">Di bawah minimum</th><td colspan="3">Kartu yang lebih kecil, lebih lama, atau tanpa kartu. Berjalan lambat, hanya untuk chat sederhana.</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">Ini panduan, bukan janji. Coba versi Gratis di PC-mu sebelum membeli.</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 atau 11, 64-bit</td></tr>
-      <tr><th>Kartu grafis</th><td>Apa saja: NVIDIA, AMD, atau Intel, mulai 4 GB, atau tanpa kartu grafis. Terbaik: NVIDIA dengan 12 GB atau lebih untuk model terbesar.</td></tr>
-      <tr><th>Memori (RAM)</th><td>16 GB sudah lancar; 32 GB untuk model terbesar</td></tr>
+      <tr><th>Kartu grafis</th><td>Kartu AMD dan Intel juga bisa. Tingkat di atas berlaku untuk kartu NVIDIA.</td></tr>
       <tr><th>Ruang disk</th><td>Sekitar 10 GB kosong untuk memulai</td></tr>
       <tr><th>Internet</th><td>Untuk unduhan pertama. Setelah itu, chat berjalan offline.</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">Belum yakin? Pasang versi Gratis dan lihat jalannya di PC-mu sebelum membeli.</p>
   </div>
   <div><h3 style="margin-bottom:12px">Jika Windows memperingatkanmu saat memasang</h3>
     <p style="color:var(--dim);margin-bottom:16px">Klik <b>Info selengkapnya</b>, lalu <b>Tetap jalankan</b>.</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>Pertanyaan</h2>
   <div class="qs">
     <details><summary>Apakah ada ucapanku yang keluar dari PC-ku?</summary><p>Chat, memori, dan file-mu tetap di PC-mu. Norvelo hanya online untuk melakukan yang kamu minta (pencarian web, unduhan), untuk mengambil model dan alat pertama kali, untuk mengecek pembaruan, dan untuk mengecek kunci Pro-mu.</p></details>
+    <details><summary>Apakah Norvelo berjalan sama di setiap PC?</summary><p>Tidak. Ia berjalan di PC-mu sendiri, bukan di cloud, jadi kartu grafis yang lebih kuat dan memori yang lebih besar berarti jawaban lebih cepat dan tugas lebih besar. Lihat <a href="#pc">Yang dibutuhkan PC-mu</a>, dan coba versi Gratis di PC-mu sebelum membeli.</p></details>
     <details><summary>Model AI apa yang dipakainya?</summary><p>Model terbuka dan gratis seperti Qwen dan Gemma, dijalankan dengan llama.cpp. Saat pertama dijalankan, ia sendiri mengunduh model yang pas dengan PC-mu, dan kamu bisa menggantinya kapan saja.</p></details>
     <details><summary>Apa yang terjadi setelah uji coba 14 hari?</summary><p>Ia pindah ke versi Gratis dengan sendirinya. Tidak ada yang dihapus: chat dan memorimu tetap ada, dan fitur tugas kembali begitu kamu menambahkan kunci Pro.</p></details>
     <details><summary>Bisakah aku memakai Pro di dua PC?</summary><p>Ya. Satu kunci berlaku di 2 PC. Untuk memakainya di PC ketiga, pilih “Hapus dari PC ini” di Pengaturan, Lisensi, pada salah satunya, lalu tambahkan di PC yang baru.</p></details>

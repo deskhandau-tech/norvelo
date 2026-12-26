@@ -241,6 +241,13 @@ p{margin:0}a{color:var(--cy)}
 .tier .btn{justify-self:start}
 .tier.pro .b1{background:#fff;color:#0c1222}.tier.pro .b2{color:inherit;border-color:#4a5877}.tier.pro .note{color:#a9b6cb}
 .tier .was{font-size:14px;opacity:.75}
+.hwbox{border:1px solid #4a5877;border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.hwbox label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.hwbox input{width:22px;height:22px;margin:1px 0 0;accent-color:#9b86ff;cursor:pointer}
+.hwbox input:focus-visible,.hwbox a:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+.hwbox a{color:#c9beff;justify-self:start;margin-inline-start:34px}
+.hwbox .hwneed{margin-inline-start:34px;font-weight:600;color:#ffcb55}
+.hwbox.ask{border-color:#ffcb55}
 @media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="pricing"><div class="wrap">
@@ -252,13 +259,36 @@ p{margin:0}a{color:var(--cy)}
       <a class="btn b1" data-link="download" href="#pricing">تنزيل مجاني</a><p class="note" style="color:inherit;opacity:.75">بلا حساب وبلا بطاقة.</p></div>
     <div class="tier pro"><h3>Pro</h3><div class="amt">US$29 <small>سنويًا</small></div><div class="amt alt">أو US$69 <small>مرة واحدة</small></div>
       <ul><li>كل ما في النسخة المجانية</li><li>المهام: تعديل الملفات، تشغيل الأكواد، تصفح المواقع نيابة عنك</li><li>صنع الصور وملفات PDF والأصوات</li><li>المساعدون، الأهداف، المهام المجدولة والمشاريع</li><li>البريد ومواقعك المحفوظة</li><li>مفتاح واحد يعمل على حاسوبين، وتنقله عبر «إزالة من هذا الحاسوب»</li></ul>
+      <div class="hwbox" id="hwbox"><label><input type="checkbox" id="hwok" autocomplete="off" aria-describedby="hwneed"><span>أفهم أن Norvelo يعمل على حاسوبي أنا، لا في السحابة، لذا تعتمد سرعته وجودته على عتاد حاسوبي.</span></label><a href="#pc">ما الذي يحتاجه حاسوبك</a><p class="hwneed" id="hwneed" role="alert" hidden>يُرجى تحديد هذا المربع أولًا، ثم اختيار الشراء السنوي أو لمرة واحدة.</p></div>
       <div class="cta" style="margin-top:0"><a class="btn b1" data-link="buy" data-cycle="annual" href="#pricing">شراء سنوي، US$29</a><a class="btn b2" data-link="buy" data-cycle="lifetime" href="#pricing">شراء لمرة واحدة، US$69</a></div>
       <p class="note">دفع آمن، مع تولّي أمر الضريبة والإيصالات عنك. مفتاحك موجود في تأكيد الطلب؛ الصقه في الإعدادات، الترخيص.</p></div>
   </div>
 </div></section>
+<script>
+// No Buy button opens checkout until the box in the Pro card is ticked. This listens on the window, ahead of
+// anything on the buttons themselves, so it holds whatever checkout they open.
+(() => {
+  const box = document.getElementById('hwbox'), ok = document.getElementById('hwok'), need = document.getElementById('hwneed');
+  const stop = (e) => {
+    if (ok.checked || (e.type === 'auxclick' && e.button !== 1)) return;   // auxclick: the middle button opens a new tab
+    if (!e.target.closest || !e.target.closest('a[data-link="buy"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need.hidden = false; box.classList.add('ask'); ok.focus({ preventScroll: true });
+    const r = box.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('click', stop, true); addEventListener('auxclick', stop, true);
+  ok.addEventListener('change', () => { if (ok.checked) { need.hidden = true; box.classList.remove('ask'); } });
+})();
+</script>
 
 <style>
 .pc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.pcsub{color:var(--dim);margin-top:14px}.lvh{margin-top:26px}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.lv th,.lv td{text-align:start;padding:12px 0;padding-inline-end:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-weight:600;color:var(--ink)}.lv thead th{font-size:13.5px;font-weight:500;color:var(--dim)}
+@media(max-width:560px){.lv{font-size:14.5px}.lv tr{display:grid;grid-template-columns:1.2fr .8fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+.lv th,.lv td{border:0;padding:2px 0;padding-inline-end:8px;overflow-wrap:anywhere}.lv th[scope=row],.lv td[colspan]{grid-column:1/-1}.lv thead th:first-child{display:none}}
 .req{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
 .req th,.req td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req th{font-weight:600;width:34%}
@@ -274,14 +304,21 @@ p{margin:0}a{color:var(--cy)}
 </style>
 <section class="band" id="pc"><div class="wrap pc">
   <div><h2>ما الذي يحتاجه حاسوبك</h2>
+    <p class="pcsub">يعمل Norvelo بمستوى حاسوبك. فهو يعمل على حاسوبك أنت، لا في السحابة، لذا تحدد بطاقة الرسوميات والذاكرة مدى سرعة إجاباته وحجم المهام التي يستطيع توليها.</p>
+    <h3 class="lvh">الحد الأدنى من العتاد لكل مستوى</h3>
+    <table class="lv"><thead><tr><th scope="col">المستوى</th><th scope="col">بطاقة الرسوميات</th><th scope="col">الذاكرة (RAM)</th><th scope="col">نموذج الذكاء الاصطناعي</th></tr></thead><tbody>
+      <tr><th scope="row">الأفضل</th><td>NVIDIA 12 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">موصى به</th><td>NVIDIA 8 GB</td><td>32 GB</td><td>Qwen 4 35B</td></tr>
+      <tr><th scope="row">الحد الأدنى</th><td>NVIDIA 8 GB</td><td>16 GB</td><td>Qwen 3.5 9B</td></tr>
+      <tr><th scope="row">أقل من الحد الأدنى</th><td colspan="3">بطاقة أصغر أو أقدم أو بدون بطاقة. يعمل ببطء، وللمحادثة البسيطة فقط.</td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:14px">هذه إرشادات لا وعود. جرّب النسخة المجانية على حاسوبك قبل أن تشتري.</p>
     <table class="req"><tbody>
       <tr><th>Windows</th><td>Windows 10 أو 11، 64 بت</td></tr>
-      <tr><th>بطاقة الرسوميات</th><td>أي بطاقة: NVIDIA أو AMD أو Intel، من 4 GB، أو حتى بدون بطاقة. الأفضل: NVIDIA بـ 12 GB أو أكثر لأكبر النماذج.</td></tr>
-      <tr><th>الذاكرة (RAM)</th><td>16 GB تعمل جيدًا؛ 32 GB لأكبر النماذج</td></tr>
+      <tr><th>بطاقة الرسوميات</th><td>بطاقات AMD وIntel تعمل أيضًا. المستويات أعلاه خاصة ببطاقات NVIDIA.</td></tr>
       <tr><th>مساحة القرص</th><td>نحو 10 GB فارغة للبدء</td></tr>
       <tr><th>الإنترنت</th><td>للتنزيلات الأولى. بعدها تعمل المحادثة بلا اتصال.</td></tr>
     </tbody></table>
-    <p class="note" style="margin-top:14px">لست متأكدًا؟ ثبّت النسخة المجانية وشاهد كيف تعمل على حاسوبك قبل أن تشتري.</p>
   </div>
   <div><h3 style="margin-bottom:12px">إذا حذّرك Windows أثناء التثبيت</h3>
     <p style="color:var(--dim);margin-bottom:16px">انقر <b>مزيد من المعلومات</b>، ثم <b>التشغيل على أي حال</b>.</p>
@@ -316,6 +353,7 @@ p{margin:0}a{color:var(--cy)}
   <h2>أسئلة</h2>
   <div class="qs">
     <details><summary>هل يخرج شيء مما أقوله من حاسوبي؟</summary><p>محادثاتك وذاكرتك وملفاتك تبقى على حاسوبك. لا يتصل Norvelo بالإنترنت إلا لينفّذ ما تطلبه (بحث في الإنترنت، تنزيل)، ولجلب النماذج والأدوات أول مرة، وللتحقق من التحديثات، وللتحقق من مفتاح Pro.</p></details>
+    <details><summary>هل يعمل Norvelo بالطريقة نفسها على كل حاسوب؟</summary><p>لا. فهو يعمل على حاسوبك أنت، لا في السحابة، لذا فإن بطاقة رسوميات أقوى وذاكرة أكبر تعنيان إجابات أسرع ومهام أكبر. راجع <a href="#pc">ما الذي يحتاجه حاسوبك</a>، وجرّب النسخة المجانية على حاسوبك قبل أن تشتري.</p></details>
     <details><summary>أي نموذج ذكاء اصطناعي يستخدم؟</summary><p>نماذج مجانية ومفتوحة مثل Qwen و Gemma، تُشغَّل عبر llama.cpp. عند أول تشغيل ينزّل بنفسه نموذجًا يناسب حاسوبك، ويمكنك التبديل في أي وقت.</p></details>
     <details><summary>ماذا يحدث بعد انتهاء تجربة الـ 14 يومًا؟</summary><p>ينتقل إلى النسخة المجانية من تلقاء نفسه. لا يُحذف شيء: محادثاتك وذاكرتك تبقى، والمهام تعود فور إضافة مفتاح Pro.</p></details>
     <details><summary>هل أستطيع استخدام Pro على حاسوبين؟</summary><p>نعم. مفتاح واحد يعمل على حاسوبين. لاستخدامه على حاسوب ثالث، اختر «إزالة من هذا الحاسوب» في الإعدادات، الترخيص، على أحدهما، ثم أضفه على الحاسوب الجديد.</p></details>
