@@ -91,7 +91,7 @@ main .watch{background:none;padding-top:0}
 /* screenshots in one row you can push along */
 .real{padding-inline:0!important;overflow:hidden}
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1180px,100% - 2*max(5vw,16px))}
-.arrows{display:flex;gap:10px}.arrows[hidden]{display:none}
+.arrows{display:flex;gap:10px;flex:none}.arrows button{flex:none}.arrows[hidden]{display:none}
 .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .arrows button:hover{border-color:var(--ink)}.arrows button:focus-visible{outline:3px solid var(--cyb);outline-offset:3px}
 .arrows svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir=rtl] .arrows svg{transform:scaleX(-1)}
