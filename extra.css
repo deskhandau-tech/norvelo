@@ -118,6 +118,15 @@ html:lang(ja) :is(h1,h2,h3,p,li){word-break:auto-phrase}
 .viewer>button{justify-self:end}.viewer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .viewer button:focus-visible{outline:3px solid #3be8ff;outline-offset:2px}
 [dir=rtl] .viewer>div svg{transform:scaleX(-1)}
+/* a phone on its side: the picture takes the full height, and the buttons sit in the space beside it */
+@media(orientation:landscape) and (max-height:560px){
+  .viewer[open]{display:block;padding:0}
+  .viewer>div{display:contents}
+  .viewer button{position:absolute;z-index:1;width:44px;height:44px}
+  .viewer>button{top:8px;inset-inline-end:8px}
+  .viewer [data-k=prev],.viewer [data-k=next]{top:calc(50% - 22px)}.viewer [data-k=prev]{inset-inline-start:8px}.viewer [data-k=next]{inset-inline-end:8px}
+  .viewer p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 .nextup{max-width:min(480px,92vw);border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--bg);color:var(--ink)}
 .nextup::backdrop{background:rgba(7,11,20,.6)}
 .nextup h2{font-size:24px}.nextup ol{margin:18px 0 22px;padding-inline-start:22px;display:grid;gap:12px;color:var(--dim)}.nextup b{color:var(--ink)}.nextup .cta{display:flex;flex-wrap:wrap;gap:12px}
