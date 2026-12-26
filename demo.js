@@ -24,9 +24,9 @@
   for (const b of document.querySelectorAll('.voices button')) b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') === 'true'; if (audio) audio.stopVoice();
     if (on) return;
-    const a = audio = new Audio('/audio/' + b.dataset.v + '.m4a'); const say = (p, t) => { b.setAttribute('aria-pressed', String(p)); b.querySelector('small').textContent = T(t); };
-    a.stopVoice = () => { a.pause(); if (audio === a) { audio = null; say(false, 'Play'); } };
+    const a = audio = new Audio('/audio/' + b.dataset.v + '.m4a'); const say = (p, t) => { b.setAttribute('aria-pressed', String(p)); b.querySelector('small').textContent = t; };
+    a.stopVoice = () => { a.pause(); if (audio === a) { audio = null; say(false, T('Play')); } };
     for (const ev of ['ended', 'pause', 'error']) a.addEventListener(ev, a.stopVoice);
-    say(true, 'Stop'); if (window.nvOnlyOne) nvOnlyOne(a); a.play().catch(a.stopVoice);
+    say(true, T('Stop')); if (window.nvOnlyOne) nvOnlyOne(a); a.play().catch(a.stopVoice);
   });
 })();
