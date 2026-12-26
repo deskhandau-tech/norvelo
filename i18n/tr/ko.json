@@ -121,7 +121,6 @@
  "Graphics card": "그래픽 카드",
  "Memory (RAM)": "메모리(RAM)",
  "Disk space": "디스크 공간",
- "About 10 GB free to start": "시작할 때 약 10GB의 여유 공간",
  "Internet": "인터넷",
  "For the first downloads. After that, chatting works offline.": "첫 다운로드에 필요해요. 그 뒤로는 오프라인에서도 채팅할 수 있어요.",
  "If Windows warns you when installing": "설치할 때 Windows가 경고를 띄운다면",
@@ -616,5 +615,7 @@
  "NVIDIA 8 GB": "NVIDIA 8GB",
  "32 GB": "32GB",
  "16 GB": "16GB",
- "Last updated 27 December 2026.": "최종 업데이트: 2026년 12월 27일"
+ "Last updated 27 December 2026.": "최종 업데이트: 2026년 12월 27일",
+ "About 10 GB free to start, or about 45 GB for Qwen 4 35B": "시작할 때 약 10GB, Qwen 4 35B에는 약 45GB의 여유 공간",
+ "<1>Norvelo on GitHub</1>: past installers, update notes and the files behind this website. You don't need it to download or use Norvelo.": "<1>GitHub의 Norvelo</1>: 이전 설치 파일, 업데이트 내용, 이 웹사이트의 파일이 있어요. Norvelo를 다운로드하거나 사용하는 데는 필요하지 않아요."
 }

@@ -121,7 +121,6 @@
  "Graphics card": "グラフィックカード",
  "Memory (RAM)": "メモリ (RAM)",
  "Disk space": "ディスクの空き容量",
- "About 10 GB free to start": "最初に約 10 GB の空き",
  "Internet": "インターネット",
  "For the first downloads. After that, chatting works offline.": "初回のダウンロードに必要です。その後、チャットはオフラインで使えます。",
  "If Windows warns you when installing": "インストール時に Windows が警告を出したら",
@@ -616,5 +615,7 @@
  "NVIDIA 8 GB": "NVIDIA 8 GB",
  "32 GB": "32 GB",
  "16 GB": "16 GB",
- "Last updated 27 December 2026.": "最終更新日：2026年12月27日"
+ "Last updated 27 December 2026.": "最終更新日：2026年12月27日",
+ "About 10 GB free to start, or about 45 GB for Qwen 4 35B": "最初に約 10 GB の空き。Qwen 4 35B には約 45 GB",
+ "<1>Norvelo on GitHub</1>: past installers, update notes and the files behind this website. You don't need it to download or use Norvelo.": "<1>GitHub の Norvelo</1>: 過去のインストーラー、更新内容、このウェブサイトのファイルがあります。Norvelo のダウンロードや利用には必要ありません。"
 }

@@ -10,6 +10,7 @@ footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);font-size:14.
 footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
 footer h3{font:600 14px Inter,sans-serif;color:var(--ink);margin-bottom:10px;letter-spacing:0}
 footer a{color:var(--dim);text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--ink)}
+footer .ghub{max-width:1180px;margin:28px auto 0;font-size:13px}footer .ghub a{display:inline;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
 
 .brand .tm{font-size:.5em;font-weight:600;opacity:.8;margin-left:-9px;align-self:flex-start;margin-top:2px}

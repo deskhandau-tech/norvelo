@@ -56,7 +56,7 @@ window.NVLANG = document.documentElement.lang || 'en';
 // Shared by every page: the buttons' links, the contact address, the review form, public reviews and the admin page.
 (() => {
   const C = window.NORVELO || {}; const api = String(C.api || '').replace(/\/+$/, '');
-  const LINKS = { download: 'https://github.com/' + C.repo + '/releases/latest', buy: C.buy, repo: 'https://github.com/' + C.repo + '/releases' };
+  const LINKS = { download: /\.exe$/.test(C.setup || '') ? C.setup : '', buy: C.buy, repo: 'https://github.com/' + C.repo + '/releases' };
   // A Buy button with data-cycle opens checkout on that choice: annual (yearly) or lifetime (one-time).
   for (const a of document.querySelectorAll('a[data-link]')) { const u = LINKS[a.dataset.link]; if (/^https:\/\//.test(u || '')) { a.href = u + (a.dataset.link === 'buy' && a.dataset.cycle ? '?billing_cycle=' + a.dataset.cycle : ''); a.rel = 'noopener'; } }
   // While checkout is not open, a Buy button says so instead of going to a checkout that cannot take payment.
@@ -68,12 +68,13 @@ window.NVLANG = document.documentElement.lang || 'en';
     };
     for (const a of document.querySelectorAll('a[data-link="buy"]')) { a.href = '#'; a.removeAttribute('target'); a.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); say(a); }, true); }
   }
-  // The Download buttons start the Setup download straight away. If GitHub does not answer, they keep opening the release page.
+  // The Download buttons fetch the installer itself, so nobody leaves this site. This moves them to the newest version;
+  // if the lookup fails they keep the one in config.js.
   if (C.repo) fetch('https://api.github.com/repos/' + C.repo + '/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
     const f = rel && (rel.assets || []).find((x) => /^Norvelo-Setup-[\w.]+\.exe$/.test(x.name)); const u = f && f.browser_download_url;
     if (!/^https:\/\/github\.com\//.test(u || '')) return;
     for (const a of document.querySelectorAll('a[data-link="download"]')) { a.href = u; a.removeAttribute('target'); }
-  }).catch(() => { /* the release page link stays */ });
+  }).catch(() => { /* the installer from config.js stays */ });
   // In the page text the link shows the address itself. On translated pages the wording stays and the address follows it.
   for (const a of document.querySelectorAll('a[data-mail]')) { a.href = 'mailto:' + C.email; if (!a.closest('main')) continue; if (window.NVT) a.textContent = a.textContent.trim() + ' (' + C.email + ')'; else if (/^(email us|contact)$/i.test(a.textContent.trim())) a.textContent = C.email; }
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

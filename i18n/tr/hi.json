@@ -122,7 +122,6 @@
  "Graphics card": "ग्राफ़िक्स कार्ड",
  "Memory (RAM)": "मेमोरी (RAM)",
  "Disk space": "डिस्क में जगह",
- "About 10 GB free to start": "शुरू करने के लिए लगभग 10 GB खाली जगह",
  "Internet": "इंटरनेट",
  "For the first downloads. After that, chatting works offline.": "पहले डाउनलोड के लिए। उसके बाद, चैट ऑफ़लाइन चलती है।",
  "If Windows warns you when installing": "अगर इंस्टॉल करते समय Windows चेतावनी दे",
@@ -617,5 +616,7 @@
  "NVIDIA 8 GB": "NVIDIA 8 GB",
  "32 GB": "32 GB",
  "16 GB": "16 GB",
- "Last updated 27 December 2026.": "आख़िरी बार 27 दिसंबर 2026 को अपडेट किया गया।"
+ "Last updated 27 December 2026.": "आख़िरी बार 27 दिसंबर 2026 को अपडेट किया गया।",
+ "About 10 GB free to start, or about 45 GB for Qwen 4 35B": "शुरू करने के लिए लगभग 10 GB खाली जगह, या Qwen 4 35B के लिए लगभग 45 GB",
+ "<1>Norvelo on GitHub</1>: past installers, update notes and the files behind this website. You don't need it to download or use Norvelo.": "<1>GitHub पर Norvelo</1>: पुराने इंस्टॉलर, अपडेट के नोट्स और इस वेबसाइट की फ़ाइलें। Norvelo को डाउनलोड या इस्तेमाल करने के लिए इसकी ज़रूरत नहीं है।"
 }

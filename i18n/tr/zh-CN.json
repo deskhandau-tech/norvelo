@@ -121,7 +121,6 @@
  "Graphics card": "显卡",
  "Memory (RAM)": "内存 (RAM)",
  "Disk space": "磁盘空间",
- "About 10 GB free to start": "开始时需要约 10 GB 可用空间",
  "Internet": "网络",
  "For the first downloads. After that, chatting works offline.": "首次下载时需要。之后聊天可以离线使用。",
  "If Windows warns you when installing": "如果安装时 Windows 弹出警告",
@@ -616,5 +615,7 @@
  "NVIDIA 8 GB": "NVIDIA 8 GB",
  "32 GB": "32 GB",
  "16 GB": "16 GB",
- "Last updated 27 December 2026.": "最后更新于 2026 年 12 月 27 日。"
+ "Last updated 27 December 2026.": "最后更新于 2026 年 12 月 27 日。",
+ "About 10 GB free to start, or about 45 GB for Qwen 4 35B": "开始时需要约 10 GB 可用空间，Qwen 4 35B 则需要约 45 GB",
+ "<1>Norvelo on GitHub</1>: past installers, update notes and the files behind this website. You don't need it to download or use Norvelo.": "<1>GitHub 上的 Norvelo</1>：以往的安装程序、更新说明以及本网站的文件。下载或使用 Norvelo 都不需要它。"
 }
