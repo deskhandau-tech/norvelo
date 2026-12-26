@@ -19,12 +19,14 @@
     await wait(600); if (me !== run) return; add('out', s.out);
   }
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => play(b.dataset.s));
-  // voices
+  // voices: one at a time. A voice that ends, or is paused because something else started, sets its own button back to Play.
   let audio = null;
   for (const b of document.querySelectorAll('.voices button')) b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') === 'true'; if (audio) { audio.pause(); audio = null; }
-    for (const x of document.querySelectorAll('.voices button')) { x.setAttribute('aria-pressed', 'false'); x.querySelector('small').textContent = T('Play'); }
-    if (on) return; audio = new Audio('/audio/' + b.dataset.v + '.m4a'); b.setAttribute('aria-pressed', 'true'); b.querySelector('small').textContent = T('Stop');
-    audio.addEventListener('ended', () => { b.setAttribute('aria-pressed', 'false'); b.querySelector('small').textContent = T('Play'); }); audio.play().catch(() => {});
+    const on = b.getAttribute('aria-pressed') === 'true'; if (audio) audio.stopVoice();
+    if (on) return;
+    const a = audio = new Audio('/audio/' + b.dataset.v + '.m4a'); const say = (p, t) => { b.setAttribute('aria-pressed', String(p)); b.querySelector('small').textContent = t; };
+    a.stopVoice = () => { a.pause(); if (audio === a) { audio = null; say(false, T('Play')); } };
+    for (const ev of ['ended', 'pause', 'error']) a.addEventListener(ev, a.stopVoice);
+    say(true, T('Stop')); if (window.nvOnlyOne) nvOnlyOne(a); a.play().catch(a.stopVoice);
   });
 })();
