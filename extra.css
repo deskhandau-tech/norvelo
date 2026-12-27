@@ -110,21 +110,24 @@ html:lang(ja) :is(h1,h2,h3,p,li){word-break:auto-phrase}
 @media(min-width:1101px) and (max-width:1360px){.nav .wrap{gap:14px}.nav nav{column-gap:14px}}
 
 /* the larger view of a screenshot, and the steps after a PC download (both made by site.js) */
-.viewer{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#070b14;color:#e9eef7}
-.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px}
-.viewer img{width:100%;height:100%;object-fit:contain}
-.viewer>div{display:flex;align-items:center;justify-content:center;gap:14px}.viewer p{max-width:46ch;flex:1 1 auto;text-align:center;font-size:15.5px}
+.viewer{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#070b14;color:#e9eef7;overflow:hidden}
+.viewer .all{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px;width:100%;height:100%;background:#070b14}
+.viewer .pan{min-height:0}.viewer img{display:block;width:100%;height:100%;object-fit:contain}
+.viewer .bar{display:flex;align-items:center;justify-content:center;gap:14px}.viewer p{max-width:46ch;flex:1 1 auto;text-align:center;font-size:15.5px}
 .viewer button{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #2b3a55;background:#111a2c;color:inherit;cursor:pointer}
-.viewer>button{justify-self:end}.viewer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.viewer .all>button{justify-self:end}.viewer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .viewer button:focus-visible{outline:3px solid #3be8ff;outline-offset:2px}
-[dir=rtl] .viewer>div svg{transform:scaleX(-1)}
-/* a phone on its side: the picture takes the full height, and the buttons sit in the space beside it */
-@media(orientation:landscape) and (max-height:560px){
-  .viewer[open]{display:block;padding:0}
-  .viewer>div{display:contents}
-  .viewer button{position:absolute;z-index:1;width:44px;height:44px}
-  .viewer>button{top:8px;inset-inline-end:8px}
-  .viewer [data-k=prev],.viewer [data-k=next]{top:calc(50% - 22px)}.viewer [data-k=prev]{inset-inline-start:8px}.viewer [data-k=next]{inset-inline-end:8px}
+[dir=rtl] .viewer .bar svg{transform:scaleX(-1)}
+/* on a phone, either way up: the picture covers the whole screen (site.js sizes it) and the buttons lie on top of it */
+@media(pointer:coarse) and (max-width:600px),(pointer:coarse) and (max-height:560px){
+  .viewer .all{display:block;padding:0}
+  .viewer .pan{direction:ltr;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.viewer .pan::-webkit-scrollbar{display:none}
+  .viewer img{max-width:none}
+  .viewer .bar{display:contents}
+  .viewer button{position:absolute;z-index:1;width:46px;height:46px;border:0;background:rgba(7,11,20,.72)}
+  .viewer .all>button{top:calc(10px + env(safe-area-inset-top));inset-inline-end:calc(10px + env(safe-area-inset-right))}
+  .viewer .bar button{bottom:calc(14px + env(safe-area-inset-bottom))}
+  .viewer [data-k=prev]{inset-inline-start:calc(10px + env(safe-area-inset-left))}.viewer [data-k=next]{inset-inline-end:calc(10px + env(safe-area-inset-right))}
   .viewer p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 .nextup{max-width:min(480px,92vw);border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--bg);color:var(--ink)}
