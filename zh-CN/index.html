@@ -130,7 +130,7 @@ p{margin:0}a{color:var(--cy)}
           <ol class="plan"><li>查看“下载”里有什么（412 个文件）</li><li>建议的文件夹：发票、照片、安装程序、其他</li><li>你说可以后再移动文件</li></ol>
           <div class="yn"><button type="button" class="yes">可以，开始吧。</button><button type="button" class="no">不，停下</button></div>
           <p class="me said" hidden>可以，开始吧。</p>
-          <p class="it out" hidden>已全部整理到四个文件夹里。没有删除任何东西，移动记录也保存了下来，方便你想撤销时使用。</p>
+          <p class="it out" hidden>已全部整理到四个文件夹里。没有删除任何东西。</p>
           <p class="it nope" hidden>好的。没有做任何改动。</p>
         </div>
         <aside><h3>成果</h3><p class="none">Norvelo 制作的文件会显示在这里。</p>
@@ -186,12 +186,12 @@ p{margin:0}a{color:var(--cy)}
 <section class="band feat"><div class="wrap">
   <h2>里面都有什么</h2>
   <div class="fgrid">
-    <div><h3>适合你显卡的大脑</h3><p>第一次启动时，它会为你的显卡挑选最合适的免费 AI 模型并下载。不用注册账号，也不用 API 密钥。</p></div>
-    <div><h3>能听也能说</h3><p>像和真人说话一样进行语音对话，也可以随时打断它。听和说都在你的电脑上完成。</p></div>
+    <div><h3>适合你显卡的大脑</h3><p>第一次启动时，它会下载一个适合你电脑的免费 AI 模型。以后可以再添加更大的模型。不用注册账号，也不用 API 密钥。</p></div>
+    <div><h3>能听也能说</h3><p>进行真正的语音对话。它说话时，按“说话”即可打断。听和说都在你的电脑上完成。</p></div>
     <div><h3>它记得你</h3><p>你的项目、身边的人和喜好会慢慢积累下来，同一件事不用再解释第二遍。</p></div>
     <div><h3>不只回答，还会做事</h3><p>它能编辑文件、运行代码、浏览网站、制作图片和 PDF，还会检查自己的工作。</p></div>
-    <div><h3>你不在时也在工作</h3><p>目标和定时任务会自己继续进行，还有帮手负责查资料。</p></div>
-    <div><h3>默认保护隐私</h3><p>对话和记忆都留在你的电脑上。只有在你提出要求、首次下载、检查更新和检查许可证时，它才会联网。</p></div>
+    <div><h3>你不在时也在工作</h3><p>定时任务会自己运行。打开目标功能后，它也会推进你的目标。</p></div>
+    <div><h3>默认保护隐私</h3><p>对话和记忆都保存在你的电脑上。它会为以下事情联网：你提出的要求、下载、检查更新和检查许可证，以及你打开的附加功能，例如手机应用、电子邮件或云端 AI 模型。</p></div>
   </div>
 </div></section>
 
@@ -222,7 +222,7 @@ p{margin:0}a{color:var(--cy)}
     <li><b>它会记住你说过的话</b><span>你的项目、你生活中的人、你喜欢的做事方式。除非你让它忘记，否则它不会忘。</span></li>
     <li><b>每次对话都会保存</b><span>可以回到任何一段对话，也可以让它找出你们聊过的内容。它会替你搜索自己的记录。</span></li>
     <li><b>它会成为你的助手</b><span>它的名字、声音和对你的称呼都由你来定。时间久了，它会了解你的喜好，按你的方式做事。</span></li>
-    <li><b>别人都看不到</b><span>它的记忆是你自己电脑上的一个文件。你可以随时打开、修改或清空。</span></li>
+    <li><b>保存在你的电脑上</b><span>它的记忆是一个文件，你可以随时打开、修改或清空。</span></li>
   </ul>
 </div></section>
 
@@ -352,7 +352,7 @@ p{margin:0}a{color:var(--cy)}
 <section class="band faq" id="faq"><div class="wrap">
   <h2>常见问题</h2>
   <div class="qs">
-    <details><summary>我说的话会离开我的电脑吗？</summary><p>你的对话、记忆和文件都留在你的电脑上。Norvelo 只在以下情况联网：完成你的要求（网上搜索、下载）、首次获取模型和工具、检查更新，以及检查你的 Pro 密钥。</p></details>
+    <details><summary>我说的话会离开我的电脑吗？</summary><p>你的对话、记忆和文件都保存在你的电脑上。Norvelo 会联网完成你的要求、下载模型和工具，以及检查更新和你的 Pro 密钥。你打开的附加功能，例如手机应用、电子邮件或云端 AI 模型，会发送它们运行所需的内容。</p></details>
     <details><summary>Norvelo 在每台电脑上的表现都一样吗？</summary><p>不一样。它在你自己的电脑上运行，而不是在云端，所以显卡越强、内存越大，回答就越快，能做的任务也越大。请查看<a href="#pc">电脑需要什么配置</a>，并在购买前先在你的电脑上试用免费版。</p></details>
     <details><summary>它用的是哪个 AI 模型？</summary><p>免费的开放模型，例如 Qwen 和 Gemma，通过 llama.cpp 运行。第一次启动时，它会自己下载一个适合你电脑的模型，你也可以随时更换。</p></details>
     <details><summary>14 天试用结束后会怎样？</summary><p>它会自动转为免费版。什么都不会删除：对话和记忆都在，只要添加 Pro 密钥，做事的功能马上恢复。</p></details>
@@ -363,12 +363,12 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>我可以给助手起自己的名字、选自己的声音吗？</summary><p>可以。第一次启动时，它会问怎么称呼你、助手叫什么，以及你喜欢哪种声音和颜色。</p></details>
     <details><summary>第一次启动时会发生什么？</summary><p>它会一次性下载需要的东西：适合你电脑的大脑、一种声音，以及一个听懂语音的模型。网速慢时可能要等一会儿，Norvelo 会一个一个地下载，让你的电脑保持可用。等待期间，你可以先打字和它交流。</p></details>
     <details><summary>什么是“大脑”？我需要自己选吗？</summary><p>大脑就是负责思考的 AI 模型。Norvelo 会挑一个适合你电脑的并下载好，所以你不用自己选。想了解更多或想试试更大的，请看<a href="/zh-CN/guide.html">大脑说明</a>。</p></details>
-    <details><summary>我需要 Strata 吗？</summary><p>不需要。Strata 是可选的附加程序，用来在高性能电脑上运行非常大的模型。它不包含在内，没有它 Norvelo 也能完整使用。如果你自己安装了它，Norvelo 会找到它，并可以替你启动。详见<a href="/zh-CN/guide.html#strata">大脑说明</a>。</p></details>
+    <details><summary>我需要 Strata 吗？</summary><p>不需要。它是用于超大模型的可选附加程序。它不包含在内，但如果电脑装有较新的 NVIDIA 显卡，Norvelo 可以在“设置”里替你安装。详见<a href="/zh-CN/guide.html#strata">大脑说明</a>。</p></details>
     <details><summary>Norvelo 很慢，或者电脑卡住了，怎么办？</summary><p>通常是大脑对你的电脑来说太大，内存被占满了。打开<b>此电脑</b>面板：如果内存快满了，就在“设置”里选一个小一些的大脑。关闭其他占用显卡的程序（游戏、视频、3D 工具）也有帮助。详情请看<a href="/zh-CN/guide.html#slow">大脑说明</a>。</p></details>
     <details><summary>我的数据保存在哪里？</summary><p>在你的电脑上，位于 Windows 用户配置文件下 Norvelo 自己的数据文件夹（AppData、Roaming、Norvelo）。如果想要一份副本，“设置”里有“备份”页面。</p></details>
     <details><summary>怎么更新？</summary><p>Norvelo 会检查新版本，准备好后会显示“安装”按钮。你也可以从本网站下载最新版本，直接覆盖安装。可以查看每次更新的<a href="/zh-CN/whats-new.html">新功能</a>。</p></details>
     <details><summary>没有网络能用吗？</summary><p>首次下载完成后可以：聊天和记忆都能离线使用。网上搜索、下载、更新和 Pro 密钥检查需要联网。</p></details>
-    <details><summary>我可以和它说话吗？</summary><p>可以。打开对话模式，就能说话并听到回答。“在文字聊天中朗读”决定打字的消息是否也读出来。在“设置”里选择麦克风和扬声器。</p></details>
+    <details><summary>我可以和它说话吗？</summary><p>可以。打开对话模式，就能说话并听到回答。“大声朗读回复”决定打字的消息是否也读出来。在“设置”里选择麦克风和扬声器。</p></details>
   </div>
 </div></section>
 

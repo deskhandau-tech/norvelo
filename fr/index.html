@@ -130,7 +130,7 @@ p{margin:0}a{color:var(--cy)}
           <ol class="plan"><li>Regarder ce que contient Téléchargements (412 fichiers)</li><li>Proposer des dossiers : Factures, Photos, Programmes d'installation, Autres</li><li>Déplacer les fichiers une fois que vous dites oui</li></ol>
           <div class="yn"><button type="button" class="yes">Oui, vas-y.</button><button type="button" class="no">Non, arrête</button></div>
           <p class="me said" hidden>Oui, vas-y.</p>
-          <p class="it out" hidden>Tout est trié dans quatre dossiers. Rien n'a été supprimé, et la liste de ce qui a été déplacé est enregistrée, au cas où vous voudriez revenir en arrière.</p>
+          <p class="it out" hidden>Tout est trié dans quatre dossiers. Rien n'a été supprimé.</p>
           <p class="it nope" hidden>D'accord. Rien n'a été modifié.</p>
         </div>
         <aside><h3>Résultats</h3><p class="none">Les fichiers créés par Norvelo s'affichent ici.</p>
@@ -186,12 +186,12 @@ p{margin:0}a{color:var(--cy)}
 <section class="band feat"><div class="wrap">
   <h2>Ce qui est inclus</h2>
   <div class="fgrid">
-    <div><h3>Un cerveau adapté à votre carte</h3><p>Au premier démarrage, il choisit le meilleur modèle d'IA gratuit pour votre carte graphique et le télécharge. Pas de compte, pas de clé API.</p></div>
-    <div><h3>La voix dans les deux sens</h3><p>Ayez une vraie conversation parlée, et coupez-lui la parole comme à une personne. L'écoute et les voix fonctionnent sur votre PC.</p></div>
+    <div><h3>Un cerveau adapté à votre carte</h3><p>Au premier démarrage, il télécharge un modèle d'IA gratuit adapté à votre PC. Vous pourrez en ajouter un plus gros plus tard. Pas de compte, pas de clé API.</p></div>
+    <div><h3>La voix dans les deux sens</h3><p>Ayez une vraie conversation parlée. Appuyez sur « Parler » pour lui couper la parole pendant qu'il parle. L'écoute et les voix fonctionnent sur votre PC.</p></div>
     <div><h3>Il se souvient de vous</h3><p>Vos projets, vos proches et vos goûts s'accumulent avec le temps, pour que vous n'ayez plus à tout expliquer deux fois.</p></div>
     <div><h3>Des tâches, pas seulement des réponses</h3><p>Il modifie des fichiers, exécute du code, parcourt des sites, crée des images et des PDF, et vérifie son propre travail.</p></div>
-    <div><h3>Il travaille en votre absence</h3><p>Les objectifs et les tâches planifiées avancent tout seuls, avec des assistants pour la recherche.</p></div>
-    <div><h3>Privé par défaut</h3><p>Les discussions et la mémoire restent sur votre PC. Il ne se connecte que pour ce que vous demandez, les premiers téléchargements, la recherche de mises à jour et la vérification de la licence.</p></div>
+    <div><h3>Il travaille en votre absence</h3><p>Les tâches planifiées s'exécutent toutes seules. Activez les objectifs, et il y travaille aussi.</p></div>
+    <div><h3>Privé par défaut</h3><p>Les discussions et la mémoire sont conservées sur votre PC. Il se connecte pour ce que vous demandez, les téléchargements, la recherche de mises à jour et la vérification de la licence, ainsi que pour les suppléments que vous activez, comme l'application mobile, l'e-mail ou un modèle d'IA dans le cloud.</p></div>
   </div>
 </div></section>
 
@@ -222,7 +222,7 @@ p{margin:0}a{color:var(--cy)}
     <li><b>Il retient ce que vous lui dites</b><span>Vos projets, les personnes qui comptent pour vous, votre façon de faire. Il n'oublie pas, sauf si vous le lui demandez.</span></li>
     <li><b>Chaque conversation est enregistrée</b><span>Revenez à n'importe quelle discussion, ou demandez-lui de retrouver ce dont vous avez parlé. Il cherche dans son propre historique pour vous.</span></li>
     <li><b>Il devient votre assistant</b><span>Vous choisissez son nom, sa voix et la façon dont il vous appelle. Avec le temps, il apprend vos préférences et travaille à votre manière.</span></li>
-    <li><b>Personne d'autre ne peut la lire</b><span>Sa mémoire est un fichier sur votre propre PC. Vous pouvez l'ouvrir, le modifier ou l'effacer quand vous voulez.</span></li>
+    <li><b>Conservée sur votre PC</b><span>Sa mémoire est un fichier que vous pouvez ouvrir, modifier ou effacer quand vous voulez.</span></li>
   </ul>
 </div></section>
 
@@ -352,7 +352,7 @@ p{margin:0}a{color:var(--cy)}
 <section class="band faq" id="faq"><div class="wrap">
   <h2>Questions</h2>
   <div class="qs">
-    <details><summary>Est-ce que ce que je dis quitte mon PC ?</summary><p>Vos discussions, votre mémoire et vos fichiers restent sur votre PC. Norvelo ne se connecte que pour faire ce que vous demandez (une recherche web, un téléchargement), pour récupérer les modèles et les outils la première fois, pour chercher des mises à jour et pour vérifier votre clé Pro.</p></details>
+    <details><summary>Est-ce que ce que je dis quitte mon PC ?</summary><p>Vos discussions, votre mémoire et vos fichiers sont conservés sur votre PC. Norvelo se connecte pour faire ce que vous demandez, pour télécharger des modèles et des outils, et pour vérifier les mises à jour et votre clé Pro. Les suppléments que vous activez, comme l'application mobile, l'e-mail ou un modèle d'IA dans le cloud, envoient ce dont ils ont besoin pour fonctionner.</p></details>
     <details><summary>Norvelo fonctionnera-t-il de la même façon sur tous les PC ?</summary><p>Non. Il tourne sur votre propre PC, pas dans le cloud : une carte graphique plus puissante et plus de mémoire donnent donc des réponses plus rapides et permettent de plus grosses tâches. Consultez <a href="#pc">Ce qu'il faut à votre PC</a> et essayez la version gratuite sur votre PC avant d'acheter.</p></details>
     <details><summary>Quel modèle d'IA utilise-t-il ?</summary><p>Des modèles gratuits et ouverts comme Qwen et Gemma, exécutés avec llama.cpp. Au premier démarrage, il en télécharge tout seul un qui convient à votre PC, et vous pouvez en changer à tout moment.</p></details>
     <details><summary>Que se passe-t-il après les 14 jours d'essai ?</summary><p>Il passe tout seul à la version gratuite. Rien n'est supprimé : vos discussions et votre mémoire restent, et les tâches reviennent dès que vous ajoutez une clé Pro.</p></details>
@@ -363,12 +363,12 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Puis-je donner à mon assistant son propre nom et sa propre voix ?</summary><p>Oui. Au premier démarrage, il demande comment vous appeler, comment appeler votre assistant, et quelle voix et quelle couleur vous plaisent.</p></details>
     <details><summary>Que se passe-t-il au tout premier démarrage ?</summary><p>Il télécharge une seule fois ce dont il a besoin : un cerveau adapté à votre PC, une voix et un modèle d'écoute de la parole. Cela peut prendre du temps avec une connexion lente, et Norvelo les télécharge un par un pour que votre PC reste utilisable. Vous pouvez déjà lui écrire pendant qu'il termine.</p></details>
     <details><summary>Qu'est-ce qu'un « cerveau », et dois-je en choisir un ?</summary><p>Le cerveau est le modèle d'IA qui réfléchit. Norvelo en choisit un adapté à votre PC et le télécharge, vous n'avez donc pas à choisir. Pour en savoir plus ou en essayer un plus gros, lisez <a href="/fr/guide.html">Les cerveaux expliqués</a>.</p></details>
-    <details><summary>Ai-je besoin de Strata ?</summary><p>Non. Strata est un supplément facultatif pour faire tourner de très gros modèles sur un PC puissant. Il n'est pas inclus, et Norvelo fonctionne entièrement sans lui. Si vous l'installez vous-même, Norvelo le trouve et peut le démarrer pour vous. Voir <a href="/fr/guide.html#strata">Les cerveaux expliqués</a>.</p></details>
+    <details><summary>Ai-je besoin de Strata ?</summary><p>Non. C'est un supplément facultatif pour les très gros modèles. Il n'est pas inclus, mais sur un PC doté d'une carte NVIDIA récente, Norvelo peut l'installer pour vous depuis les Paramètres. Voir <a href="/fr/guide.html#strata">Les cerveaux expliqués</a>.</p></details>
     <details><summary>Norvelo est lent, ou mon PC se fige. Que faire ?</summary><p>En général, le cerveau est trop gros pour votre PC et votre mémoire est pleine. Ouvrez le panneau <b>Ce PC</b> : si la RAM est presque pleine, choisissez un cerveau plus petit dans les Paramètres. Fermer les autres programmes qui utilisent la carte graphique (jeux, vidéo, outils 3D) aide aussi. Détails dans <a href="/fr/guide.html#slow">Les cerveaux expliqués</a>.</p></details>
     <details><summary>Où mes données sont-elles conservées ?</summary><p>Sur votre PC, dans le dossier de données de Norvelo, dans votre profil utilisateur Windows (AppData, Roaming, Norvelo). Les Paramètres ont une page « Sauvegardes » si vous voulez une copie.</p></details>
     <details><summary>Comment le mettre à jour ?</summary><p>Norvelo cherche les nouvelles versions et affiche un bouton « Installer » quand l'une d'elles est prête. Vous pouvez aussi télécharger la dernière version sur ce site et la lancer par-dessus votre installation. Consultez les <a href="/fr/whats-new.html">nouveautés</a> de chaque mise à jour.</p></details>
     <details><summary>Fonctionne-t-il sans Internet ?</summary><p>Après les premiers téléchargements, oui : discuter et se souvenir fonctionnent hors ligne. Les recherches web, les téléchargements, les mises à jour et la vérification de la clé Pro nécessitent une connexion.</p></details>
-    <details><summary>Puis-je lui parler ?</summary><p>Oui. Activez le Mode conversation pour parler et entendre les réponses. « Lire à voix haute dans la discussion écrite » détermine si les messages écrits sont lus eux aussi. Choisissez votre micro et votre haut-parleur dans les Paramètres.</p></details>
+    <details><summary>Puis-je lui parler ?</summary><p>Oui. Activez le Mode conversation pour parler et entendre les réponses. « Dire les réponses à voix haute » détermine si les messages écrits sont lus eux aussi. Choisissez votre micro et votre haut-parleur dans les Paramètres.</p></details>
   </div>
 </div></section>
 

@@ -130,7 +130,7 @@ p{margin:0}a{color:var(--cy)}
           <ol class="plan"><li>Look at what is in Downloads (412 files)</li><li>Suggest folders: Invoices, Photos, Installers, Other</li><li>Move the files once you say yes</li></ol>
           <div class="yn"><button type="button" class="yes">Yes, go ahead.</button><button type="button" class="no">No, stop</button></div>
           <p class="me said" hidden>Yes, go ahead.</p>
-          <p class="it out" hidden>All sorted into four folders. Nothing was deleted, and the list of what moved is saved in case you want it undone.</p>
+          <p class="it out" hidden>All sorted into four folders. Nothing was deleted.</p>
           <p class="it nope" hidden>OK. Nothing was changed.</p>
         </div>
         <aside><h3>Outputs</h3><p class="none">Files Norvelo makes show here.</p>
@@ -191,12 +191,12 @@ p{margin:0}a{color:var(--cy)}
 <section class="band feat"><div class="wrap">
   <h2>What's in the box</h2>
   <div class="fgrid">
-    <div><h3>A brain that fits your card</h3><p>On first start it picks the best free AI model for your graphics card and downloads it. No accounts, no API keys.</p></div>
-    <div><h3>Voice in and out</h3><p>Have a real spoken conversation, and interrupt it like you would a person. Hearing and voices run on your PC.</p></div>
+    <div><h3>A brain that fits your card</h3><p>On first start it downloads a free AI model that fits your PC. You can add a bigger one later. No accounts, no API keys.</p></div>
+    <div><h3>Voice in and out</h3><p>Have a real spoken conversation. Press Talk to cut in while it's speaking. Hearing and voices run on your PC.</p></div>
     <div><h3>It remembers you</h3><p>Your projects, people and likes build up over time, so you stop explaining things twice.</p></div>
     <div><h3>Jobs, not just answers</h3><p>It edits files, runs code, browses sites, makes pictures and PDFs, and checks its own work.</p></div>
-    <div><h3>Works while you're away</h3><p>Goals and scheduled tasks keep going on their own, with helpers for research.</p></div>
-    <div><h3>Private by default</h3><p>Chats and memory stay on your PC. It goes online only for what you ask, the first downloads, update checks and the licence check.</p></div>
+    <div><h3>Works while you're away</h3><p>Scheduled tasks run on their own. Switch on goals and it works on those too.</p></div>
+    <div><h3>Private by default</h3><p>Chats and memory are kept on your PC. It goes online for what you ask, downloads, update checks and the licence check, and for extras you switch on, such as the phone app, email or a cloud AI model.</p></div>
   </div>
 </div></section>
 
@@ -227,7 +227,7 @@ p{margin:0}a{color:var(--cy)}
     <li><b>It keeps what you tell it</b><span>Your projects, the people in your life, how you like things done. It does not forget unless you ask it to.</span></li>
     <li><b>Every conversation is saved</b><span>Go back to any chat, or ask it to find what you talked about. It searches its own history for you.</span></li>
     <li><b>It becomes your assistant</b><span>You choose its name, its voice and what it calls you. Over time it learns your preferences and works your way.</span></li>
-    <li><b>Nobody else can read it</b><span>Its memory is a file on your own PC. You can open it, edit it or wipe it whenever you like.</span></li>
+    <li><b>Kept on your PC</b><span>Its memory is a file you can open, edit or wipe whenever you like.</span></li>
   </ul>
 </div></section>
 
@@ -357,7 +357,7 @@ p{margin:0}a{color:var(--cy)}
 <section class="band faq" id="faq"><div class="wrap">
   <h2>Questions</h2>
   <div class="qs">
-    <details><summary>Does anything I say leave my PC?</summary><p>Your chats, memory and files stay on your PC. Norvelo goes online only to do what you ask (a web search, a download), to fetch models and tools the first time, to check for updates, and to check your Pro key.</p></details>
+    <details><summary>Does anything I say leave my PC?</summary><p>Your chats, memory and files are kept on your PC. Norvelo goes online to do what you ask, to download models and tools, and to check for updates and your Pro key. Extras you switch on, such as the phone app, email or a cloud AI model, send what they need to work.</p></details>
     <details><summary>Will Norvelo run the same on every PC?</summary><p>No. It runs on your own PC, not in the cloud, so a stronger graphics card and more memory mean faster answers and bigger jobs. See <a href="#pc">What your PC needs</a>, and try Free on your PC before you buy.</p></details>
     <details><summary>Which AI model does it use?</summary><p>Free, open models such as Qwen and Gemma, run with llama.cpp. On first start it downloads one that fits your PC by itself, and you can switch any time.</p></details>
     <details><summary>What happens after the 14-day trial?</summary><p>It moves to Free by itself. Nothing is deleted: your chats and memory stay, and jobs come back as soon as you add a Pro key.</p></details>
@@ -368,12 +368,12 @@ p{margin:0}a{color:var(--cy)}
     <details><summary>Can I give my assistant its own name and voice?</summary><p>Yes. On first start it asks what to call you, what to call your assistant, and which voice and colour you like.</p></details>
     <details><summary>What happens the first time I start it?</summary><p>It downloads what it needs once: a brain that fits your PC, a voice, and a speech-listening model. This can take a while on a slow connection, and Norvelo does them one at a time so your PC stays usable. You can type to it while it finishes.</p></details>
     <details><summary>What is a "brain", and do I need to pick one?</summary><p>The brain is the AI model that does the thinking. Norvelo picks one that fits your PC and downloads it, so you don't have to choose. If you want to know more or try a bigger one, read <a href="guide.html">Brains explained</a>.</p></details>
-    <details><summary>Do I need Strata?</summary><p>No. Strata is an optional extra for running very large models on a strong PC. It isn't included, and Norvelo works fully without it. If you install it yourself, Norvelo finds it and can start it for you. See <a href="guide.html#strata">Brains explained</a>.</p></details>
+    <details><summary>Do I need Strata?</summary><p>No. It's an optional extra for very large models. It isn't included, but on a PC with a recent NVIDIA card, Norvelo can install it for you from Settings. See <a href="guide.html#strata">Brains explained</a>.</p></details>
     <details><summary>Norvelo is slow, or my PC freezes. What do I do?</summary><p>Usually the brain is too big for your PC and your memory is full. Open the <b>This PC</b> panel: if RAM is almost full, choose a smaller brain in Settings. Closing other programs that use the graphics card (games, video, 3D tools) also helps. Details in <a href="guide.html#slow">Brains explained</a>.</p></details>
     <details><summary>Where is my data kept?</summary><p>On your PC, in Norvelo's own data folder under your Windows user profile (AppData, Roaming, Norvelo). Settings has a Backups page if you want a copy.</p></details>
     <details><summary>How do I update it?</summary><p>Norvelo checks for new versions and shows an Install button when one is ready. You can also download the latest version from this website and run it over your install. See <a href="whats-new.html">what's new</a> in each update.</p></details>
     <details><summary>Does it work without internet?</summary><p>After the first downloads, yes: chatting and remembering work offline. Web searches, downloads, updates and Pro key checks need a connection.</p></details>
-    <details><summary>Can I talk to it?</summary><p>Yes. Turn on Conversation mode to talk and hear answers. "Read aloud in text chat" decides whether typed messages are read out too. Choose your microphone and speaker in Settings.</p></details>
+    <details><summary>Can I talk to it?</summary><p>Yes. Turn on Conversation mode to talk and hear answers. "Speak replies out loud" decides whether typed messages are read out too. Choose your microphone and speaker in Settings.</p></details>
   </div>
 </div></section>
 
