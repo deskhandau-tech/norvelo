@@ -29,29 +29,53 @@ window.NVLANG = document.documentElement.lang || 'en';
   matchMedia('(min-width:901px)').addEventListener('change', () => set(false));
 })();
 // Screenshots open larger on the same page, with arrows, arrow keys and swipe. Without this they open as a plain picture.
+// On a phone the picture is zoomed in until it covers the whole screen: drag to look around, tap to see all of it, tap again to zoom in.
 (() => {
   const links = [...document.querySelectorAll('.shots a')]; if (!links.length || !window.HTMLDialogElement) return;
-  let box = null, at = 0, x0 = null; const rtl = document.documentElement.dir === 'rtl';
+  let box = null, all = null, pan = null, big = null, at = 0, x0 = null, byTurn = false, spot = [.5, .5], size = ''; const rtl = document.documentElement.dir === 'rtl';
+  const phone = matchMedia('(pointer:coarse) and (max-width:600px),(pointer:coarse) and (max-height:560px)');
+  const zoomed = () => phone.matches && !box.classList.contains('whole');
+  // Sizes the picture to cover the screen and keeps the same spot in the middle, also when the phone is turned.
+  const fit = () => {
+    if (!box.open || !zoomed() || !big.naturalWidth) { big.style.width = big.style.height = ''; return; }
+    const w = pan.clientWidth, h = pan.clientHeight; size = w + 'x' + h;
+    const k = Math.max(w / big.naturalWidth, h / big.naturalHeight), W = Math.ceil(big.naturalWidth * k), H = Math.ceil(big.naturalHeight * k);
+    big.style.width = W + 'px'; big.style.height = H + 'px'; pan.scrollTo({ left: W * spot[0] - w / 2, top: H * spot[1] - h / 2, behavior: 'instant' });
+  };
   const show = (i) => {
     at = (i + links.length) % links.length; const a = links[at], im = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
-    const big = box.querySelector('img'); big.src = a.href; big.alt = im ? im.alt : ''; box.querySelector('p').textContent = cap ? cap.textContent : '';
+    spot = [.5, .5]; big.src = a.href; big.alt = im ? im.alt : ''; box.querySelector('p').textContent = cap ? cap.textContent : ''; fit();
   };
+  // Hides the browser's own bars where the phone allows it (Android; an iPhone only allows this for videos). It has to follow a tap.
+  const full = () => { const p = phone.matches && !document.fullscreenElement && all.requestFullscreen && all.requestFullscreen({ navigationUI: 'hide' }); if (p) p.catch(() => {}); return !!p; };
+  // While a picture is open the page may also use the strips beside the camera, so no empty edge is left there.
+  const view = document.querySelector('meta[name=viewport]'), plain = view && view.content;
   const make = () => {
     box = document.createElement('dialog'); box.className = 'viewer';
     const btn = (k, label, d) => '<button type="button" data-k="' + k + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
-    box.innerHTML = btn('close', T('Close'), 'M6 6l12 12M18 6L6 18') + '<img alt="">' + '<div>' + btn('prev', T('Previous picture'), 'M15 5l-7 7 7 7') + '<p aria-live="polite"></p>' + btn('next', T('Next picture'), 'M9 5l7 7-7 7') + '</div>';
-    document.body.appendChild(box);
-    box.addEventListener('click', (e) => { const k = e.target.closest('button'); if (k && k.dataset.k !== 'close') show(at + (k.dataset.k === 'next' ? 1 : -1)); else if (k || e.target === box) box.close(); });
+    box.innerHTML = '<div class="all">' + btn('close', T('Close'), 'M6 6l12 12M18 6L6 18') + '<div class="pan"><img alt=""></div>' + '<div class="bar">' + btn('prev', T('Previous picture'), 'M15 5l-7 7 7 7') + '<p aria-live="polite"></p>' + btn('next', T('Next picture'), 'M9 5l7 7-7 7') + '</div></div>';
+    document.body.appendChild(box); all = box.firstChild; pan = box.querySelector('.pan'); big = pan.firstChild;
+    big.addEventListener('load', fit); new ResizeObserver(fit).observe(pan);
+    // Turning the phone scrolls too, before the picture has its new size: only a drag may move the spot.
+    pan.addEventListener('scroll', () => { if (zoomed() && big.style.width && size === pan.clientWidth + 'x' + pan.clientHeight) spot = [(Math.abs(pan.scrollLeft) + pan.clientWidth / 2) / big.offsetWidth, (pan.scrollTop + pan.clientHeight / 2) / big.offsetHeight]; }, { passive: true });
+    box.addEventListener('click', (e) => {
+      const k = e.target.closest('button'); if (k && k.dataset.k === 'close') return box.close();
+      if (k) return show(at + (k.dataset.k === 'next' ? 1 : -1));
+      if (!phone.matches) return;
+      byTurn = false; if (full()) box.classList.remove('whole'); else box.classList.toggle('whole'); fit();
+    });
+    box.addEventListener('close', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (view) view.content = plain; });
     box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(at + (rtl ? -d : d)); });
+    // Swiping changes the picture when all of it is showing; zoomed in, a drag looks around instead.
     box.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-    box.addEventListener('touchend', (e) => { if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + ((d < 0) === !rtl ? 1 : -1)); });
+    box.addEventListener('touchend', (e) => { if (x0 === null || zoomed() || (window.visualViewport && visualViewport.scale > 1.05)) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + ((d < 0) === !rtl ? 1 : -1)); });
   };
-  const open = (i) => { if (!box) make(); show(i); box.showModal(); };
-  links.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(i); }));
+  const open = (i) => { if (!box) make(); box.classList.remove('whole'); if (view && phone.matches) view.content = plain + ',viewport-fit=cover'; box.showModal(); show(i); };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); byTurn = false; open(i); full(); }));
   // Turning a phone on its side while a screenshot is on screen opens it over the whole screen; turning it back closes it again.
   // The pictures on screen are noted before the turn, because the page moves as it turns.
   if (!window.IntersectionObserver) return;
-  const seen = links.map(() => 0); let byTurn = false;
+  const seen = links.map(() => 0);
   const io = new IntersectionObserver((l) => { for (const x of l) seen[links.indexOf(x.target)] = x.intersectionRatio; }, { threshold: [0, .25, .5, .75, .95] });
   links.forEach((a) => io.observe(a));
   matchMedia('(orientation:landscape) and (max-height:560px) and (pointer:coarse)').addEventListener('change', (e) => {
