@@ -22,6 +22,7 @@ window.NORVELO = {
   referral: false,
   // The thin offer bar at the top of every page. It only shows while on is true and before the "until" date.
   // The code must exist at the checkout first (a coupon), with the same amount off: price here is the yearly price
-  // with the offer, and the same amount comes off the one-time price.
+  // with the offer, and the same amount comes off the one-time price. The coupon covers the first payment only, so the
+  // site says "first year, then" the full price; if the coupon is ever changed to cover renewals, change that wording too.
   offer: { on: true, code: 'LAUNCH', price: 19, until: '2027-01-31', text: 'Launch offer' }
 };

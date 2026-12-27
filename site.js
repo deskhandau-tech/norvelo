@@ -3,9 +3,11 @@
 window.T = (s, v) => { let o = (window.NVT && window.NVT[s]) || s; if (v) for (const k in v) o = o.split('{' + k + '}').join(v[k]); return o; };
 window.NVHOME = document.documentElement.getAttribute('data-home') || '/';
 // Shows a lower price on each Pro price line (yearly and one-time), with the old one struck through and a short note.
-window.nvCut = (cut, note) => {
+// yearly, if given, replaces the words after the yearly price: an offer that covers the first year only has to say so.
+window.nvCut = (cut, note, yearly) => {
   const rows = document.querySelectorAll('.tier.pro .amt');
   for (const amt of rows) amt.innerHTML = amt.innerHTML.replace(/US\$\s*(\d+(?:\.\d+)?)/, (m, n) => '<s style="opacity:.45;font-weight:600">US$' + n + '</s> US$' + String(cut(Number(n))));
+  const per = yearly && rows[0] && rows[0].querySelector('small'); if (per) { per.textContent = yearly; per.style.cssText = 'display:block;white-space:normal;margin-top:4px'; }
   if (rows.length && note) rows[rows.length - 1].insertAdjacentHTML('afterend', '<small style="display:block;margin-top:-6px;opacity:.8">' + note + '</small>');
 };
 window.NVLANG = document.documentElement.lang || 'en';
@@ -295,7 +297,7 @@ window.NVLANG = document.documentElement.lang || 'en';
     let shut = false; try { shut = sessionStorage.getItem('offerClosed') === o.code; } catch { /* fine */ }
     if (!shut) {
       const bar = document.createElement('div'); bar.className = 'offerbar'; bar.setAttribute('role', 'note');
-      bar.innerHTML = T('<b>{name}:</b> Norvelo Pro for <b>{price}</b> <s>{full}</s> until {date}. Code <code>{code}</code>', { name: name, price: 'US$' + o.price, full: 'US$' + full, date: when, code: String(o.code) }) + ' <a href="' + NVHOME + '#pricing">' + T('Get it') + '</a>' +
+      bar.innerHTML = '<b>' + T('{name} until {date}.', { name: name, date: when }) + '</b> ' + T('Norvelo Pro yearly is <b>{price}</b> for the first year, then {full} a year. Code <code>{code}</code>', { price: 'US$' + o.price, full: 'US$' + full, code: String(o.code) }) + ' <a href="' + NVHOME + '#pricing">' + T('Get it') + '</a>' +
         '<button type="button" aria-label="' + T('Hide this offer') + '">×</button>';
       bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('offerClosed', o.code); } catch { /* fine */ } });
       document.body.prepend(bar);
@@ -307,7 +309,7 @@ window.NVLANG = document.documentElement.lang || 'en';
       // the same amount comes off whichever price the button shows
       if (/US\$\s*\d/.test(a.textContent)) a.textContent = a.textContent.replace(/US\$\s*([\d.]+)/, (m, n) => 'US$' + Math.max(0, Number(n) - (full - Number(o.price))));
     }
-    if (!document.querySelector('a.has-ref')) nvCut((n) => Math.max(0, n - (full - Number(o.price))), T('{name} until {date}.', { name: name, date: when }));   // the same amount off each Pro price
+    if (!document.querySelector('a.has-ref')) nvCut((n) => Math.max(0, n - (full - Number(o.price))), T('{name} until {date}.', { name: name, date: when }), T('first year, then {full} a year', { full: 'US$' + full }));   // the same amount off each Pro price
   };
   // After index.html's own inline script sets the Buy links.
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
