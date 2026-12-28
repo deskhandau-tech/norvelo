@@ -8,7 +8,7 @@ window.NORVELO = {
   buy: 'https://checkout.freemius.com/product/49292/plan/87061/',
   // false while payments are not open: every Buy button says checkout is not open yet (and the offer bar and the
   // phone packs are hidden). Set to true when checkout works.
-  checkoutOpen: false,
+  checkoutOpen: true,
   // The phone packs' checkout links. A pack whose link is empty is not offered; with both empty, "Get more phone use"
   // says it is coming soon. Empty for now: the packs are not set up at the new checkout yet.
   phonePack: { month: '', year: '' },
