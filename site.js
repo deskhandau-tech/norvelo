@@ -217,7 +217,7 @@ window.NVLANG = document.documentElement.lang || 'en';
   const android = /Android/i.test(ua);
   const mobile = ios || android || (navigator.userAgentData && navigator.userAgentData.mobile) || /Mobile|Silk|Kindle/i.test(ua);
   // An iPhone cannot install the Android app (.apk): it only sees the iPhone way; an Android phone only sees its own.
-  if (ios) document.querySelectorAll('a[href$="norvelo.apk"]').forEach((a) => { const p = a.closest('p,li'); if (p) p.hidden = true; else a.hidden = true; });
+  if (ios) document.querySelectorAll('a[href$="norvelo.apk"]').forEach((a) => { const p = a.closest('[data-android]') || a.closest('p,li'); if (p) p.hidden = true; else a.hidden = true; });
   if (android) document.querySelectorAll('a[href$="#iphone"]').forEach((a) => { const p = a.closest('p'); if (p) p.hidden = true; });
   // On a PC the Setup file starts downloading; say what to do with it, as people often lose track of it here.
   if (!mobile) {

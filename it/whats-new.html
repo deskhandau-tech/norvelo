@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/site.css?v=2612261000"><link rel="stylesheet" href="/extra.css?v=2612280000">
+<link rel="stylesheet" href="/site.css?v=2612261000"><link rel="stylesheet" href="/extra.css?v=2701010000">
 <!--i18n-->
 <link rel="alternate" hreflang="id" href="https://norvelo.app/id/whats-new.html">
 <link rel="alternate" hreflang="de" href="https://norvelo.app/de/whats-new.html">
@@ -64,27 +64,28 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div><h3>Norvelo</h3><p>Un assistente IA privato che funziona sul tuo PC Windows.</p><p style="margin-top:10px">© 2026 Norvelo.</p></div>
+  <div><h3>Norvelo</h3><p>Un assistente IA privato che funziona sul tuo PC Windows.</p><p style="margin-top:10px">© 2027 Norvelo.</p></div>
   <div><h3>Prodotto</h3><a href="/it/#how">Come funziona</a><a href="/it/#pricing">Gratis e Pro</a><a href="/it/#pc">Cosa serve al tuo PC</a><a href="/it/whats-new.html">Novità</a></div>
   <div><h3>Aiuto</h3><a href="/it/help.html">Video guida</a><a href="/it/ways-to-use.html">Modi di usarlo</a><a href="/it/guide.html">I cervelli spiegati</a><a href="/it/#faq">Domande</a><a href="/it/feedback.html">Lascia una recensione o segnala un problema</a></div>
   <div><h3>Azienda</h3><a href="/it/about.html">Chi siamo</a><a href="/it/privacy.html">Privacy</a><a href="/it/terms.html">Condizioni e rimborsi</a><a data-mail href="/it/about.html#contact">Contatti</a></div>
 </div><p class="ghub"><a href="https://github.com/deskhandau-tech/norvelo" rel="noopener">Norvelo su GitHub</a>: programmi di installazione precedenti, note sugli aggiornamenti e i file di questo sito. Non ti serve per scaricare o usare Norvelo.</p></footer>
-<script src="/it/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2612280000"></script><script src="/lang.js"></script>
+<script src="/it/t.js"></script><script src="/config.js"></script><script src="/site.js?v=2701010000"></script><script src="/lang.js"></script>
 <script>
 (() => {
   const box = document.getElementById('rel'); const C = window.NORVELO || {};
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1');
   function md(text) {
-    let html = '', inList = false;
+    let html = '', inList = false, skip = false;
     for (const raw of String(text || '').split(/\r?\n/)) {
       const line = raw.trim();
       // Download and how-to-update lines are left out: the website's own buttons do that.
       if (/^```/.test(line) || /github|\.exe\b|download\b.*below/i.test(line)) continue;
-      const h = line.match(/^#{1,6}\s+(.*)/); const li = line.match(/^[-*]\s+(.*)/);
+      const h = line.match(/^#{1,6}\s+(.*)/); if (h) skip = /how to update/i.test(h[1]); if (skip) continue;
+      const li = line.match(/^[-*]\s+(.*)/);
       if (li) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inline(li[1]) + '</li>'; continue; }
       if (inList) { html += '</ul>'; inList = false; }
-      if (h) { if (/how to update/i.test(h[1])) continue; html += '<h3>' + inline(h[1]) + '</h3>'; }
+      if (h) { html += '<h3>' + inline(h[1]) + '</h3>'; }
       else if (line) html += '<p>' + inline(line) + '</p>';
     }
     return html + (inList ? '</ul>' : '');
@@ -94,7 +95,7 @@
     if (!rel.length) { box.innerHTML = '<p class="note">' + T('No updates listed yet.') + '</p>'; return; }
     box.innerHTML = rel.map((r, i) => {
       const day = new Date(r.published_at).toLocaleDateString(window.NVT ? NVLANG : undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-      return '<article class="relv"><h2>' + T('Version {v}', { v: esc(String(r.tag_name).replace(/^v/i, '')) }) + (i === 0 ? ' <span class="newest">' + T('Latest') + '</span>' : '') + '</h2><p class="note">' + day + '</p>' + (md(r.body) || '<p>' + T('An early release of Norvelo.') + '</p>') + '</article>';
+      return '<article class="relv"><h2>' + T('Version {v}', { v: esc(String(r.tag_name).replace(/^v/i, '')) }) + (i === 0 ? ' <span class="newest">' + T('Latest') + '</span>' : '') + '</h2><p class="note">' + day + '</p>' + (md(r.body) ? '<div lang="en" dir="ltr">' + md(r.body) + '</div>' : '<p>' + T('An early release of Norvelo.') + '</p>') + '</article>';
     }).join('');
   }).catch(() => { box.innerHTML = '<p class="note">' + T("The list of updates couldn't load. Please try again in a moment.") + '</p>'; });
 })();
