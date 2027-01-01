@@ -4,7 +4,7 @@ window.NORVELO = {
   repo: 'deskhandau-tech/norvelo',
   // The Windows installer the Download buttons fetch if the newest version can't be looked up. It must be the file itself,
   // never a web page, so a click always downloads and the visitor stays on this site. Raise it with each release.
-  setup: 'https://github.com/deskhandau-tech/norvelo/releases/download/0.9.59/Norvelo-Setup-0.9.59.exe',
+  setup: 'https://github.com/deskhandau-tech/norvelo/releases/download/0.9.60/Norvelo-Setup-0.9.60.exe',
   // licenses/2: each key covers 2 PCs, as the pages promise. Without it the checkout sells a key for 1 PC.
   buy: 'https://checkout.freemius.com/product/49292/plan/87061/licenses/2/',
   // false while payments are not open: every Buy button says checkout is not open yet (and the offer bar and the
